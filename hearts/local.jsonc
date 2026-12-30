@@ -1,0 +1,10 @@
+{
+  // The same as wrangler.jsonc, for trying it on one’s own computer beside `node tools/serve.mjs`: npx wrangler dev -c local.jsonc
+  "name": "busy-clawd-hearts-local",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "vars": { "SITES": ["http://127.0.0.1:17012"], "POSTS": "http://127.0.0.1:17012/posts.json" },
+  "durable_objects": { "bindings": [{ "name": "HEARTS", "class_name": "Hearts" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hearts"] }]
+}

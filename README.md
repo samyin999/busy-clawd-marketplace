@@ -22,7 +22,8 @@ A file only holds letters, colors and numbers. Nothing in it is ever run.
 
 ## Good to know
 
-- Each post is an [issue](https://github.com/samyin999/busy-clawd-marketplace/issues?q=label%3Alive), and a 👍 on it is a like.
+- Each post is an [issue](https://github.com/samyin999/busy-clawd-marketplace/issues?q=label%3Alive).
+- Hearts need no account. They are counted by the little program in [hearts](hearts), which keeps no names and no addresses.
 - By posting you say that you made it or may share it, and that anyone may use it and change it.
 - Something shouldn't be there? Press **Report** on it.
 

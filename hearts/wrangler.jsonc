@@ -1,0 +1,12 @@
+{
+  // The hearts on the marketplace. No secrets, and nothing to pay: it is within what Cloudflare gives for free.
+  "name": "busy-clawd-hearts",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "vars": { "SITES": ["https://samyin999.github.io"], "POSTS": "https://samyin999.github.io/busy-clawd-marketplace/posts.json" },
+  "durable_objects": { "bindings": [{ "name": "HEARTS", "class_name": "Hearts" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hearts"] }]
+}

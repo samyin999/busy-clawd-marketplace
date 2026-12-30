@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id)
-const { repo: REPO, support: SUPPORT } = JSON.parse($('about').textContent)
+const { repo: REPO, support: SUPPORT, hearts: HEARTS = '' } = JSON.parse($('about').textContent)
 const GITHUB = `https://github.com/${REPO}`
 /** Puts these in it, and leaves out what isn’t there. */
 const fill = (el, ...inside) => { el.replaceChildren(...inside.filter(one => one !== undefined && one !== null && one !== false)); return el }
@@ -157,8 +157,44 @@ const heart = kind => {
   svg.append(path)
   return svg
 }
+
+// ---- Hearts: one click, and no account. They are counted by what is in the folder `hearts`; a 👍 on GitHub counts as well. ----
+const keep = (key, value) => { try { if (value === undefined) return localStorage.getItem(`busy-clawd ${key}`); localStorage.setItem(`busy-clawd ${key}`, value) } catch { /* Then it is only for as long as the page is open. */ } }
+/** A random word, so that a browser gives one heart for a post and can take it back. It says nothing about whose it is. */
+const WHO = keep('who') ?? Array.from(crypto.getRandomValues(new Uint8Array(12)), one => one.toString(16).padStart(2, '0')).join(''); keep('who', WHO)
+const mine = new Set((keep('hearts') ?? '').split(' ').filter(Boolean).map(Number))
+let counted = {}
+/** The posts something is on its way for, and those that were clicked at all. */
+const going = new Set(), touched = new Set()
+const likesOf = post => post.likes + (counted[post.n] ?? 0)
+const drawHeart = (el, post) => {
+  const n = likesOf(post)
+  el.ariaPressed = String(mine.has(post.n)); el.ariaLabel = `Like ${post.name}, ${n} ${n === 1 ? 'like' : 'likes'}`; el.title = mine.has(post.n) ? 'You like it' : 'Like it'
+  el.querySelector('span').textContent = n
+}
+/** One post may have two: on its card, and in what is open. */
+const drawHearts = post => document.querySelectorAll(`[data-heart="${post.n}"]`).forEach(el => drawHeart(el, post))
+const setMine = (post, on) => { if (on === mine.has(post.n)) return; mine[on ? 'add' : 'delete'](post.n); counted[post.n] = Math.max(0, (counted[post.n] ?? 0) + (on ? 1 : -1)); keep('hearts', [...mine].join(' ')) }
+const send = async post => {
+  if (going.has(post.n)) return
+  const on = mine.has(post.n)
+  going.add(post.n)
+  let n
+  try { const got = await fetch(HEARTS, { method: 'POST', body: JSON.stringify({ post: post.n, who: WHO, on }), signal: AbortSignal.timeout(8000) }); if (got.ok) ({ n } = await got.json()) } catch { /* It didn’t get there. */ }
+  going.delete(post.n)
+  // Clicked once more meanwhile: that is what counts, so it is sent as well.
+  if (mine.has(post.n) !== on) return send(post)
+  if (n === undefined) { setMine(post, !on); $('missed').showPopover(); setTimeout(() => $('missed').hidePopover(), 4000) } else counted[post.n] = n
+  drawHearts(post)
+}
 /** Whoever is that broke has no likes either. */
-const likes = post => !post.asks && fill(link(`${GITHUB}/issues/${post.n}`, '', { className: 'like', title: 'Like it on GitHub', ariaLabel: `${post.likes} likes. Like it on GitHub` }), heart('line'), heart('full'), String(post.likes))
+const likes = post => {
+  if (post.asks || HEARTS === '') return false
+  const one = make('button', { type: 'button', className: 'like', data: { heart: post.n } }, heart('line'), heart('full'), make('span'))
+  one.addEventListener('click', () => { touched.add(post.n); setMine(post, !mine.has(post.n)); one.classList.toggle('is-new', mine.has(post.n)); drawHearts(post); if (HEARTS !== 'here') void send(post) })
+  drawHeart(one, post)
+  return one
+}
 
 // ---- The list ----
 const PER_PAGE = 48
@@ -207,7 +243,7 @@ const list = () => {
   const isLiked = $('sort').value === 'likes'
   // The one that asks for support comes first, however they are sorted, and then what is featured.
   const rank = ({ isFirst = false, asks = false }) => 2 * asks + isFirst
-  ofTheme.sort((one, other) => rank(other) - rank(one) || (isLiked ? other.likes - one.likes : 0) || other.n - one.n)
+  ofTheme.sort((one, other) => rank(other) - rank(one) || (isLiked ? likesOf(other) - likesOf(one) : 0) || other.n - one.n)
   // The group that is in use. Where there is little room only that one shows what is in it, and otherwise also all of them for everything.
   const open = TABS[tab].of ?? tab
   document.querySelector('.row').dataset.open = open
@@ -406,7 +442,10 @@ addEventListener('keydown', e => { if (e.key === '/' && !e.ctrlKey && !e.metaKey
 
 // ---- Beginning ----
 const inside = $('posts')
+const hearts = /^https?:/.test(HEARTS) ? fetch(HEARTS, { signal: AbortSignal.timeout(8000) }).then(got => (got.ok ? got.json() : {})).catch(() => ({})) : {}
 posts = inside ? JSON.parse(inside.textContent) : await (await fetch('posts.json')).json()
+// They decide what comes first, so there is a moment for them. If they take longer, only the numbers change when they are here, and nothing moves.
+counted = await Promise.race([hearts, new Promise(go => setTimeout(go, 700, undefined))]) ?? (Promise.resolve(hearts).then(all => { counted = { ...all, ...Object.fromEntries([...touched].map(n => [n, counted[n]])) }; posts.forEach(drawHearts) }), {})
 hang()
 setPaused(isPaused)
 const hero = play($('hero'), { isReal: true, wears: { him: { hat: TOP_HAT }, minis: [{}, {}, {}, {}, {}] }, arrives: () => Mod.nextArrival(), from: { act: 'idle' }, ticks: () => Object.fromEntries(Mod.IDLES.filter(({ id }) => id.startsWith('own:')).map(({ id }) => [`idle/${id}`, false])), still: 60 })

@@ -66,9 +66,11 @@ select{height:36px;border:1px solid var(--edge);border-radius:9px;background:var
 .get,.buttons>*{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border-radius:10px;border:1px solid var(--edge);background:var(--box);color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;cursor:pointer}
 .get:hover,.buttons>*:hover{border-color:var(--clay)}
 .buttons .main,.get.main{background:var(--press);border-color:var(--press);color:#fff}
-.like{display:inline-flex;align-items:center;gap:8px;min-height:36px;color:var(--soft);text-decoration:none;font-size:15px;font-variant-numeric:tabular-nums}
+.like{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 8px;margin:0 -8px 0 0;border:0;border-radius:10px;background:none;color:var(--soft);cursor:pointer;font-size:15px;font-variant-numeric:tabular-nums}
 .like svg{width:18px;height:16px;fill:currentColor;shape-rendering:crispEdges}.like .full{display:none;fill:var(--clay)}
-.like:hover,.like:focus-visible{color:var(--ink)}.like:is(:hover,:focus-visible) .line{display:none}.like:is(:hover,:focus-visible) .full{display:block}
+.like:is(:hover,[aria-pressed=true]){color:var(--ink)}.like[aria-pressed=true] .line{display:none}.like[aria-pressed=true] .full{display:block}.like:hover .line{fill:var(--clay)}
+@media(prefers-reduced-motion:no-preference){.like.is-new[aria-pressed=true] .full{animation:pop .28s steps(4)}@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.4)}}}
+.missed{border:1px solid var(--edge);border-radius:10px;background:var(--box);color:var(--ink);padding:12px 16px;margin:0 auto 24px;inset:auto 0 0}
 .none{padding:46px 0;font-size:18px}
 .gone{background:var(--tint);border-radius:10px;padding:12px 16px;margin-top:12px}
 #more{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;border-radius:10px;border:1px solid var(--edge);background:var(--box);cursor:pointer}
