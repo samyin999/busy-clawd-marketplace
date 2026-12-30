@@ -183,6 +183,8 @@ const github = async (issues, run, isLooked = true) => {
     said.push([asked.method, Number(n), rest, body && JSON.parse(body)])
     if (asked.method === 'DELETE') return give(404, {})
     if (n === undefined) { const one = JSON.parse(body); issues.push(real(issues.length + 1, one.body, { user: { login: BOT }, labels: one.labels.map(name => ({ name })) })); return give(201, { number: issues.length }) }
+    const state = asked.method === 'PATCH' && JSON.parse(body).state
+    if (state) issues.filter(one => one.number === Number(n)).forEach(one => { one.state = state })
     give(Number(n) === 666 ? 500 : 200, {})
   })
   await new Promise(go => server.listen(0, '127.0.0.1', go))
@@ -250,6 +252,13 @@ test('all that it begins with can be read, and says who made it without calling 
   assert.ok(issues.every(({ body }) => !body.includes('@')))
   // Nobody else gets anything by saying who made it.
   assert.equal(sweepAll(Mod, [issue(1, issueOf(seeds.at(-1)).body, { by: 'someone' })], { owner: 'boss' }).waiting[0].by, 'someone')
+})
+test('one that a stopped run left open is closed by the next, and nobody else’s is', async () => {
+  const seeds = seedsIn(Mod, EXAMPLES).map((one, i) => real(i + 1, issueOf(one).body, { user: { login: BOT }, labels: [{ name: 'live' }], state: i === 3 ? 'open' : 'closed' }))
+  await github([...seeds, real(300, issueOf(seedsIn(Mod, EXAMPLES)[0]).body, { labels: [{ name: 'live' }] })], async ({ go, said }) => {
+    assert.match((await go('seed')).stdout, /^0 posted/)
+    assert.deepEqual(said.map(([how, n, , body]) => [how, n, body.state]), [['PATCH', 4, 'closed']])
+  })
 })
 test('each of them is posted once, and never again', async () => {
   await github([real(1, issueOf(seedsIn(Mod, EXAMPLES)[0]).body, { labels: [{ name: 'removed' }] })], async ({ go, said, work }) => {

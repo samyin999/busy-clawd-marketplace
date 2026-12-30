@@ -7,7 +7,7 @@ import { build } from '../site/build.mjs'
 import { issuesFrom } from './issues.mjs'
 import { readPost } from './post.mjs'
 import { issueOf, keyOf, seedsIn } from './seed.mjs'
-import { filesIn, FIX, LIVE, REFUSED, STATES, sweep, WAITS } from './sweep.mjs'
+import { BOT, filesIn, FIX, LIVE, REFUSED, STATES, sweep, WAITS } from './sweep.mjs'
 
 const { GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_EVENT_PATH, GITHUB_API_URL = 'https://api.github.com' } = process.env
 const [owner, repo] = (GITHUB_REPOSITORY ?? '/').split('/')
@@ -23,7 +23,8 @@ const quoted = says => `\`\`\`text\n${says.replaceAll('`', '’')}\n\`\`\``
 
 if (process.argv[2] === 'seed') {
   // Whatever became of one that was posted before, it isn’t posted again: it may have been taken down on purpose.
-  const there = new Set((await issuesFrom(ask)).flatMap(({ body, isPull }) => {
+  const issues = await issuesFrom(ask)
+  const there = new Set(issues.flatMap(({ body, isPull }) => {
     const files = isPull ? undefined : filesIn(body)
     const { is } = files === undefined || files === 'broken' ? {} : readPost(Mod, files)
     return is === undefined ? [] : [keyOf(is)]
@@ -31,11 +32,14 @@ if (process.argv[2] === 'seed') {
   const fresh = seedsIn(Mod, process.env.EXAMPLES ?? fileURLToPath(new URL('../examples', import.meta.url))).filter(({ is }) => !there.has(keyOf(is)))
   // GitHub wants a second between things that are written. They are up at once, so nothing has to be said on them.
   const rest = () => new Promise(go => setTimeout(go, Number(process.env.REST ?? 1100)))
+  const close = n => ask(`/issues/${n}`, 'PATCH', { state: 'closed', state_reason: 'completed' })
+  // A run that was stopped halfway may have left its last one open.
+  for (const { n } of issues.filter(({ by, isOpen, labels }) => by === BOT && isOpen && labels.includes(LIVE))) { await close(n); await rest() }
   for (const one of fresh) {
     const { title, body, labels } = issueOf(one)
     const { number } = await ask('/issues', 'POST', { title, body, labels: [LIVE, ...labels] })
     await rest()
-    await ask(`/issues/${number}`, 'PATCH', { state: 'closed', state_reason: 'completed' })
+    await close(number)
     await rest()
   }
   console.log(`${fresh.length} posted out of examples`)
