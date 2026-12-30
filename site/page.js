@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id)
-const { repo: REPO, support: SUPPORT, hearts: HEARTS = '' } = JSON.parse($('about').textContent)
+const { repo: REPO, support: SUPPORT, hearts: HEARTS = '', share: SHARE = '' } = JSON.parse($('about').textContent)
 const GITHUB = `https://github.com/${REPO}`
 /** Puts these in it, and leaves out what isn’t there. */
 const fill = (el, ...inside) => { el.replaceChildren(...inside.filter(one => one !== undefined && one !== null && one !== false)); return el }
@@ -242,7 +242,7 @@ const list = () => {
   const isLiked = $('sort').value === 'likes'
   // The one that asks for support comes first, however they are sorted, and then what is featured.
   const rank = ({ isFirst = false, asks = false }) => 2 * asks + isFirst
-  ofTheme.sort((one, other) => rank(other) - rank(one) || (isLiked ? likesOf(other) - likesOf(one) : 0) || other.n - one.n)
+  ofTheme.sort((one, other) => rank(other) - rank(one) || (isLiked ? likesOf(other) - likesOf(one) : 0) || Date.parse(other.at) - Date.parse(one.at) || other.n - one.n)
   // The group that is in use. Where there is little room only that one shows what is in it, and otherwise also all of them for everything.
   const open = TABS[tab].of ?? tab
   document.querySelector('.row').dataset.open = open
@@ -259,12 +259,12 @@ const list = () => {
 
 // ---- One of them ----
 const dialog = $('one')
-const copy = async (text, button) => {
+const copy = async (text, button, says = 'Copied! Paste it into Claude Code') => {
   try { await navigator.clipboard.writeText(text) } catch {
     const box = make('textarea', { value: text }); button.after(box); box.select(); document.execCommand('copy'); box.remove()
   }
   const was = button.textContent
-  button.textContent = 'Copied! Paste it into Claude Code'
+  button.textContent = says
   setTimeout(() => { button.textContent = was }, 4000)
 }
 /** What Claude is asked to do: only names made of plain letters are in it, never what somebody called their costume. */
@@ -306,7 +306,7 @@ const show = post => {
   const { box, begin, change } = holder(post, 4)
   const names = mainOf(post).filter(({ team }) => !team).map(({ name }) => name)
   fill($('one-in'), box, make('div', { className: 'about' }, make('h2', {}, post.name), placesFor(post, change)),
-    make('p', { className: 'fine' }, `${kindOf(post)} · by `, link(`https://github.com/${encodeURIComponent(post.by)}`, post.by), ` · ${new Date(post.at).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' })}`),
+    make('p', { className: 'fine' }, `${kindOf(post)} · by `, post.isShared ? post.by : link(`https://github.com/${encodeURIComponent(post.by)}`, post.by), ` · ${new Date(post.at).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' })}`),
     names.length > 1 && make('p', { className: 'fine' }, `In it: ${names.join(', ')}.`),
     post.asks ? jar(post) : getIt(post),
     post.note && make('p', { className: 'fine' }, `${NOTES[post.note].says} `, link(NOTES[post.note].at, NOTES[post.note].link), '.'),
@@ -329,7 +329,26 @@ const trials = (post, place) => {
   const made = all.map(([says, how, story]) => ({ ...stage(post, 2, place, story), says, how }))
   return { el: make('div', { className: 'trials' }, ...made.map(({ el, says, how }) => make('figure', { className: how }, el, make('figcaption', { className: 'fine' }, says)))), begin: () => made.forEach(({ begin }) => begin()) }
 }
-const poster = $('post')
+const poster = $('post'), drop = $('drop')
+/** Sends a form to where things are shared, and has its answer. A preview only shows how it goes. */
+const sendTo = async form => {
+  if (SHARE === 'here') return { ok: true, name: form.get('name'), code: 'only-apreview', says: 'This is only a preview, so nothing was sent.' }
+  try { return await (await fetch(SHARE, { method: 'POST', body: form, signal: AbortSignal.timeout(20_000) })).json() } catch { return { ok: false, says: 'That didn’t get through. Try again in a moment.' } }
+}
+const formOf = fields => { const form = new FormData(); fields.forEach(field => form.append(...field)); return form }
+/** What somebody’s own Claude is asked to do. Only the files that are meant are sent, and it says so. */
+const PROMPT = `Please share my busy-clawd costume or animation on the busy-clawd marketplace, ${$('home').href}. What I want to share is at the end.
+
+1. Find its .json file in ~/.claude/busy-clawd. A folder in there that ends in -cli is for a terminal (cli), and the others are for the app (desktop). If I mean a team, it is a folder of its own, and all the files in it belong together. Leave out Basic and Extra, which came with busy-clawd. If it isn't clear which one I mean, show me what is there and ask.
+2. If I didn't say which name to put on it, ask me. It is shown on the page, and "someone" is fine too.
+3. Send that file and nothing else, in a field called desktop or cli. In Windows PowerShell it is curl.exe:
+
+   curl -sS --form-string "by=NAME" -F "desktop=@FILE.json" ${/^https?:/.test(SHARE) ? SHARE : 'https://ADDRESS/'}
+
+   For a team, add another -F for each of its files, all in one command. Two things that don't belong together are two commands.
+4. The answer is JSON. With "ok": true, tell me what "says" says, and the code that takes it down again. Otherwise tell me what is wrong, and offer to fix it.
+
+What I want to share: `
 const pack64 = async text => {
   const bytes = new Uint8Array(await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer())
   return btoa(Array.from(bytes, one => String.fromCharCode(one)).join('')).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')
@@ -339,19 +358,22 @@ const given = Object.fromEntries(Object.keys(PLACES).map(place => [place, []]))
 let adds = 'desktop'
 /** What somebody has filled in already, which stays as the form is made again with a file for another place. */
 let filled = {}
+/** The name somebody puts on theirs, also on the next one. */
+let signs = '', isSigning = false
+const NO_GITHUB = 'Share it without GitHub'
 const allGiven = () => Object.entries(given).flatMap(([place, its]) => its.map(one => ({ ...one, place })))
 const give = (place, its) => { given[place] = its; if (allGiven().length === its.length) filled = {} }
 /** Which place is being added to, and what there is already. */
 const mark = () => {
   fill($('for'), ...Object.entries(PLACES).flatMap(([place, called], i) => {
     const one = make('button', { type: 'button', ariaPressed: String(place === adds) }, called)
-    one.addEventListener('click', () => { adds = place; looksAt.set('draft', place); $('paste').value = ''; check(); $('for').children[i].focus() })
+    one.addEventListener('click', () => { adds = place; looksAt.set('draft', place); check(); $('for').children[i].focus() })
     return i === 0 ? [one] : ['/', one]
   }))
   fill($('has'), ...Object.entries(given).filter(([, its]) => its.length > 0).map(([place, its]) => {
     const out = make('button', { type: 'button', className: 'close', ariaLabel: `Take out what is for ${PLACES[place]}` }, '×')
-    out.addEventListener('click', () => { give(place, []); $('paste').value = ''; check(); $('files').focus() })
-    return make('p', { className: 'fine' }, make('b', {}, PLACES[place]), ` ${its.map(({ name }) => name || 'pasted').join(', ')}`, out)
+    out.addEventListener('click', () => { give(place, []); check(); $('files').focus() })
+    return make('p', { className: 'fine' }, make('b', {}, PLACES[place]), ` ${its.map(({ name }) => name).join(', ')}`, out)
   }))
 }
 const check = async () => {
@@ -360,6 +382,9 @@ const check = async () => {
   draftOf.post = undefined
   mark()
   const all = allGiven()
+  // With something in it there is one thing to do, and the rest is out of the way.
+  $('ask').hidden = !SHARE || all.length > 0
+  drop.classList.toggle('is-less', all.length > 0)
   if (all.length === 0) { hang(); return void result.replaceChildren() }
   const { is, wrong } = readPost(Mod, { files: all })
   if (wrong !== undefined) { hang(); return void result.replaceChildren(make('p', { className: 'wrong', role: 'alert' }, make('b', {}, 'Not yet: '), wrong)) }
@@ -377,16 +402,38 @@ const check = async () => {
     looks.begin()
   }
   const called = isMany && make('input', { id: 'called', value: filled.name ?? is.name, maxLength: 30, autocomplete: 'off' })
-  const goes = link('', 'Post it on GitHub', { className: 'main' })
+  const goes = link('', 'Share it with GitHub', { className: 'main' }), told = make('p', { className: 'fine', hidden: true }, 'GitHub opens with everything filled in. Press ', make('b', {}, 'Create'), ' there, and that’s it.')
+  goes.addEventListener('click', () => { told.hidden = false })
   const about = make('select', { id: 'about-what' }, make('option', { value: '' }, 'none of these'), ...Object.entries(THEMES).map(([value, title]) => make('option', { value, selected: value === filled.theme }, title)))
-  const point = async () => { const name = (called && called.value.trim()) || is.name; goes.href = `${GITHUB}/issues/new?${new URLSearchParams({ template: 'post.yml', title: name, post: MARK + (await pack64(toPack({ name: isMany ? name : '', theme: about.value || undefined, files: is.files }))) })}` }
+  const nameNow = () => (called && called.value.trim()) || is.name
+  const point = async () => { const name = nameNow(); goes.href = `${GITHUB}/issues/new?${new URLSearchParams({ template: 'post.yml', title: name, post: MARK + (await pack64(toPack({ name: isMany ? name : '', theme: about.value || undefined, files: is.files }))) })}` }
   await point()
   if (called) called.addEventListener('input', () => { filled.name = called.value; point() })
   about.addEventListener('change', () => { filled.theme = about.value; point() })
+  const by = make('input', { id: 'by', value: signs, maxLength: 30, placeholder: 'someone', autocomplete: 'off' }), shares = make('button', { type: 'button', className: 'main' }, NO_GITHUB), not = make('p', { className: 'wrong', role: 'alert', hidden: true })
+  // A name is only asked for where there is no GitHub name.
+  const without = make('button', { type: 'button', hidden: isSigning }, 'Share it without your GitHub account')
+  const signing = make('div', { hidden: !isSigning }, make('label', { className: 'called' }, 'Your name', by), not, make('div', { className: 'buttons' }, shares))
+  without.addEventListener('click', () => { isSigning = true; signing.hidden = false; without.hidden = told.hidden = true; by.focus(); signing.scrollIntoView({ block: 'nearest' }) })
+  by.addEventListener('input', () => { signs = by.value })
+  by.addEventListener('keydown', e => { if (e.key === 'Enter') shares.click() })
+  shares.addEventListener('click', async () => {
+    const name = nameNow()
+    shares.disabled = true; shares.textContent = 'Sharing…'; not.hidden = true
+    const got = await sendTo(formOf([['by', by.value], ['name', name], ['theme', about.value], ...entriesOf(is).map(({ place, slug, data: one }) => [place, new Blob([JSON.stringify(one)], { type: 'application/json' }), `${slug}.json`])]))
+    shares.disabled = false; shares.textContent = NO_GITHUB
+    if (got.ok !== true) { not.textContent = got.says ?? 'That didn’t get through. Try again in a moment.'; not.hidden = false; return }
+    const copies = make('button', { type: 'button' }, 'Copy the code'), thanks = make('div', { tabIndex: -1 }, make('h3', {}, 'Thank you!'), make('p', {}, `“${got.name}” is in. Somebody looks at it first, and it is usually up within a day.`), make('p', {}, 'Keep this code, in case you want to take it down one day:', make('code', {}, got.code)), make('div', { className: 'buttons' }, copies), SHARE === 'here' && make('p', { className: 'fine' }, got.says))
+    copies.addEventListener('click', () => copy(got.code, copies, 'Copied!'))
+    $('thanks').prepend(thanks)
+    // Somebody may have put in another one meanwhile, and that stays.
+    if (draftOf.post === post) { Object.keys(given).forEach(place => give(place, [])); check() }
+    thanks.focus(); thanks.scrollIntoView({ block: 'nearest' })
+  })
   fill(result, shown, called ? make('label', { className: 'called' }, 'What it is called', called) : make('h3', {}, is.name), make('p', { className: 'fine' }, `${kindOf(post)} · for ${is.places.map(place => PLACES[place]).join(' and ')}`),
-    make('label', { className: 'called' }, 'Theme', about),
     ...[...new Set(hints)].slice(0, 2).map(one => make('p', { className: 'fine' }, make('b', {}, 'Could be better: '), one)),
-    make('div', { className: 'buttons' }, goes), make('p', { className: 'fine' }, 'GitHub opens with everything filled in. Press ', make('b', {}, 'Create'), ' there. Once it has been looked at it goes up under your GitHub name, usually within a day.'))
+    make('label', { className: 'called' }, 'Theme', about), make('div', { className: 'buttons' }, goes, SHARE && without), told, SHARE && signing,
+    make('p', { className: 'fine means' }, 'Sharing means that it is yours to share, and that anyone may use it and change it.'))
   look()
 }
 const MOST_BYTES = 100_000
@@ -394,7 +441,6 @@ const take = async files => {
   const some = [...files].filter(({ name }) => /\.json$/i.test(name))
   if (some.length === 0) return void $('result').replaceChildren(make('p', { className: 'wrong', role: 'alert' }, 'A costume or an animation is a .json file.'))
   give(adds, await Promise.all(some.slice(0, 40).map(async file => ({ name: file.name, text: await file.slice(0, MOST_BYTES).text() }))))
-  $('paste').value = ''
   check()
 }
 /** A pack is a folder, and that may be dropped as it is. */
@@ -405,12 +451,19 @@ const filesFrom = async ({ items, files }) => {
   const inside = await Promise.all(entries.map(entry => (entry.isFile ? [entry] : new Promise((yes, no) => entry.createReader().readEntries(yes, no)))))
   return Promise.all(inside.flat().filter(entry => entry.isFile).map(fileOf))
 }
-const drop = $('drop')
 for (const type of ['dragover', 'dragenter']) poster.addEventListener(type, e => { e.preventDefault(); drop.classList.add('is-over') })
 for (const type of ['dragleave', 'drop']) poster.addEventListener(type, () => drop.classList.remove('is-over'))
 poster.addEventListener('drop', async e => { e.preventDefault(); take(await filesFrom(e.dataTransfer)) })
 $('files').addEventListener('change', e => { take(e.target.files); e.target.value = '' })
-$('paste').addEventListener('input', e => { const text = e.target.value.trim(); give(adds, text === '' ? [] : [{ name: '', text }]); check() })
+$('ask').hidden = $('undo').hidden = !SHARE
+$('prompt').addEventListener('click', () => copy(PROMPT, $('prompt')))
+$('take-down').addEventListener('click', async () => {
+  const code = $('code').value.trim()
+  if (code === '') return $('code').focus()
+  $('take-down').disabled = true
+  $('undone').textContent = (await sendTo(formOf([['remove', code]]))).says ?? ''
+  $('take-down').disabled = false
+})
 mark()
 
 // ---- Getting around: every one of them has a link ----

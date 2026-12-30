@@ -78,6 +78,10 @@ Change a number, save, and he has the new one a few seconds later. Everything el
 2. **Does it look right?** Drop it on [Post yours](https://samyin999.github.io/busy-clawd-marketplace/#post). It shows him on a light and on a dark screen, and in a costume also at his computer and asleep. Nothing is sent by that.
 3. **Is it good?** Go through [the checklist](STANDARDS.md#checklists).
 
-## Post it
+## Share it
 
-On the same page, press **Post it on GitHub**, and then **Create**. Somebody looks at it, and usually within a day it is up, under your GitHub name.
+On the same page, press **Share it with GitHub**, and then **Create** there: it goes up under your GitHub name. Or press **Share it without your GitHub account**, type a name, and press **Share it without GitHub**. Then keep the code you get, in case you want to take it down one day.
+
+Somebody looks at it, and usually within a day it is up.
+
+Or press **Copy the prompt** there, and paste it into Claude Code with what you want to share.

@@ -66,6 +66,8 @@ export const readPost = (Mod, { name = '', theme, files }) => {
 }
 /** All files of a post, one after another. */
 export const entriesOf = ({ files }) => Object.entries(files).flatMap(([place, its]) => Object.entries(its).map(([slug, data]) => ({ place, slug, data })))
+/** What makes two posts the same: what is drawn, whatever they are called. */
+export const keyOf = is => JSON.stringify(entriesOf(is).map(({ place, data }) => [place, data]))
 
 /** A post in as few letters as there can be, which is what goes into the link to GitHub and comes back in the issue. */
 export const MARK = 'clawd1.'

@@ -1,0 +1,10 @@
+{
+  // The same as wrangler.jsonc, for trying it on one’s own computer beside `node tools/serve.mjs`: npx wrangler dev -c share/local.jsonc --port 17016 --ip 127.0.0.1
+  "name": "busy-clawd-share-local",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "vars": { "SITES": ["http://127.0.0.1:17012"], "SITE": "http://127.0.0.1:17012/", "KEY": "only-for-trying-it-out-here" },
+  "durable_objects": { "bindings": [{ "name": "SHARED", "class_name": "Shared" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Shared"] }]
+}

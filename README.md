@@ -21,7 +21,7 @@ No drawing and no code. Just ask Claude Code:
 
 > make busy-clawd an animation in which he flies a kite
 
-Then drop the file on **[Post yours](https://samyin999.github.io/busy-clawd-marketplace/#post)**, see him in it, and press the button. Every post is looked at before it goes up, usually within a day.
+Then drop the file on **[Post yours](https://samyin999.github.io/busy-clawd-marketplace/#post)**, see him in it, and share it, with GitHub or without an account. Or press **Copy the prompt** there, and your own Claude shares it for you. Every post is looked at before it goes up, usually within a day.
 
 - **[Make your own](making/README.md):** your first animation, step by step
 - **[What makes a good one](making/STANDARDS.md):** the standards, and how to test yours
@@ -30,9 +30,9 @@ Then drop the file on **[Post yours](https://samyin999.github.io/busy-clawd-mark
 ## Good to know
 
 - **It's safe:** a file only holds letters, colors and numbers, and nothing in it is ever run.
-- **Hearts:** one click, and no account. No names or addresses are kept.
-- **Changing yours:** edit your post on GitHub. To take it down, delete what's in it.
-- **Posting** means that you made it or may share it, and that anyone may use it and change it.
+- **Hearts and sharing** need no account, and no addresses are kept. A name you type is only a name.
+- **Taking yours down:** you get a code when you share something. Type it in at the bottom of Post yours. If you posted on GitHub, delete what's in your post there.
+- **Sharing** means that you made it or may share it, and that anyone may use it and change it.
 - **Something shouldn't be there?** Press **Report** on it.
 
 Fan-made. Not from Anthropic or any game company. The code is under the [MIT licence](LICENSE).
@@ -44,8 +44,9 @@ Fan-made. Not from Anthropic or any game company. The code is under the [MIT lic
 | `making/` | the guides. `FORMAT.md` comes from busy-clawd by itself |
 | `site/` | the page (`node site/preview.mjs` makes one to look at) |
 | `bot/` | reads the posts, checks each file and makes the page. It runs on GitHub and can't change the code |
-| `bot/reviewed.json` | what was looked at, and exactly which version of it |
-| `hearts/` | the little program that counts the hearts |
+| `bot/reviewed.json` | what was looked at of the posts on GitHub, and exactly which version of it |
+| `posts/` | what was shared without an account and may be on the page |
+| `hearts/`, `share/` | the little programs that count the hearts, and take in what is shared |
 | `examples/` | what the marketplace began with. What is added to `examples/list.json` is posted by itself |
 | `clawd/` | busy-clawd's own code, which reads and draws each file (`node clawd/update.mjs <busy-clawd folder>`) |
 | `tools/` | checking a file (`node tools/check.mjs <file or folder>`), looking at posts before they go up, and trying the page |

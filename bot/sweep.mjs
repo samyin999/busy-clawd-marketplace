@@ -3,8 +3,7 @@
 // is only a label. Nothing here talks to GitHub, which is what `run.mjs` is for.
 import { createHash } from 'node:crypto'
 import { inflateRawSync } from 'node:zlib'
-import { fromPack, MARK, NOTES, readPost, THEMES } from './post.mjs'
-import { keyOf } from './seed.mjs'
+import { fromPack, keyOf, MARK, NOTES, readPost, THEMES } from './post.mjs'
 
 export const LIVE = 'live', WAITS = 'waiting', FIX = 'needs-fix', REFUSED = 'refused'
 /** One of these is on every post, and says how it stands. */
@@ -44,7 +43,7 @@ const markOf = ({ name, files }) => createHash('sha256').update(JSON.stringify([
  * All issues in, and out come the `posts` for the page, those `waiting` to be looked at, and what to `tell` on GitHub: `{ n, is, says }`, where `is` is the label
  * that belongs there now. Only what the `owner` of all this made may ask for support. `changed` is the issue that was just written or edited, which gets an answer even if it still isn’t right.
  */
-export const sweep = (Mod, issues, { changed, owner, reviewed = {} } = {}) => {
+export const sweep = (Mod, issues, { changed, owner, reviewed = {}, shared = [], gone = [] } = {}) => {
   const all = issues.filter(({ isPull }) => !isPull).sort((one, other) => one.n - other.n)
   // Closing a report is how to say that a post is fine: only open ones count, and each person once.
   const reports = new Map()
@@ -78,6 +77,14 @@ export const sweep = (Mod, issues, { changed, owner, reviewed = {} } = {}) => {
     settle(looked === undefined ? WAITS : looked ? LIVE : REFUSED, looked === false ? says : undefined)
     if (looked === undefined) waiting.push({ ...post, mark })
     else if (looked && (reports.get(n)?.size ?? 0) < REPORTS_TO_HIDE) posts.push(post)
+  }
+
+  // What was shared without an account has been looked at already, and is read again all the same.
+  for (const { n, by, at, ...rest } of shared.filter(one => !gone.includes(one.n))) {
+    const { is } = readPost(Mod, fromPack(JSON.stringify(rest)) ?? { files: [] })
+    if (is === undefined || seen.has(keyOf(is)) || (reports.get(n)?.size ?? 0) >= REPORTS_TO_HIDE) continue
+    seen.set(keyOf(is), n)
+    posts.push({ n, by, at, likes: 0, isShared: true, ...is })
   }
 
   return { posts, waiting, tell }

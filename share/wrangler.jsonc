@@ -1,0 +1,13 @@
+{
+  // Sharing on the marketplace without an account. Nothing to pay: it is within what Cloudflare gives for free. Its one secret, KEY, is only in Cloudflare
+  // and with who looks at the posts: npx wrangler secret put KEY
+  "name": "busy-clawd-share",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "vars": { "SITES": ["https://samyin999.github.io"], "SITE": "https://samyin999.github.io/busy-clawd-marketplace/" },
+  "durable_objects": { "bindings": [{ "name": "SHARED", "class_name": "Shared" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Shared"] }]
+}

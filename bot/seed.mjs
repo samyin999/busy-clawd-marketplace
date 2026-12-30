@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { deflateRawSync } from 'node:zlib'
-import { entriesOf, MARK, readPost, toPack } from './post.mjs'
+import { MARK, readPost, toPack } from './post.mjs'
 
 const textOf = path => ({ name: path.split(/[\\/]/).pop(), text: readFileSync(path, 'utf8') })
 /** What is for a terminal is in a folder that says so, as in anybody’s own. */
@@ -19,8 +19,6 @@ export const seedsIn = (Mod, folder) => {
     return { at, labels, ...one, is }
   })
 }
-/** What makes two posts the same: what is drawn, whatever they are called. */
-export const keyOf = is => JSON.stringify(entriesOf(is).map(({ place, data }) => [place, data]))
 /** The issue for one. Who made it is named without an `@`, so that nobody hears about it from here. */
 export const issueOf = ({ by, from, labels, is }) => ({
   title: is.name,

@@ -5,8 +5,9 @@ import { fileURLToPath } from 'node:url'
 import * as Mod from '../clawd/reader.mjs'
 import { build } from '../site/build.mjs'
 import { issuesFrom } from './issues.mjs'
-import { readPost } from './post.mjs'
-import { issueOf, keyOf, seedsIn } from './seed.mjs'
+import { keyOf, readPost } from './post.mjs'
+import { issueOf, seedsIn } from './seed.mjs'
+import { goneNow, sharedIn } from './shared.mjs'
 import { BOT, filesIn, FIX, LIVE, REFUSED, STATES, sweep, WAITS } from './sweep.mjs'
 
 const { GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_EVENT_PATH, GITHUB_API_URL = 'https://api.github.com' } = process.env
@@ -47,10 +48,13 @@ if (process.argv[2] === 'seed') {
   const event = GITHUB_EVENT_PATH && existsSync(GITHUB_EVENT_PATH) ? JSON.parse(readFileSync(GITHUB_EVENT_PATH, 'utf8')) : {}
   const changed = ['opened', 'edited', 'reopened'].includes(event.action) ? event.issue?.number : undefined
   const reviewed = JSON.parse(readFileSync(process.env.REVIEWED ?? new URL('reviewed.json', import.meta.url), 'utf8'))
-  const { posts, waiting, tell } = sweep(Mod, await issuesFrom(ask), { changed, owner, reviewed })
+  const { url: share } = JSON.parse(readFileSync(new URL('../site/share.json', import.meta.url), 'utf8')), at = process.env.SHARE ?? share
+  const gone = await goneNow(at, process.env.SITE ?? SITE)
+  const { posts, waiting, tell } = sweep(Mod, await issuesFrom(ask), { changed, owner, reviewed, gone, shared: sharedIn(process.env.POSTS ?? fileURLToPath(new URL('../posts', import.meta.url))) })
   mkdirSync('work', { recursive: true })
   writeFileSync('work/tell.json', JSON.stringify(tell))
   const { kb } = build({ posts, out: 'work/site', repo: `${owner}/${repo}`, site: SITE })
+  if (at) writeFileSync('work/site/gone.json', JSON.stringify(gone))
   const says = `${posts.length} posts on the page (${kb} KB), ${waiting.length} waiting, ${tell.length} to tell`
   console.log(says)
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${says}\n`)

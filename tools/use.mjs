@@ -57,7 +57,7 @@ export default async ({ open, run, shoot, wait, requests, ask }) => {
   // ---- Downloading
   const saved = 'work/shots/shark-by-samyin999.json'
   const cardOf = name => `[...document.querySelectorAll('.card')].find(c => c.querySelector('h3').textContent === '${name}')`
-  const inFolder = () => (existsSync('work/shots') ? readdirSync('work/shots').join() : ''), already = inFolder(), press = () => run(`document.querySelector('#one .buttons .main').click()`)
+  const inFolder = () => (existsSync('work/shots') ? readdirSync('work/shots').filter(one => /\.(json|zip)$/.test(one)).join() : ''), already = inFolder(), press = () => run(`document.querySelector('#one .buttons .main').click()`)
   await run(`${cardOf('Shark')}.querySelector('.get').click()`); await wait(900)
   is(await run(`document.getElementById('one').open && document.querySelector('#one h2').textContent === 'Shark' && document.querySelector('#one .buttons .main').textContent === 'Download'`), 'Download in the list only opens it')
   is(inFolder() === already, 'and nothing is saved by that', inFolder()); await press(); await wait(900)
@@ -78,9 +78,9 @@ export default async ({ open, run, shoot, wait, requests, ask }) => {
   await run(`location.hash = '#post'`); await wait(400); is(await run(`document.getElementById('post').open`), 'Post yours opens')
   const said = () => run(`document.getElementById('result').textContent`)
   await files(['examples/costumes-desktop/Muffins/bakery.json']); is(/isn’t complete/.test(await said()), 'a team without its costumes isn’t let through', await said())
-  await type('#paste', '{ "name": "x", "hat": 3 }'); await wait(300); is(/Not yet: hat/.test(await said()), 'a broken one says what is wrong', await said())
-  is(await run(`!document.querySelector('#result a')`), 'and can’t be posted')
-  const goes = async () => new URL(await run(`document.querySelector('#result a.main').href`))
+  writeFileSync('work/broken.json', '{ "name": "x", "hat": 3 }'); await files(['work/broken.json']); is(/Not yet: hat/.test(await said()), 'a broken one says what is wrong', await said())
+  is(await run(`!document.querySelector('#result a, #result button')`), 'and can’t be shared')
+  const goes = async () => new URL(await run(`document.querySelector('#result a[href*="issues/new"]').href`))
   const arrives = (url, n = 1) => sweep(Mod, [{ n, by: 'me', at: '2027-01-01T00:00:00Z', labels: [], likes: 0, isOpen: true, isPull: false, body: `### Costume or animation\n\n\`\`\`json\n${url.searchParams.get('post')}\n\`\`\`` }]).waiting[0]
   await files(['examples/animations-desktop/kite.json']); let url = await goes(); is(arrives(url)?.name === 'Flies a kite', 'an animation comes out on the other side')
   await files(['bakery', 'cherry', 'chocolate'].map(one => `examples/costumes-desktop/Muffins/${one}.json`)); await type('#called', 'My “muffins”'); await pick('#about-what', 'food'); url = await goes()

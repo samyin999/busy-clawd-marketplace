@@ -17,7 +17,7 @@ const ABOUT = 'Animations and costumes for busy-clawd, the small pixel Clawd on 
 /** Him in his top hat. Everything is on even numbers, so it is sharp at 16 pixels as well. */
 const ICON = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#d97757" d="M4 10h24v16H4zM0 18h4v4H0zM28 18h4v4h-4zM6 26h2v6H6zM10 26h2v6h-2zM20 26h2v6h-2zM24 26h2v6h-2z"/><path fill="#1f1e1d" d="M8 14h2v4H8zM22 14h2v4h-2z"/><path fill="#5c6178" d="M10 0h12v6H10zM6 8h20v2H6z"/><path fill="#c8323c" d="M10 6h12v2H10z"/></svg>')}`
 
-export const build = ({ posts, out, repo, site, isPreview = false, support = JSON.parse(file('support.json')), hearts = isPreview ? 'here' : JSON.parse(file('hearts.json')).url }) => {
+export const build = ({ posts, out, repo, site, isPreview = false, support = JSON.parse(file('support.json')), hearts = isPreview ? 'here' : JSON.parse(file('hearts.json')).url, share = isPreview ? 'here' : JSON.parse(file('share.json')).url }) => {
   if (support.url === '' && isPreview) support.url = 'https://ko-fi.com/'
   // With nowhere to go for it, nothing asks for support.
   const all = posts.map(({ asks, ...post }) => ({ ...post, ...(asks && support.url !== '' && { asks }) }))
@@ -31,7 +31,7 @@ export const build = ({ posts, out, repo, site, isPreview = false, support = JSO
 <meta charset="utf-8">
 <title>${TITLE}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src ${sum(first)} ${sum(second)}; connect-src 'self'${/^https?:/.test(hearts) ? ` ${new URL(hearts).origin}` : ''}; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src ${sum(first)} ${sum(second)}; connect-src 'self'${[hearts, share].filter(one => /^https?:/.test(one)).map(one => ` ${new URL(one).origin}`).join('')}; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="${ABOUT}">
 <meta property="og:title" content="${TITLE}">
@@ -61,14 +61,18 @@ ${file('style.css')}</style>
 <div id="missed" class="missed" role="status" popover="manual">Your heart didn’t get through. Try again in a moment.</div>
 <dialog id="one" aria-label="One of them"><div class="in"><button type="button" class="close" aria-label="Close">×</button><div id="one-in"></div></div></dialog>
 <dialog id="post" aria-labelledby="post-title"><div class="in"><button type="button" class="close" aria-label="Close">×</button><h2 id="post-title">Post yours</h2>
-<p class="told"><b>Every post is looked at before it goes up.</b> That usually takes about a day.</p>
-<p>Nothing made yet? Just ask Claude: <b>make busy-clawd a costume of a beekeeper</b>. The file is then in <code>~/.claude/busy-clawd</code>. Here is <a href="https://github.com/${repo}/blob/main/making/STANDARDS.md" target="_blank" rel="noopener">what makes a good one</a>.</p>
+<label id="drop"><input id="files" type="file" accept=".json" multiple><span><strong>Drag your own animation or costume here!</strong><br>or <b>choose a file</b>. <span class="fine">For a team, drop its whole folder.</span></span></label>
 <div class="about for"><p>Drawn for</p><span class="places" id="for" role="group" aria-label="What it was drawn for"></span></div>
-<label id="drop"><input id="files" type="file" accept=".json" multiple><span>Drop it here, or <b>choose a file</b>.<br><span class="fine">For a team, drop its whole folder.</span></span></label>
 <div id="has"></div>
-<details><summary>Or paste it</summary><textarea id="paste" aria-label="The text of the file" spellcheck="false"></textarea></details>
-<div id="result" aria-live="polite"></div></div></dialog>
-<script type="application/json" id="about">${data({ repo, support, hearts })}</script>
+<div id="result" aria-live="polite"></div>
+<div id="thanks" aria-live="polite"></div>
+<div id="ask" hidden><h3>Or have Claude share it for you</h3>
+<p>Copy this prompt, paste it into your own Claude Code together with what you want to share, and it does the rest.</p>
+<div class="buttons"><button type="button" class="main" id="prompt">Copy the prompt</button></div></div>
+<div class="end"><p>Nothing made yet? Just ask Claude: <b>make busy-clawd a costume of a beekeeper</b>. Here is <a href="https://github.com/${repo}/blob/main/making/STANDARDS.md" target="_blank" rel="noopener">what makes a good one</a>.</p>
+<p>Every post is looked at before it goes up, usually within a day.</p>
+<details id="undo" hidden><summary>Take down something you shared</summary><label class="called">The code you were given<input id="code" autocomplete="off" spellcheck="false" maxlength="40"></label><div class="buttons"><button type="button" id="take-down">Take it down</button></div><p class="fine" id="undone" role="status"></p></details></div></div></dialog>
+<script type="application/json" id="about">${data({ repo, support, hearts, share })}</script>
 ${isPreview ? `<script type="application/json" id="posts">${data(all)}</script>\n` : ''}<script>${first}</script>
 <script type="module">${second}</script>
 </body>
