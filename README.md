@@ -1,44 +1,54 @@
 # busy-clawd marketplace
 
-Animations and costumes for [busy-clawd](https://github.com/samyin999/busy-clawd), made by and for Clawd enjoyers.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/lineup-dark.gif">
+  <img src="docs/lineup-light.gif" alt="Six Clawds on a message box: a shark, one who flies a kite, a beekeeper, one who waters a flower, one who is flat broke, and salmon sushi">
+</picture>
 
-**[Open the marketplace](https://samyin999.github.io/busy-clawd-marketplace/)**
+Costumes and animations for [busy-clawd](https://github.com/samyin999/busy-clawd), made by and for Clawd enjoyers. All of it is free, and always will be.
 
-Everything is free, and always will be. Fan-made, not from Anthropic or any game company.
+### → [Open the marketplace](https://samyin999.github.io/busy-clawd-marketplace/)
 
-## Getting one
+## Get one
 
-Press **Download** and put the file where the page says, in `~/.claude/busy-clawd`. A few seconds later it is in his wardrobe. You need busy-clawd 3.0.0 or newer.
+Press **Download** and put the file in the folder it names. A few seconds later he has it. You need busy-clawd 3.0.0 or newer.
 
-## Posting yours
+## Make one
 
-1. Ask Claude Code to make one: "make busy-clawd a costume of a beekeeper". Here is [how a file is written](making/FORMAT.md), and [what a good one lives up to](making/STANDARDS.md).
-2. Drop the file on [Post yours](https://samyin999.github.io/busy-clawd-marketplace/#post). It shows him in it, and says if something is wrong.
-3. Press the button. GitHub opens with everything filled in, and you press **Create**.
+No drawing and no code. Just ask Claude Code:
 
-Every post is looked at before it goes up, usually within a day. To change yours, edit it on GitHub. To take it down, delete what is in it.
+> make busy-clawd a costume of a beekeeper
 
-A file only holds letters, colors and numbers. Nothing in it is ever run.
+> make busy-clawd an animation in which he flies a kite
+
+Then drop the file on **[Post yours](https://samyin999.github.io/busy-clawd-marketplace/#post)**, see him in it, and press the button. Every post is looked at before it goes up, usually within a day.
+
+- **[Make your own](making/README.md):** your first animation, step by step
+- **[What makes a good one](making/STANDARDS.md):** the standards, and how to test yours
+- **[How a file is written](making/FORMAT.md):** every letter and number
 
 ## Good to know
 
-- Each post is an [issue](https://github.com/samyin999/busy-clawd-marketplace/issues?q=label%3Alive).
-- Hearts need no account. They are counted by the little program in [hearts](hearts), which keeps no names and no addresses.
-- By posting you say that you made it or may share it, and that anyone may use it and change it.
-- Something shouldn't be there? Press **Report** on it.
+- **It's safe:** a file only holds letters, colors and numbers, and nothing in it is ever run.
+- **Hearts:** one click, and no account. No names or addresses are kept.
+- **Changing yours:** edit your post on GitHub. To take it down, delete what's in it.
+- **Posting** means that you made it or may share it, and that anyone may use it and change it.
+- **Something shouldn't be there?** Press **Report** on it.
 
-The code is under the [MIT licence](LICENSE).
+Fan-made. Not from Anthropic or any game company. The code is under the [MIT licence](LICENSE).
 
-<details><summary>How it works</summary>
+<details><summary><b>Working on the marketplace</b></summary>
 
 | | |
 | --- | --- |
-| `bot/` | reads the issues, checks each file, and makes the page. It runs on GitHub and can't change the code |
-| `bot/reviewed.json` | what was looked at, and exactly which version of it |
-| `clawd/` | busy-clawd's own code, which reads and draws each file (`node clawd/update.mjs <busy-clawd folder>`) |
-| `examples/` | what the marketplace began with. What is added to `examples/list.json` is posted by itself |
+| `making/` | the guides. `FORMAT.md` comes from busy-clawd by itself |
 | `site/` | the page (`node site/preview.mjs` makes one to look at) |
-| `tools/` | looking at posts before they go up, and trying the page |
+| `bot/` | reads the posts, checks each file and makes the page. It runs on GitHub and can't change the code |
+| `bot/reviewed.json` | what was looked at, and exactly which version of it |
+| `hearts/` | the little program that counts the hearts |
+| `examples/` | what the marketplace began with. What is added to `examples/list.json` is posted by itself |
+| `clawd/` | busy-clawd's own code, which reads and draws each file (`node clawd/update.mjs <busy-clawd folder>`) |
+| `tools/` | checking a file (`node tools/check.mjs <file or folder>`), looking at posts before they go up, and trying the page |
 | `test/` | `node --test` |
 
 </details>

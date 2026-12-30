@@ -1,4 +1,4 @@
-<!-- Made by clawd/update.mjs from busy-clawd 3.0.0. Change it there: skills/make/SKILL.md -->
+<!-- Made by clawd/update.mjs from busy-clawd 3.0.1. Change it there: skills/make/SKILL.md -->
 # How a file is written
 
 Each costume, team and animation is one small `.json` file, and only data. You don’t have to write one by hand: ask Claude Code for it. What makes a good one is in [STANDARDS.md](STANDARDS.md).
@@ -21,6 +21,7 @@ row 15  xxxxxxxxxxxxxxxxxxxxxxxx   the last row of him. Below it are his legs
 Colors: `r` red `R` dark red `e` light red `a` orange `A` dark orange `o` gold `O` dark gold `Y` yellow `h` straw `t` tan `T` brown `d` dark brown `g` green `G` light green
 `L` lime `m` mint `q` teal `b` light blue `f` sky blue `u` blue `n` navy `N` light navy `v` purple `V` dark purple `c` pink `C` dark pink `w` white `p` pale gray `l` light gray
 `y` gray `K` dark gray `k` near black `x` his skin `i` ink. For black use `k`: `i` is gone on a dark screen. Any others go in `colors`, a letter or digit each.
+White gets a gray edge by itself, so it shows on a light screen. A pale color of your own doesn't: give it a darker edge.
 
 ## A costume
 
