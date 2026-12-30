@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Post an animation or a costume from the page
+    url: https://samyin999.github.io/busy-clawd-marketplace/#post
+    about: The easy way. It shows him in it first, and fills everything in for you.
+  - name: Something is wrong with Clawd himself
+    url: https://github.com/samyin999/busy-clawd/issues
+    about: Bugs and ideas for busy-clawd go there.

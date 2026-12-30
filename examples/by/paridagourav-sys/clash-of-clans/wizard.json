@@ -1,0 +1,60 @@
+{
+  "name": "Wizard",
+  "colors": {
+    "1": "#9a5b3c",
+    "2": "#ffb52e"
+  },
+  "hat": {
+    "down": 10,
+    "eyes": [
+      1,
+      22,
+      3,
+      8
+    ],
+    "picture": [
+      "..........uuuu..........",
+      "........uuuuuuuu........",
+      "......uuuuuuuuuuuu......",
+      "....uuuuuuuuuuuuuuuu....",
+      "..uuuuuuuuuuuuuuuuuuuu..",
+      ".uuuuuuuuuuuuuuuuuuuuuu.",
+      "uuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuoooooooooooooooooouuu",
+      "uu22222221111112222222uu",
+      "uu22222221111112222222uu",
+      "uu22222221111112222222uu",
+      "uu22222221111112222222uu",
+      "uu11111111111111111111uu",
+      "uuudddddddddddddddddduuu",
+      "uuuddwwwwwwwwwwwwwwdduuu"
+    ]
+  },
+  "clothes": {
+    "sleeves": "u",
+    "picture": [
+      "uuuudddddddddddddddduuuu",
+      "uuuuuudddddddddddduuuuuu",
+      "uuuuuuuudddddddduuuuuuuu",
+      "oooooooooooooooooooooooo",
+      "uuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuu"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "....r...",
+      ".r..rr..",
+      ".rr.aar.",
+      ".raaaarr",
+      "rraaYaar",
+      "raaYYYar",
+      "raYYwYYr",
+      "raYYwwYr",
+      ".raYYYr.",
+      "..rrrr.."
+    ]
+  }
+}

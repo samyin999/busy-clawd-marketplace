@@ -1,0 +1,43 @@
+{
+  "name": "Filthy rich",
+  "colors": {
+    "D": "#bfeaf5",
+    "E": "#7fcbe0",
+    "F": "#e9fafd"
+  },
+  "hat": {
+    "down": 1,
+    "picture": [
+      "..Y.......YY.......Y..",
+      ".YYY.....YYYY.....YYY.",
+      "..Yoo...ooYYoo...ooY..",
+      "..oooo.oooooooo.oooo..",
+      "..oooooooooooooooooo..",
+      "..orroooobbbboooorro..",
+      "..oooooooooooooooooo..",
+      "..OOOOOOOOOOOOOOOOOO.."
+    ]
+  },
+  "clothes": {
+    "sleeves": "o",
+    "picture": [
+      "ooooooowwwkkkkwwwooooooo",
+      "oYooooOOwwwkkwwwOOooooYo",
+      "oYoooooOOwwkkwwOOoooooYo",
+      "oooooooooOOkkOOooooooooo",
+      "ooooooooooookooooooooooo",
+      "oooooooooooYYooooooooooo"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      ".FDDDE.",
+      "FFDDDDE",
+      "EDDDDDE",
+      ".EDDDE.",
+      "..EDE..",
+      "...E..."
+    ]
+  }
+}

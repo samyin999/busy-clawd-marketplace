@@ -1,0 +1,248 @@
+{
+ "name": "Builder at work",
+ "when": "waiting",
+ "things": {
+  "hammer": {
+   "picture": [
+    ".......KKKKKK",
+    ".......KKKKKK",
+    ".......KKKKKK",
+    "TTTTTTTKKKKKK",
+    "TTTTTTTKKKKKK",
+    ".......KKKKKK",
+    ".......KKKKKK",
+    ".......KKKKKK"
+   ]
+  },
+  "wall": {
+   "picture": [
+    "lllllllyylllllll",
+    "lllllllyylllllll",
+    "lllllllyylllllll",
+    "yyyyyyyyyyyyyyyy",
+    "lllyyllllllyylll",
+    "lllyyllllllyylll",
+    "lllyyllllllyylll",
+    "yyyyyyyyyyyyyyyy",
+    "lllllllyylllllll",
+    "lllllllyylllllll",
+    "lllllllyylllllll",
+    "yyyyyyyyyyyyyyyy"
+   ]
+  },
+  "g1": {
+   "picture": [
+    "oooooooOOooooooo",
+    "oooooooOOooooooo",
+    "oooooooOOooooooo",
+    "OOOOOOOOOOOOOOOO"
+   ],
+   "comes": "grows"
+  },
+  "g2": {
+   "picture": [
+    "oooOOooooooOOooo",
+    "oooOOooooooOOooo",
+    "oooOOooooooOOooo",
+    "OOOOOOOOOOOOOOOO"
+   ],
+   "comes": "grows"
+  },
+  "g3": {
+   "picture": [
+    "oooooooOOooooooo",
+    "oooooooOOooooooo",
+    "oooooooOOooooooo",
+    "OOOOOOOOOOOOOOOO"
+   ],
+   "comes": "grows"
+  },
+  "gold": {
+   "picture": [
+    "oooooooOOooooooo",
+    "oooooooOOooooooo",
+    "oooooooOOooooooo",
+    "OOOOOOOOOOOOOOOO",
+    "oooOOooooooOOooo",
+    "oooOOooooooOOooo",
+    "oooOOooooooOOooo",
+    "OOOOOOOOOOOOOOOO",
+    "oooooooOOooooooo",
+    "oooooooOOooooooo",
+    "oooooooOOooooooo",
+    "OOOOOOOOOOOOOOOO"
+   ]
+  },
+  "spark": {
+   "picture": [
+    "Y..YY..Y",
+    "YY.YY.YY",
+    ".Y....Y."
+   ],
+   "comes": "grows"
+  }
+ },
+ "steps": [
+  {
+   "takes": 7,
+   "eyes": [3, 2],
+   "move": {
+    "wall": [32, 0]
+   }
+  },
+  {
+   "takes": 6,
+   "eyes": [3, 0],
+   "arms": [0, 4],
+   "move": {
+    "hammer": [25, 12]
+   }
+  },
+  {
+   "takes": 5,
+   "pace": "slower",
+   "eyes": [3, -2],
+   "arms": [0, 8],
+   "lean": -2,
+   "move": {
+    "hammer": [24, 15]
+   }
+  },
+  {
+   "takes": 2,
+   "pace": "faster",
+   "eyes": [3, 1],
+   "arms": [0, 4],
+   "lean": 2,
+   "move": {
+    "hammer": [28, 11],
+    "spark": "away"
+   }
+  },
+  {
+   "takes": 3,
+   "move": {
+    "spark": [42, 12],
+    "g1": [32, 0]
+   }
+  },
+  {
+   "takes": 2,
+   "move": {
+    "spark": "away"
+   }
+  },
+  {
+   "takes": 5,
+   "pace": "slower",
+   "eyes": [3, -2],
+   "arms": [0, 8],
+   "lean": -2,
+   "move": {
+    "hammer": [24, 15]
+   }
+  },
+  {
+   "takes": 2,
+   "pace": "faster",
+   "eyes": [3, 1],
+   "arms": [0, 4],
+   "lean": 2,
+   "move": {
+    "hammer": [28, 11],
+    "spark": "away"
+   }
+  },
+  {
+   "takes": 3,
+   "move": {
+    "spark": [42, 12],
+    "g2": [32, 4]
+   }
+  },
+  {
+   "takes": 2,
+   "move": {
+    "spark": "away"
+   }
+  },
+  {
+   "takes": 5,
+   "pace": "slower",
+   "eyes": [3, -2],
+   "arms": [0, 8],
+   "lean": -2,
+   "move": {
+    "hammer": [24, 15]
+   }
+  },
+  {
+   "takes": 2,
+   "pace": "faster",
+   "eyes": [3, 1],
+   "arms": [0, 4],
+   "lean": 2,
+   "move": {
+    "hammer": [28, 11],
+    "spark": "away"
+   }
+  },
+  {
+   "takes": 3,
+   "move": {
+    "spark": [42, 12],
+    "g3": [32, 8]
+   }
+  },
+  {
+   "takes": 2,
+   "move": {
+    "spark": "away"
+   }
+  },
+  {
+   "takes": 6,
+   "eyes": [3, 2],
+   "arms": [0, 0],
+   "lean": 0,
+   "move": {
+    "hammer": "away"
+   }
+  },
+  {
+   "takes": 1,
+   "move": {
+    "gold": [32, 0]
+   }
+  },
+  {
+   "takes": 6,
+   "look": "happy",
+   "eyes": [0, 0],
+   "arms": [6, 6],
+   "jump": 4,
+   "move": {
+    "wall": "away",
+    "g1": "away",
+    "g2": "away",
+    "g3": "away"
+   }
+  },
+  {
+   "takes": 10,
+   "arms": [0, 0]
+  },
+  {
+   "takes": 7,
+   "look": "open",
+   "eyes": [3, 2],
+   "move": {
+    "gold": "away"
+   }
+  },
+  {
+   "takes": 3,
+   "eyes": [0, 0]
+  }
+ ]
+}

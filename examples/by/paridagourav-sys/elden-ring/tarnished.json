@@ -1,0 +1,57 @@
+{
+  "name": "Tarnished",
+  "hat": {
+    "down": 10,
+    "picture": [
+      "...........oo...........",
+      "..........oooo..........",
+      ".........oooooo.........",
+      "......lllloooollll......",
+      "....lllllloooollllll....",
+      "..lllllllloooollllllll..",
+      ".llllllllloooolllllllll.",
+      "llllllllllOOOOllllllllll",
+      "llllllllllOOOOllllllllll",
+      "yyyyyyyyyyOOOOyyyyyyyyyy",
+      "ll.........oo.........ll",
+      "ll.........oo.........ll",
+      "ll.........oo.........ll",
+      "ll....................ll",
+      "ll....................ll",
+      "ll....................ll",
+      "yyy..................yyy"
+    ]
+  },
+  "clothes": {
+    "sleeves": "l",
+    "picture": [
+      "nnnnnnnnnnnnnnnnnnnnnnnn",
+      "nnllllllllllllllllllllnn",
+      "nnnllllllllllllllllllnnn",
+      "nnnlllloooooooooollllnnn",
+      "nnnoooooooooooooooooonnn",
+      "nnnnnnnnnnoooonnnnnnnnnn"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "...o...",
+      "..ooo..",
+      "..ppp..",
+      "..ppp..",
+      "..ppp..",
+      "..ppp..",
+      "..ppp..",
+      "..ppp..",
+      "..ppp..",
+      "..ppp..",
+      "..ppp..",
+      "ooooooo",
+      "ooooooo",
+      "..TTT..",
+      "..TTT..",
+      "..ooo.."
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "Malenia",
+  "colors": {
+    "s": "#c4472f"
+  },
+  "hat": {
+    "down": 10,
+    "picture": [
+      "oo................................oo",
+      "oooo............................oooo",
+      "ooooooo......................ooooooo",
+      ".oooooooo..................oooooooo.",
+      "..ooooooooo..oooooooooo..ooooooooo..",
+      "...oooooooooooooooooooooooooooooo...",
+      ".....oooooooooooooooooooooooooo.....",
+      "......oooooooooooooooooooooooo......",
+      "......OOOOOOOOOOOOOOOOOOOOOOOO......",
+      "......OOOOOOOOOOOOOOOOOOOOOOOO......",
+      "....ssss....................ssss....",
+      "....ssss....................ssss....",
+      "....ssss....................ssss....",
+      "....ssss....................ssss....",
+      "....ssss....................ssss....",
+      "....ssss....................ssss....",
+      "....ssss....................ssss....",
+      "....sss......................sss...."
+    ]
+  },
+  "clothes": {
+    "sleeves": "o",
+    "picture": [
+      "ssssoooooooooooooooossss",
+      "sssoooooooooooooooooosss",
+      "ssoooooooOOOOOOoooooooss",
+      "ssooooooooooooooooooooss",
+      "ssTTTTTTTTTTTTTTTTTTTTss",
+      "ssssssssssssssssssssssss"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "ppp.",
+      "ppp.",
+      ".ppp",
+      ".ppp",
+      ".ppp",
+      ".ppp",
+      ".ppp",
+      ".ppp",
+      ".ppp",
+      ".ppp",
+      ".ppp",
+      "oooo",
+      "oooo",
+      ".RR.",
+      ".RR.",
+      ".RR."
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Salmon sushi",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "......aaaaakkkkkkkkaaaaa......",
+      "...aaaaaawwkkkkkkkkawwaaaaa...",
+      ".aaawwaaawwkkkkkkkkaawwaaawwa.",
+      "aaaaawwaaaakkkkkkkkaaawwaaawwa",
+      "aaaaaawwaaakkkkkkkkaaaawwaaaaa",
+      ".aaaaaaaaaakkkkkkkkaaaaaaaaaa."
+    ]
+  },
+  "clothes": {
+    "picture": [
+      "wwwwwwwwkkkkkkkkwwwwwwww",
+      "wwwwwwwwkkkkkkkkwwwwwwww",
+      "wwwwwwwwkkkkkkkkwwwwwwww",
+      "wwwwwwwwkkkkkkkkwwwwwwww",
+      "wwwwwwwwkkkkkkkkwwwwwwww",
+      "wwwwwwwwkkkkkkkkwwwwwwww"
+    ]
+  }
+}

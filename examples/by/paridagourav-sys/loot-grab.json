@@ -1,0 +1,79 @@
+{
+ "name": "Loot grab",
+ "when": "finished",
+ "colors": {
+  "e": "#e23be8",
+  "h": "#ffa6ff"
+ },
+ "things": {
+  "coin": {
+   "comes": "above",
+   "onHead": true,
+   "picture": [
+    "..oooo..",
+    ".oYYYYo.",
+    "oYYooooo",
+    "oYooooOo",
+    "oYooooOo",
+    "oooooOOo",
+    ".oOOOOo.",
+    "..oooo.."
+   ]
+  },
+  "drop": {
+   "comes": "above",
+   "picture": [
+    "...hh...",
+    "...ee...",
+    "..eeee..",
+    ".eeeeee.",
+    "ehheeeee",
+    "ehheeeee",
+    "eeeeeeee",
+    ".eeeeee."
+   ]
+  }
+ },
+ "steps": [
+  {
+   "takes": 3,
+   "eyes": [3, -3],
+   "arms": [0, 5]
+  },
+  {
+   "takes": 5,
+   "pace": "faster",
+   "move": {
+    "drop": [27, 14]
+   }
+  },
+  {
+   "takes": 2,
+   "arms": [0, 3],
+   "eyes": [0, -3],
+   "move": {
+    "drop": [27, 12]
+   }
+  },
+  {
+   "takes": 5,
+   "pace": "faster",
+   "move": {
+    "coin": [8, 0]
+   }
+  },
+  {
+   "takes": 2,
+   "dip": 2
+  },
+  {
+   "takes": 5,
+   "dip": 0,
+   "eyes": [0, 0],
+   "jump": 4
+  },
+  {
+   "takes": 4
+  }
+ ]
+}

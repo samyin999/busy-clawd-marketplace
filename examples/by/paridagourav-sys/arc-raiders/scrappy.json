@@ -1,0 +1,43 @@
+{
+  "name": "Scrappy",
+  "hat": {
+    "down": 9,
+    "picture": [
+      ".........rrrrrr.........",
+      "......rr.rrrrrr.rr......",
+      "......rrrrrrrrrrrr......",
+      "......rrrrrrrrrrrr......",
+      "AAAAAAAAAAAAAAAAAAAAAAAA",
+      "AAAAAAAAAAAAAAAAAAAAAAAA",
+      "AAAAAAAAAAAAAAAAAAAAAAAA",
+      "AA....................AA",
+      "AA....................AA",
+      "AA....................AA",
+      "AA....................AA",
+      "AA....................AA",
+      "AA....................AA"
+    ]
+  },
+  "clothes": {
+    "sleeves": "T",
+    "picture": [
+      "oooAAAoooAAAAAAoooAAAooo",
+      "oooooooooooooooooooooooo",
+      "AAAAAAAAAAAAAAAAAAAAAAAA",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "qqqTTTTTTTTTTTTTTTTTTqqq"
+    ]
+  },
+  "accessory": {
+    "on": "nose",
+    "down": -1,
+    "picture": [
+      ".YYYYYY.",
+      "YYYYYYYY",
+      ".YYYYYY.",
+      ".rrrrrr.",
+      ".rrrrrr."
+    ]
+  }
+}

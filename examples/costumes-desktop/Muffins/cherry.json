@@ -1,0 +1,32 @@
+{
+  "name": "Cherry muffin",
+  "colors": {
+    "1": "#f2a3b8",
+    "2": "#f4f1ea"
+  },
+  "hat": {
+    "down": 3,
+    "picture": [
+      "...........rrrr...........",
+      "...........rrrr...........",
+      ".......tttttttttttt.......",
+      "....tttttddttttttttttt....",
+      "..ttttttttttttttddtttttt..",
+      "..ttddtttttttttttttttttt..",
+      ".ttttttttttddtttttttddttt.",
+      "tttttttttttttttttttttttttt",
+      ".tttttttttttttttttttttttt."
+    ]
+  },
+  "clothes": {
+    "sleeves": "",
+    "picture": [
+      "112211221122112211221122",
+      "112211221122112211221122",
+      "112211221122112211221122",
+      "112211221122112211221122",
+      "112211221122112211221122",
+      "112211221122112211221122"
+    ]
+  }
+}

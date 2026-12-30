@@ -1,0 +1,43 @@
+{
+  "name": "Waters a flower",
+  "when": "waiting",
+  "things": {
+    "flower": {
+      "comes": "grows",
+      "picture": [
+        "cc.cc",
+        "ccocc",
+        "cc.cc",
+        "..g..",
+        "G.g.G",
+        ".GgG.",
+        "..g.."
+      ]
+    },
+    "can": {
+      "picture": [
+        "..uuu....",
+        ".u...u...",
+        "uuuuuu.uu",
+        "uuuuuuuu.",
+        "uuuuuu...",
+        "uuuuuu..."
+      ]
+    },
+    "drop": {
+      "comes": "grows",
+      "picture": [
+        "f",
+        "f"
+      ]
+    }
+  },
+  "steps": [
+    {"takes": 6, "eyes": [3, 1], "arms": [0, 1], "move": {"can": [26, 9]}},
+    {"takes": 5, "arms": [0, 4], "move": {"can": [27, 13]}},
+    {"repeat": 3, "steps": [{"takes": 1, "move": {"drop": [36, 13]}}, {"takes": 4, "pace": "faster", "move": {"drop": [38, 0]}}, {"takes": 1, "move": {"drop": "away"}}]},
+    {"takes": 14, "eyes": [3, 2], "arms": [0, 1], "move": {"flower": [37, 0], "can": [26, 9]}},
+    {"takes": 6, "look": "happy", "eyes": [2, 0], "arms": [0, 0], "move": {"can": "away"}},
+    {"takes": 12, "lean": 1}
+  ]
+}

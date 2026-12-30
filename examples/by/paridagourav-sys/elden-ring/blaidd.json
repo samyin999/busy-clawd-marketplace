@@ -1,0 +1,44 @@
+{
+  "name": "Blaidd",
+  "hat": {
+    "down": 10,
+    "picture": [
+      "kk....................kk",
+      "kkk..................kkk",
+      "kkkk................kkkk",
+      "kkkkk..............kkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "KKKKKKKKKKKKKKKKKKKKKKKK",
+      "KKKKKKKKKKKKKKKKKKKKKKKK",
+      "KK....................KK",
+      "KK....................KK",
+      "KK....................KK",
+      "KK....................KK",
+      "KK....................KK",
+      "KK....................KK",
+      "KKK..................KKK"
+    ]
+  },
+  "clothes": {
+    "sleeves": "l",
+    "picture": [
+      "KKKKKKKKKKKKKKKKKKKKKKKK",
+      "KKKKKKKKKKKKKKKKKKKKKKKK",
+      "nnKKKKKKKKKKKKKKKKKKKKnn",
+      "nnnllllllllllllllllllnnn",
+      "nnnnllllllllllllllllnnnn",
+      "nnnnnnnnnnnnnnnnnnnnnnnn"
+    ]
+  },
+  "accessory": {
+    "on": "nose",
+    "down": -1,
+    "picture": [
+      "..kkkk..",
+      "lllkklll",
+      "llllllll",
+      "llllllll"
+    ]
+  }
+}

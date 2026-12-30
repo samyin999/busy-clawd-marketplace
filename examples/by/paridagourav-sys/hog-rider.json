@@ -1,0 +1,109 @@
+{
+ "name": "Hog Rider",
+ "when": "waiting",
+ "colors": {
+  "h": "#e0a183",
+  "H": "#b3745a",
+  "s": "#94562f",
+  "m": "#5e4a42"
+ },
+ "things": {
+  "hog": {
+   "picture": [
+    "....mmmmm...........",
+    "....mmmmm...pppp....",
+    "....sssss...pppp....",
+    "....sssks...pppp....",
+    "....smmmm....TT.....",
+    "..sssssssoossss.....",
+    "..sssssss..hh..hh...",
+    "...TTTTT..hhhhhhhh..",
+    ".hhhTTThhhhhhkkhhh..",
+    "hhhhTTThhhhhhkkhhccc",
+    "hhhhTTThhhhhhhhhhccc",
+    "hhhhhhhhhhhhhhhhwwcc",
+    ".hhhhhhhhhhhhhhhww..",
+    "..HHH.....HHH.......",
+    "..HHH.....HHH......."
+   ]
+  }
+ },
+ "steps": [
+  {
+   "takes": 7,
+   "eyes": [-3, 1],
+   "move": {
+    "hog": [-24, 0]
+   }
+  },
+  {
+   "takes": 4,
+   "eyes": [-3, 2],
+   "jump": 0,
+   "move": {
+    "hog": [-24, 0, 3]
+   }
+  },
+  {
+   "takes": 3,
+   "dip": 1,
+   "move": {}
+  },
+  {
+   "takes": 4,
+   "eyes": [-3, -1],
+   "dip": 4,
+   "arms": [2, 2],
+   "move": {}
+  },
+  {
+   "takes": 14,
+   "pace": "even",
+   "eyes": [3, -3],
+   "move": {
+    "hog": [29, 0, 31]
+   }
+  },
+  {
+   "takes": 4,
+   "eyes": [3, 1],
+   "dip": 0,
+   "arms": [0, 0],
+   "move": {
+    "hog": [29, 0, 3]
+   }
+  },
+  {
+   "takes": 4,
+   "move": {
+    "hog": [29, 0, 3]
+   }
+  },
+  {
+   "takes": 5,
+   "move": {}
+  },
+  {
+   "takes": 7,
+   "pace": "smooth",
+   "move": {
+    "hog": "away"
+   }
+  },
+  {
+   "takes": 6,
+   "eyes": [0, 0]
+  },
+  {
+   "takes": 7,
+   "look": "happy",
+   "arms": [6, 6],
+   "jump": 7,
+   "move": {}
+  },
+  {
+   "takes": 7,
+   "arms": [0, 0]
+  }
+ ]
+}

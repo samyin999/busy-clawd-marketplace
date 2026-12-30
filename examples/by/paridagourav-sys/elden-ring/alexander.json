@@ -1,0 +1,43 @@
+{
+  "name": "Alexander",
+  "colors": {
+    "s": "#b9835a",
+    "z": "#8a5a3c"
+  },
+  "hat": {
+    "down": 10,
+    "picture": [
+      ".......zzzzzzzzzz.......",
+      ".....zzzzzzzzzzzzzz.....",
+      "...ssssssttttttssssss...",
+      ".ssssssssssssssssssssss.",
+      "zzzzzzzzzzzzzzzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzz",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "zzzzzzzzzzzzzzzzzzzzzzzz"
+    ],
+    "eyes": [
+      1,
+      22,
+      3,
+      8
+    ]
+  },
+  "clothes": {
+    "sleeves": "s",
+    "picture": [
+      ".zzzzzzzzzzzzzzzzzzzzzzzzzzzz.",
+      "ssssssssssssssssssssssssssssss",
+      "ssssssssssszzzzzzzzsssssssssss",
+      "ssssssssssszzzzzzzzsssssssssss",
+      "ssssssssssssssssssssssssssssss",
+      ".zzzzzzzzzzzzzzzzzzzzzzzzzzzz."
+    ]
+  }
+}

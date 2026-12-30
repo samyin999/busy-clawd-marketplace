@@ -1,0 +1,38 @@
+{
+  "name": "Keeper",
+  "hat": {
+    "down": 1,
+    "picture": [
+      "..............hhhh..............",
+      "............hhhhhhhh............",
+      "..........hhhhhhhhhhhh..........",
+      ".......hhhhhhhhhhhhhhhhhh.......",
+      "....hhhhhhhhhhhhhhhhhhhhhhhh....",
+      ".tttttttttttttttttttttttttttttt.",
+      "tttttttttttttttttttttttttttttttt"
+    ]
+  },
+  "clothes": {
+    "sleeves": "q",
+    "picture": [
+      "qqqqqqqqqqqqqqqqqqqqqqqq",
+      "qqqqqqqqqqqqqqqqqqqqqqqq",
+      "qqqqqqqqqqqqqqqqqqqqqqqq",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "qqqqqqqqqqqqqqqqqqqqqqqq",
+      "qqqqqqqqqqqqqqqqqqqqqqqq"
+    ]
+  },
+  "accessory": {
+    "on": "nose",
+    "picture": [
+      "wwwwwwwwwwwwww",
+      "wwwwwwwwwwwwww",
+      ".wwwwwwwwwwww.",
+      "..wwwwwwwwww..",
+      "...wwwwwwww...",
+      "....wwwwww....",
+      ".....wwww....."
+    ]
+  }
+}

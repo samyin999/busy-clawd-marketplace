@@ -1,0 +1,65 @@
+{
+  "name": "P.E.K.K.A",
+  "colors": {
+    "1": "#e67bff",
+    "2": "#a23fd0"
+  },
+  "hat": {
+    "down": 10,
+    "eyes": [
+      1,
+      22,
+      3,
+      8
+    ],
+    "picture": [
+      ".2................................2.",
+      "22................................22",
+      "222.......KKKKKKKKKKKKKKKK.......222",
+      ".222....KKKKKKKKKKKKKKKKKKKK....222.",
+      ".22222.KKKKKKKKKKKKKKKKKKKKKK.22222.",
+      "..222222KKKKKKKKKKKKKKKKKKKK222222..",
+      "...VVVVVKKKKKKKKKKKKKKKKKKKKVVVVV...",
+      ".....VVVKKKKKKKKKKKKKKKKKKKKVVV.....",
+      "......KKKKKKKKKKKKKKKKKKKKKKKK......",
+      "......KKKKKKKKKKKKKKKKKKKKKKKK......",
+      "......KKKKKKKKKKKKKKKKKKKKKKKK......",
+      "......kkkkkkkkkkkkkkkkkkkkkkkk......",
+      "......kk1111111kkkkkk1111111kk......",
+      "......kk1111111kkkkkk1111111kk......",
+      "......kk1111111kkkkkk1111111kk......",
+      "......kk1111111kkkkkk1111111kk......",
+      "......kk1111111kkkkkk1111111kk......",
+      "......kkkkkkkkkkkkkkkkkkkkkkkk......",
+      "......KKKKKKKKKKKKKKKKKKKKKKKK......"
+    ]
+  },
+  "clothes": {
+    "sleeves": "k",
+    "picture": [
+      "KKKKKKKKKKKKKKKKKKKKKKKK",
+      "kkkkKKKKKKKKKKKKKKKKkkkk",
+      "22kkKKKKKK1111KKKKKKkk22",
+      "22kkKKKKKK1111KKKKKKkk22",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "KKKKkkkkkkkkkkkkkkkkKKKK"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "..pp..",
+      ".pppp.",
+      ".p22p.",
+      ".p22p.",
+      ".p22p.",
+      ".p22p.",
+      ".p22p.",
+      ".p22p.",
+      "222222",
+      "222222",
+      "..kk..",
+      "..kk.."
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+name: Marketplace
+
+on:
+  issues:
+    types: [opened, edited, reopened, labeled, unlabeled, deleted, transferred]
+  push:
+    branches: [main]
+  # The likes are counted again now and then.
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+# It may write to issues and to the page, and never to the code.
+permissions:
+  contents: read
+  issues: write
+  pages: write
+  id-token: write
+
+# One at a time. Runs that are skipped while others wait don't matter: each looks at every post.
+concurrency:
+  group: market
+  cancel-in-progress: false
+
+jobs:
+  market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.page.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: node bot/run.mjs seed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: node bot/run.mjs look
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: work/site
+      - uses: actions/deploy-pages@v5
+        id: page
+      - run: node bot/run.mjs tell
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

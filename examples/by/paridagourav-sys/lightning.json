@@ -1,0 +1,83 @@
+{
+ "name": "Lightning spell",
+ "when": "finished",
+ "things": {
+  "bolt": {
+   "comes": "above",
+   "picture": [
+    "......YYYYY",
+    "......YYYYY",
+    ".....YYYYY.",
+    ".....YYYYY.",
+    "....YYYYY..",
+    "....YYYYY..",
+    "...YYYYY...",
+    "...YYYYYYYY",
+    "..YYYYYYYYY",
+    "..YYYYYYYY.",
+    "......YYYY.",
+    ".....YYYY..",
+    ".....YYYY..",
+    "....YYYY...",
+    "....YYYY...",
+    "...YYYY....",
+    "...YYY.....",
+    "..YYY......",
+    "..YY.......",
+    ".YY........"
+   ]
+  },
+  "blast": {
+   "comes": "grows",
+   "picture": [
+    "........ww........",
+    "..f.....ww.....f..",
+    "..fff..wwww..fff..",
+    "...ffffwwwwffff...",
+    "ffffffwwwwwwffffff"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "takes": 3,
+   "look": "open",
+   "eyes": [3, -3]
+  },
+  {
+   "takes": 3,
+   "pace": "faster",
+   "eyes": [3, 0],
+   "move": {
+    "bolt": [35, 0]
+   }
+  },
+  {
+   "takes": 6,
+   "jump": 9,
+   "arms": [8, 8],
+   "move": {
+    "blast": [31, 0]
+   }
+  },
+  {
+   "takes": 3,
+   "arms": [4, 4],
+   "move": {
+    "bolt": "away"
+   }
+  },
+  {
+   "takes": 4,
+   "look": "happy",
+   "eyes": [0, 0],
+   "arms": [0, 0],
+   "move": {
+    "blast": "away"
+   }
+  },
+  {
+   "takes": 4
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "Raider",
+  "hat": {
+    "down": 9,
+    "picture": [
+      ".....aaaaaaaaaaaaaa.....",
+      "...aaaaaaaaaaaaaaaaaa...",
+      "..aaaaaaaawwwwaaaaaaaa..",
+      ".aaaaaaaaawwwwaaaaaaaaa.",
+      ".kkkkkkkkkkkkkkkkkkkkkk.",
+      ".kkffffffkkkkkkffffffkk.",
+      ".kkffffffkkkkkkffffffkk.",
+      ".kkkkkkkkkkkkkkkkkkkkkk.",
+      "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "AAAAAAAAAAAAAAAAAAAAAAAA",
+      "kk....................kk",
+      "kk....................kk",
+      "kk....................kk",
+      "kk....................kk",
+      "kk....................kk",
+      "kk....................kk"
+    ]
+  },
+  "clothes": {
+    "sleeves": "h",
+    "picture": [
+      "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "hhaaaaaaaaaaaaaaaaaaaahh",
+      "hhhddhhhhhhhhhhhhhhddhhh",
+      "hhhddhhhhhhhhhhhhhhddhhh",
+      "ddddddddddoooodddddddddd",
+      "hhhhhhhhhhhhhhhhhhhhhhhh"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "..pppppp..",
+      "pppppppppp",
+      "ppp.aa.ppp",
+      "pp..aa..pp",
+      "....TT....",
+      "....TT....",
+      "....TT....",
+      "....TT....",
+      "....TT....",
+      "....TT....",
+      "....TT....",
+      "....TT....",
+      "....TT....",
+      "....TT....",
+      "....TT....",
+      "....TT...."
+    ]
+  }
+}

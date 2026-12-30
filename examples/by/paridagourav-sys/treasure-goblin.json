@@ -1,0 +1,131 @@
+{
+ "name": "Treasure goblin",
+ "when": "waiting",
+ "colors": {
+  "g": "#7ccf4f",
+  "G": "#4f9a35",
+  "s": "#c98a3a"
+ },
+ "things": {
+  "goblin": {
+   "behind": true,
+   "picture": [
+    "...........gggg...",
+    "...ss....gggggggg.",
+    "..oooo..GGggggggGG",
+    ".oooooo.GGkkggkkGG",
+    "oYYooooo.gkkggkkg.",
+    "oYYooooo.gggggggg.",
+    "oooooooo.ggGGGGgg.",
+    "OoooooOOggTTTTTT..",
+    ".OOOOOO.ggTTTTTT..",
+    "..........TTTTTT..",
+    "..........gg..gg..",
+    "..........gg..gg.."
+   ]
+  },
+  "coin": {
+   "picture": [
+    ".oooo.",
+    "ooYYoo",
+    "oYooOo",
+    "oYooOo",
+    "ooOOoo",
+    ".oooo."
+   ]
+  }
+ },
+ "steps": [
+  {
+   "takes": 7,
+   "eyes": [2, -1],
+   "move": {
+    "goblin": [-24, 0]
+   }
+  },
+  {
+   "takes": 6
+  },
+  {
+   "takes": 4,
+   "move": {
+    "goblin": [-19, 0, 2]
+   }
+  },
+  {
+   "takes": 3
+  },
+  {
+   "takes": 4,
+   "move": {
+    "goblin": [-14, 0, 2]
+   }
+  },
+  {
+   "takes": 3
+  },
+  {
+   "takes": 4,
+   "eyes": [-3, 0],
+   "lean": -1,
+   "move": {
+    "goblin": [0, 0]
+   }
+  },
+  {
+   "takes": 8,
+   "eyes": [-3, 1]
+  },
+  {
+   "takes": 9,
+   "pace": "even",
+   "move": {
+    "goblin": [30, 0, 2]
+   }
+  },
+  {
+   "takes": 3,
+   "move": {
+    "coin": [26, 0]
+   }
+  },
+  {
+   "takes": 5,
+   "eyes": [3, 0],
+   "lean": 1,
+   "move": {
+    "goblin": "away"
+   }
+  },
+  {
+   "takes": 6,
+   "mouth": 3,
+   "arms": [3, 3]
+  },
+  {
+   "takes": 6,
+   "mouth": 0,
+   "arms": [0, 0],
+   "lean": 0,
+   "eyes": [3, 2]
+  },
+  {
+   "takes": 6,
+   "look": "happy",
+   "eyes": [0, 0],
+   "arms": [4, 4],
+   "jump": 4
+  },
+  {
+   "takes": 9,
+   "arms": [0, 0]
+  },
+  {
+   "takes": 6,
+   "look": "open",
+   "move": {
+    "coin": "away"
+   }
+  }
+ ]
+}

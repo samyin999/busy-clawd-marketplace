@@ -1,0 +1,141 @@
+:root{color-scheme:light dark;--bg:#fff;--ink:#1f1e1d;--soft:#5d5a54;--line:#e4e1d9;--band:#dbe6df;--stage:#f7f5f0;--box:#fff;--edge:#d5d1c6;--clay:#d97757;--link:#a3472a;--tint:#fbe9e1;--press:#b04f30}
+@media(prefers-color-scheme:dark){:root{--bg:#191918;--ink:#f0ede5;--soft:#aeaaa0;--line:#35342f;--band:#22302a;--stage:#242422;--box:#31302d;--edge:#4a4842;--link:#eb9b80;--tint:#43291f}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.12;text-wrap:balance;margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(25px,3vw,32px);font-weight:700;letter-spacing:-.015em}
+h2{font-size:25px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:18px;font-weight:650;line-height:1.25}
+p{margin:0}
+a{color:var(--link)}
+code{font:.88em ui-monospace,"Cascadia Mono",Consolas,monospace;background:var(--stage);border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--box);padding:10px 16px;border-radius:10px}.skip:focus{left:8px}
+.wrap{max-width:1280px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--band)}
+header .words{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-block:20px 34px}
+/* He stands on the search box, as he does on the message box. */
+.tools{position:sticky;top:0;z-index:2;background:var(--bg);margin-inline:calc(-1*max(16px,3vw));padding:0 max(16px,3vw) 8px}
+.find{position:relative;display:flex;align-items:center;background:var(--box);border:1px solid var(--edge);border-radius:0 0 14px 14px;padding-inline:14px 6px}
+.find input{flex:1;height:52px;border:0;background:none;outline:0;font-size:17px;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:var(--soft);opacity:1}
+.find:focus-within{border-color:var(--clay);box-shadow:0 0 0 1px var(--clay)}
+.find .on-top{position:absolute;right:14px;bottom:100%;width:192px;display:flex;justify-content:flex-end}
+.find canvas{cursor:pointer;display:block}
+.find kbd{font:13px/22px ui-monospace,Consolas,monospace;color:var(--soft);border:1px solid var(--edge);border-radius:5px;padding:0 7px;margin-right:8px;display:none}
+.row{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(16px,3vw));padding:8px max(16px,3vw) 2px}
+.row a,.row button{flex:none;display:flex;gap:7px;align-items:center;height:36px;padding:0 12px;border-radius:18px;border:0;background:var(--stage);color:var(--ink);text-decoration:none;font-size:15px;cursor:pointer;white-space:nowrap}
+.row small{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.row a[aria-current=true]{background:var(--ink);color:var(--bg)}.row a[aria-current=true] small{color:inherit}
+.row a.sub{font-size:14px}
+.row button svg{width:14px;height:14px;fill:var(--clay)}
+.row a.yours,.main{background:var(--press);color:#fff;font-weight:600}
+main{padding-top:20px}
+.by{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;font-size:15px;color:var(--soft)}
+/* Its first line says what it is for. */
+.by label[for=theme]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.by select+label{margin-left:12px}
+.toggle{display:inline-flex;height:36px;margin-right:12px;border:1px solid var(--edge);border-radius:9px;background:var(--box);overflow:hidden}
+.toggle button{border:0;background:none;padding:0 12px;color:var(--soft);cursor:pointer}.toggle button:hover{color:var(--ink)}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.toggle button:focus-visible{outline-offset:-3px}
+select{height:36px;border:1px solid var(--edge);border-radius:9px;background:var(--box);padding:0 8px}
+/* The cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));grid-auto-flow:dense;gap:30px 18px;padding:18px 0}
+.card{display:flex;flex-direction:column}
+.pic{display:block;text-decoration:none;border-radius:12px}
+.pic:hover .stage{border-color:var(--clay)}
+.stage{display:flex;flex-direction:column;align-items:center;background:var(--stage);border:1px solid var(--line);border-radius:12px;overflow:hidden;padding-top:14px}
+.stage::after{content:"";width:100%;height:15px;background:var(--box);border-top:1px solid var(--edge)}
+.stage>div{width:100%;padding-inline:10px;display:flex;justify-content:center}
+.stage canvas{display:block}
+/* However wide it is, it is as high as the others in its row. */
+.cards .stage{height:176px;justify-content:flex-end}.cards .stage>div{padding-inline:0}
+.card h3{margin-top:10px}#one h2{margin-top:16px}
+.card h3 a{color:inherit;text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.fine{font-size:14px;color:var(--soft);margin-top:3px}
+.about{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+/* Where it is for: what is showing is in full color. */
+.places{flex:none;display:inline-flex;align-items:baseline;font-size:14px;color:var(--ink);font-weight:600}
+.places:has(button){color:var(--soft);font-weight:400}
+.places button{border:0;background:none;padding:4px 3px;margin:-4px 0;font:inherit;font-weight:600;color:var(--soft);cursor:pointer;border-radius:5px}
+.places button[aria-pressed=true]{color:var(--ink)}.places button:hover{color:var(--link)}
+.places button:last-child{margin-right:-3px}
+.does{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+.get,.buttons>*{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border-radius:10px;border:1px solid var(--edge);background:var(--box);color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;cursor:pointer}
+.get:hover,.buttons>*:hover{border-color:var(--clay)}
+.buttons .main,.get.main{background:var(--press);border-color:var(--press);color:#fff}
+.like{display:inline-flex;align-items:center;gap:8px;min-height:36px;color:var(--soft);text-decoration:none;font-size:15px;font-variant-numeric:tabular-nums}
+.like svg{width:18px;height:16px;fill:currentColor;shape-rendering:crispEdges}.like .full{display:none;fill:var(--clay)}
+.like:hover,.like:focus-visible{color:var(--ink)}.like:is(:hover,:focus-visible) .line{display:none}.like:is(:hover,:focus-visible) .full{display:block}
+.none{padding:46px 0;font-size:18px}
+.gone{background:var(--tint);border-radius:10px;padding:12px 16px;margin-top:12px}
+#more{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;border-radius:10px;border:1px solid var(--edge);background:var(--box);cursor:pointer}
+/* A screen of its own, whatever the page is */
+.light{--stage:#fff;--line:#e4e1d9;--box:#f7f5f0;--edge:#d5d1c6}.dark{--stage:#1f1e1d;--line:#35342f;--box:#31302d;--edge:#4a4842}
+.trials{display:grid;grid-template-columns:1fr 1fr;gap:12px}.trials figure{margin:0}.trials .stage>div{padding-inline:0}.stage+.trials{margin-top:12px}
+/* One of them, and posting */
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:16px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog:focus-visible{outline:0}
+dialog::backdrop{background:#0009}
+.in{padding:22px;position:relative}
+.close{position:absolute;right:12px;top:12px;z-index:1;width:44px;height:44px;border:0;border-radius:50%;background:none;cursor:pointer;font-size:22px;line-height:1}
+.close:hover{background:var(--stage)}
+#one .stage{padding-top:44px}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.buttons>*{min-height:44px}
+.buttons+.fine{margin-top:10px}
+.getting{margin-top:16px}.getting .getting{margin-top:0}
+.last{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:18px;padding-top:10px;font-size:15px}
+.last a:last-child{color:var(--soft);margin-left:auto}
+#post h2{padding-right:44px}#post .in>p{margin-top:8px}
+#post .in>.told{background:var(--stage);border-radius:10px;padding:10px 14px;margin-top:14px}
+.for{margin-top:16px}.for p{font-weight:600}
+#has p{display:flex;gap:6px;align-items:center;margin-top:6px}#has .close{position:static;margin-left:auto}
+#drop{display:block;border:2px dashed var(--edge);border-radius:12px;padding:22px 16px;text-align:center;margin-top:16px;cursor:pointer}
+#drop:hover,#drop.is-over{border-color:var(--clay);background:var(--tint)}
+#drop:focus-within{outline:3px solid var(--clay);outline-offset:2px}
+#drop input{position:absolute;opacity:0;width:1px;height:1px}
+#drop b{color:var(--link)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--link)}
+textarea{width:100%;height:110px;margin-top:8px;border:1px solid var(--edge);border-radius:10px;background:var(--box);padding:10px;font:14px/1.4 ui-monospace,Consolas,monospace;resize:vertical}
+#result{margin-top:18px}#result:empty{display:none}#result h3{margin-top:12px}
+.wrong{background:var(--tint);border-radius:10px;padding:12px 16px;overflow-wrap:anywhere}
+.called{display:block;margin-top:12px;font-weight:600}
+.called input,.called select{display:block;width:100%;height:44px;margin-top:4px;border:1px solid var(--edge);border-radius:10px;background:var(--box);padding:0 12px;font-weight:400}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:22px 0 50px;color:var(--soft);font-size:14px}
+[hidden]{display:none!important}
+@media(min-width:560px){.wide{grid-column:span 2}}
+@media(min-width:1000px){
+header .wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 44px}
+header .words{grid-column:2;flex-direction:row;align-items:baseline;justify-content:space-between;padding-block:32px 28px}
+.page{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 44px}
+.tools{align-self:start;margin:0;padding:0;background:none}
+.find .on-top{right:auto;left:14px}
+.find kbd{display:block}.find:focus-within kbd,.find input:not(:placeholder-shown)~kbd{display:none}
+.row{flex-direction:column;align-items:stretch;gap:1px;margin:0;padding:12px 3px 16px}
+.row a,.row button{border-radius:9px;background:none;justify-content:space-between;height:36px}
+.row a:hover,.row button:hover{background:var(--stage)}
+.row a[aria-current=true]:hover{background:var(--ink)}
+.row a.yours,.row a.yours:hover{background:var(--press);justify-content:center;height:44px;margin-bottom:8px}
+.row a.sub{padding-left:26px;height:32px}
+.row:not([data-open=all]) .sub:not(.is-open){display:none}
+.row button{justify-content:flex-start;margin-top:8px;box-shadow:inset 0 0 0 1px var(--edge)}
+}
+/* With little room: posting is beside the search, then the three groups across, and under them what is in the one that is open. */
+@media(max-width:999px){
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.row{display:contents}
+.find{flex:1 1 calc(100% - 150px)}
+.find .on-top{right:-66px}
+.row a.yours{order:1;height:54px;border-radius:0 0 14px 14px;padding:0 18px}
+.row a[data-tab]:not(.sub){order:2;flex:1 1 calc((100% - 61px)/3);justify-content:center;border-radius:10px;padding:0 6px}
+.row a.is-in,.row a.is-in small{background:var(--ink);color:var(--bg)}
+.row button{order:3;width:36px;padding:0;justify-content:center;border-radius:10px}
+.row button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.row a.sub{order:4;height:32px;padding:0 2px;margin-right:14px;border-radius:0;background:none;color:var(--soft);border-bottom:2px solid transparent}
+.row a.sub[aria-current=true]{color:var(--ink);border-color:var(--clay)}.row a.sub[aria-current=true] small{color:var(--soft)}
+.row .sub:not(.is-open){display:none}
+}
+@media(max-width:480px){.by{flex-wrap:nowrap;font-size:14px}.by select{min-width:0;flex:0 1 auto;padding:0 4px}.by label[for=sort]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.toggle{flex:none;margin-right:auto}.toggle button{padding:0 9px}.row a[data-tab]:not(.sub) small{display:none}.row a.yours{padding:0 14px}.find{flex-basis:calc(100% - 130px)}}

@@ -1,0 +1,13 @@
+{
+  "name": "Bakery",
+  "team": {
+    "him": {
+      "hat": "Chef’s hat",
+      "clothes": "apron"
+    },
+    "minis": [
+      "cherry",
+      "chocolate"
+    ]
+  }
+}

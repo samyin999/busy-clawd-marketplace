@@ -1,0 +1,44 @@
+{
+  "name": "Beekeeper",
+  "hat": {
+    "down": 10,
+    "picture": [
+      "........hhhhhhhhhhhh........",
+      ".......hhhhhhhhhhhhhh.......",
+      ".......hhhhhhhhhhhhhh.......",
+      ".......tttttttttttttt.......",
+      "hhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+      ".tttttttttttttttttttttttttt.",
+      "..pppppppppppppppppppppppp..",
+      "..pppppppppppppppppppppppp..",
+      "..pp....................pp..",
+      "..pp....................pp..",
+      "..pp....................pp..",
+      "..pp....................pp..",
+      "..pp....................pp..",
+      "..pp....................pp..",
+      "..pp....................pp..",
+      "..pppppppppppppppppppppppp.."
+    ]
+  },
+  "clothes": {
+    "picture": [
+      "wwwwwwwwwwwyywwwwwwwwwww",
+      "wwwwwwwwwwwyywwwwwwwwwww",
+      "wwwwwwwwwwwyywwwwwwwwwww",
+      "wwwwwwwwwwwyywwwwwwwwwww",
+      "TTTTTTTTTTooooTTTTTTTTTT",
+      "wwwwwwwwwwwyywwwwwwwwwww"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "..pp..",
+      "..pp..",
+      "okokok",
+      "okokok",
+      "okokok"
+    ]
+  }
+}

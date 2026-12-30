@@ -1,0 +1,54 @@
+{
+  "name": "Erlang",
+  "hat": {
+    "down": 8,
+    "picture": [
+      "...........oo...........",
+      "..........oooo..........",
+      ".o........oooo........o.",
+      ".oo..o...oooooo...o..oo.",
+      ".oooooooooooooooooooooo.",
+      ".llllllllllllllllllllll.",
+      "llllllllllffffllllllllll",
+      "lllllllllfffffflllllllll",
+      "llllllllllffffllllllllll",
+      "ll....................ll",
+      "ll....................ll",
+      "ll....................ll",
+      "ll....................ll",
+      "ll....................ll"
+    ]
+  },
+  "clothes": {
+    "sleeves": "l",
+    "picture": [
+      "uuuuuuuuuuuuuuuuuuuuuuuu",
+      "llllllllllllllllllllllll",
+      "lllooolllloooollllooolll",
+      "llllllllllllllllllllllll",
+      "oooooooooooooooooooooooo",
+      "uuuuulluuuuuuuuuulluuuuu"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "...oo...",
+      "oo.oo.oo",
+      "oo.oo.oo",
+      "oooooooo",
+      ".oooooo.",
+      "...kk...",
+      "...kk...",
+      "...kk...",
+      "...kk...",
+      "...kk...",
+      "...kk...",
+      "...kk...",
+      "...kk...",
+      "...kk...",
+      "...kk...",
+      "...kk..."
+    ]
+  }
+}

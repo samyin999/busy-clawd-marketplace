@@ -1,0 +1,44 @@
+{
+  "name": "Wolf guai",
+  "hat": {
+    "down": 10,
+    "picture": [
+      ".yy..................yy.",
+      ".yyy................yyy.",
+      ".ycyy..............yycy.",
+      ".yccyy............yyccy.",
+      "yyyyyyyyyyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyyyyyyyyyy",
+      "yyyyyyyyyyyyyyyyyyyyyyyy",
+      "yy....................yy",
+      "yy....................yy",
+      "yy....................yy",
+      "yy....................yy",
+      "yy....................yy",
+      "yy....................yy",
+      "yyy..................yyy"
+    ]
+  },
+  "clothes": {
+    "sleeves": "y",
+    "picture": [
+      "yyyyyyyyyyyyyyyyyyyyyyyy",
+      "TTyyyyyyyyyyyyyyyyyyyyTT",
+      "TTTTyyyyyyyyyyyyyyyyTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "ddddddddddoooodddddddddd",
+      "TTTTTTTTTTTTTTTTTTTTTTTT"
+    ]
+  },
+  "accessory": {
+    "on": "nose",
+    "down": -1,
+    "picture": [
+      "..kkkk..",
+      "pppkkppp",
+      "pppppppp",
+      "pppppppp"
+    ]
+  }
+}

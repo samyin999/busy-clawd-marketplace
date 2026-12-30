@@ -1,0 +1,165 @@
+{
+ "name": "Training troops",
+ "when": "waiting",
+ "colors": {
+  "h": "#e23be8",
+  "s": "#f0b48a"
+ },
+ "things": {
+  "troop": {
+   "picture": [
+    "..oooooooo..",
+    ".oooooooooo.",
+    "ooosssssssoo",
+    "oosskssksso.",
+    "oosskssksso.",
+    "oossssssssoo",
+    "oooooooooooo",
+    ".oo.ssss.oo.",
+    "...ssssss..."
+   ]
+  },
+  "b1": {
+   "picture": [
+    ".hh.",
+    "hwhh",
+    "hhhh",
+    ".hh."
+   ],
+   "comes": "grows"
+  },
+  "b2": {
+   "picture": [
+    ".hh.",
+    "hwhh",
+    "hhhh",
+    ".hh."
+   ],
+   "comes": "grows"
+  },
+  "pot": {
+   "picture": [
+    "..hhhhhhhhhhhhhh..",
+    "KKKKKKKKKKKKKKKKKK",
+    "KKKKKKKKKKKKKKKKKK",
+    ".KKKKKKKKKKKKKKKK.",
+    ".KllKKKKKKKKKKKKK.",
+    "KKllKKKKKKKKKKKKKK",
+    "KKKKKKKKKKKKKKKKKK",
+    "KKKKKKKKKKKKKKKKKK",
+    "KKKKKKKKKKKKKKKKKK",
+    ".KKKKKKKKKKKKKKKK.",
+    "..KKKKKKKKKKKKKK..",
+    "..KKKKKKKKKKKKKK.."
+   ]
+  }
+ },
+ "steps": [
+  {
+   "takes": 8,
+   "eyes": [3, 1],
+   "move": {
+    "pot": [31, 0]
+   }
+  },
+  {
+   "takes": 2,
+   "move": {
+    "troop": [34, 0]
+   }
+  },
+  {
+   "repeat": 2,
+   "steps": [
+    {
+     "takes": 6,
+     "eyes": [3, -1],
+     "move": {
+      "b1": [34, 14],
+      "b2": "away"
+     }
+    },
+    {
+     "takes": 6,
+     "eyes": [3, 0],
+     "move": {
+      "b2": [42, 15],
+      "b1": "away"
+     }
+    }
+   ]
+  },
+  {
+   "takes": 4,
+   "lean": 1,
+   "move": {
+    "b2": "away"
+   }
+  },
+  {
+   "takes": 3,
+   "move": {
+    "pot": [32, 0]
+   }
+  },
+  {
+   "takes": 3,
+   "move": {
+    "pot": [31, 0]
+   }
+  },
+  {
+   "takes": 4,
+   "pace": "slower",
+   "eyes": [3, -2],
+   "lean": -2,
+   "arms": [2, 3],
+   "move": {
+    "troop": [34, 11]
+   }
+  },
+  {
+   "takes": 5
+  },
+  {
+   "repeat": 2,
+   "steps": [
+    {
+     "takes": 4,
+     "look": "happy",
+     "lean": 0,
+     "eyes": [2, 0],
+     "arms": [0, 8],
+     "move": {
+      "troop": [34, 9]
+     }
+    },
+    {
+     "takes": 4,
+     "arms": [0, 4],
+     "move": {
+      "troop": [34, 11]
+     }
+    }
+   ]
+  },
+  {
+   "takes": 7,
+   "arms": [0, 0],
+   "move": {
+    "troop": [34, 0]
+   }
+  },
+  {
+   "takes": 5
+  },
+  {
+   "takes": 7,
+   "look": "open",
+   "move": {
+    "pot": "away",
+    "troop": "away"
+   }
+  }
+ ]
+}

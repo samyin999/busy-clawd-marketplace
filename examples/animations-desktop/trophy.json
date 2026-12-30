@@ -1,0 +1,24 @@
+{
+  "name": "Lifts a trophy",
+  "when": "finished",
+  "things": {
+    "cup": {
+      "onHead": true,
+      "picture": [
+        "o.oooooo.o",
+        "o.oYoooo.o",
+        "oooYoooooo",
+        "..oooooo..",
+        "...oooo...",
+        "....oo....",
+        "..OOOOOO.."
+      ]
+    }
+  },
+  "steps": [
+    {"takes": 3, "dip": 2, "eyes": [0, 2]},
+    {"takes": 5, "dip": 0, "eyes": [0, -2], "arms": [9, 9], "move": {"cup": [7, 0]}},
+    {"takes": 7, "jump": 6},
+    {"takes": 6, "look": "happy"}
+  ]
+}

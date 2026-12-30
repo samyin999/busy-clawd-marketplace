@@ -1,0 +1,99 @@
+{
+ "name": "Chest opens",
+ "when": "finished",
+ "things": {
+  "lid": {
+   "picture": [
+    ".TTTTooTTTTTT.",
+    "TTTTTooTTTTTTT",
+    "TTTTTooTTTTTTT",
+    "oooooooooooooo",
+    "dddddddddddddd",
+    "dddddddddddddd",
+    "dddddddddddddd",
+    "dddddddddddddd"
+   ]
+  },
+  "c1": {
+   "picture": [
+    ".oooo.",
+    "ooYYoo",
+    "oYooOo",
+    "oYooOo",
+    "ooOOoo",
+    ".oooo."
+   ]
+  },
+  "c2": {
+   "picture": [
+    ".oooo.",
+    "ooYYoo",
+    "oYooOo",
+    "oYooOo",
+    "ooOOoo",
+    ".oooo."
+   ]
+  },
+  "c3": {
+   "picture": [
+    ".oooo.",
+    "ooYYoo",
+    "oYooOo",
+    "oYooOo",
+    "ooOOoo",
+    ".oooo."
+   ]
+  },
+  "box": {
+   "picture": [
+    "ooooookkkkoooooo",
+    "oTTTTokkkkoTTTTo",
+    "oTTTTTTTTTTTTTTo",
+    "oTTTTTTTTTTTTTTo",
+    "oTTTTTTTTTTTTTTo",
+    "oooooooooooooooo"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "takes": 5,
+   "eyes": [3, 1],
+   "move": {
+    "box": [31, 0],
+    "lid": [32, 2],
+    "c1": [36, 0],
+    "c2": [36, 0],
+    "c3": [36, 0]
+   }
+  },
+  {
+   "takes": 3,
+   "eyes": [3, 0],
+   "move": {
+    "lid": [32, 6]
+   }
+  },
+  {
+   "takes": 7,
+   "pace": "even",
+   "eyes": [2, -3],
+   "arms": [4, 4],
+   "move": {
+    "c1": [25, 0, 18],
+    "c2": [33, 4],
+    "c3": [40, 5, 12]
+   }
+  },
+  {
+   "takes": 6,
+   "eyes": [0, 0],
+   "jump": 5,
+   "arms": [6, 6]
+  },
+  {
+   "takes": 5,
+   "arms": [2, 2]
+  }
+ ]
+}

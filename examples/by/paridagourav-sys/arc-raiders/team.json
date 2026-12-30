@@ -1,0 +1,13 @@
+{
+  "name": "ARC Raiders",
+  "team": {
+    "him": "raider",
+    "minis": [
+      "scrappy",
+      "wasp",
+      "snitch",
+      "pop",
+      "leaper"
+    ]
+  }
+}

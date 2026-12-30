@@ -1,0 +1,65 @@
+{
+  "name": "Electro Dragon",
+  "colors": {
+    "1": "#c9f6ff",
+    "s": "#3c86dc",
+    "z": "#2a57a8"
+  },
+  "hat": {
+    "down": 10,
+    "eyes": [
+      1,
+      22,
+      3,
+      8
+    ],
+    "picture": [
+      "..........1111..........",
+      "1.........1111.........1",
+      "11.......111111.......11",
+      "111..1...111111...1..111",
+      ".111.11..111111..11.111.",
+      ".1111111.111111.1111111.",
+      "..zzzzzzz111111zzzzzzz..",
+      ".sssssssss1111sssssssss.",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "zzzzzzzzsssssssszzzzzzzz",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssffffffffffffffffffffss",
+      "ssfffffkkffffffkkfffffss"
+    ]
+  },
+  "clothes": {
+    "sleeves": "z",
+    "picture": [
+      "wwffwwffwwffffwwffwwffww",
+      "ssssssssssssssssssssssss",
+      "ssssffffffffffffffffssss",
+      "sssszzzzzzzzzzzzzzzzssss",
+      "ssssffffffffffffffffssss",
+      "sssszzzzzzzzzzzzzzzzssss"
+    ]
+  },
+  "accessory": {
+    "on": "back",
+    "down": -5,
+    "picture": [
+      "zz......",
+      "zzzz....",
+      "zfffzz..",
+      "zfffffzz",
+      ".zffffff",
+      ".zffffff",
+      "zzffffff",
+      "zfffffff",
+      "zffzffff",
+      "zz.zzfff",
+      ".....zzz"
+    ]
+  }
+}

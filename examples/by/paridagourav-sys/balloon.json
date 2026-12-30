@@ -1,0 +1,129 @@
+{
+ "name": "Balloon overhead",
+ "when": "waiting",
+ "things": {
+  "bomb": {
+   "comes": "grows",
+   "picture": [
+    "....oo",
+    "...TT.",
+    ".KKKK.",
+    "KKllKK",
+    "KKlKKK",
+    "KKKKKK",
+    ".KKKK."
+   ]
+  },
+  "balloon": {
+   "comes": "above",
+   "picture": [
+    "....rrrrrrrr....",
+    "..rrrrrrrrrrrr..",
+    ".rrrwwwwwwwwrrr.",
+    ".rrrwkkwwkkwrrr.",
+    ".rrrwkkwwkkwrrr.",
+    ".rrrwwwwwwwwrrr.",
+    "..rrrwwwwwwrrr..",
+    "...rrrrrrrrrr...",
+    "....RRRRRRRR....",
+    ".....t....t.....",
+    ".....TTTTTT.....",
+    ".....TTTTTT....."
+   ]
+  },
+  "puff": {
+   "comes": "grows",
+   "picture": [
+    "...llll...",
+    ".llllllll.",
+    "llllllllll",
+    "llllllllll",
+    ".llllllll."
+   ]
+  }
+ },
+ "steps": [
+  {
+   "takes": 9,
+   "eyes": [-3, -3],
+   "move": {
+    "balloon": [-12, 35]
+   }
+  },
+  {
+   "takes": 16,
+   "pace": "even",
+   "eyes": [0, -3],
+   "move": {
+    "balloon": [11, 35]
+   }
+  },
+  {
+   "takes": 16,
+   "pace": "even",
+   "eyes": [3, -3],
+   "move": {
+    "balloon": [32, 35]
+   }
+  },
+  {
+   "takes": 4,
+   "move": {
+    "bomb": [37, 28]
+   }
+  },
+  {
+   "takes": 4,
+   "look": "shut",
+   "dip": 4,
+   "arms": [3, 3],
+   "pace": "faster",
+   "move": {
+    "bomb": [37, 0]
+   }
+  },
+  {
+   "takes": 8,
+   "move": {
+    "balloon": "away"
+   }
+  },
+  {
+   "takes": 4,
+   "move": {
+    "puff": [35, 0]
+   }
+  },
+  {
+   "takes": 4,
+   "move": {
+    "bomb": "away"
+   }
+  },
+  {
+   "takes": 3
+  },
+  {
+   "takes": 5,
+   "look": "open",
+   "eyes": [3, 2],
+   "dip": 2,
+   "move": {
+    "puff": "away"
+   }
+  },
+  {
+   "takes": 6,
+   "dip": 0,
+   "arms": [0, 0]
+  },
+  {
+   "takes": 6,
+   "look": "happy",
+   "eyes": [0, 0]
+  },
+  {
+   "takes": 8
+  }
+ ]
+}

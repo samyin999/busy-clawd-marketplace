@@ -1,0 +1,44 @@
+{
+  "name": "Golem",
+  "colors": {
+    "1": "#d58bff",
+    "s": "#9a97a3",
+    "z": "#6f6c7a"
+  },
+  "hat": {
+    "down": 10,
+    "eyes": [
+      1,
+      22,
+      3,
+      8
+    ],
+    "picture": [
+      "...ssssssssssssssssss...",
+      "..ssssssssssssssssssss..",
+      ".ssssssssssssssssssssss.",
+      "ssssssssssssssssssssssss",
+      "sssszzsssssssssssszzssss",
+      "zzzzzzzzzzzzzzzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzz",
+      "ss1111111ssssss1111111ss",
+      "ss1111111ssssss1111111ss",
+      "ss1111111ssssss1111111ss",
+      "ss1111111ssssss1111111ss",
+      "ss1111111ssssss1111111ss",
+      "ssssssssssssssssssssssss",
+      "sssssssszzzzzzzzssssssss"
+    ]
+  },
+  "clothes": {
+    "sleeves": "z",
+    "picture": [
+      "sssssssszzzzzzzzzzzzzzssssssss",
+      "ssssssssssssssssssssssssssssss",
+      "ssssssssssssss11ssssssssssssss",
+      "zssssssssszsssssssszsssssssssz",
+      "zzzzzsssssszsssssszsssssszzzzz",
+      ".zzzzzzzzzzzzzzzzzzzzzzzzzzzz."
+    ]
+  }
+}

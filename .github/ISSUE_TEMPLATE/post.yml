@@ -1,0 +1,16 @@
+name: Post an animation or a costume
+description: If you came from the marketplace page, everything is filled in.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Came from the marketplace page? Everything is filled in: just press Create.** Otherwise paste the whole file below.
+
+        By posting you say that you made this or may share it, and that anyone may use it and change it. **Every post is looked at before it goes up, which usually takes about a day.** It is then there under your GitHub name. Nothing rude or hateful, please.
+  - type: textarea
+    id: post
+    attributes:
+      label: Costume or animation
+      render: json
+    validations:
+      required: true

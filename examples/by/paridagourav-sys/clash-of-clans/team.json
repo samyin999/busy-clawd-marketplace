@@ -1,0 +1,13 @@
+{
+  "name": "Clash of Clans",
+  "team": {
+    "him": "pekka",
+    "minis": [
+      "golem",
+      "electro-dragon",
+      "wizard",
+      "barbarian",
+      "archer"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Wasp",
+  "hat": {
+    "down": 10,
+    "picture": [
+      "kkkkkkkkkkkk............kkkkkkkkkkkk",
+      "kkkkkkkkkkkk............kkkkkkkkkkkk",
+      ".....yy......................yy.....",
+      ".....yy....llllyyyyyyllll....yy.....",
+      ".....yyyyyllllllllllllllllyyyyy.....",
+      "........llllllllllllllllllll........",
+      "......llllllllllllllllllllllll......",
+      "......llllllllllllllllllllllll......",
+      "......lllllllllYYYYYYlllllllll......",
+      "......lllllllllYYYYYYlllllllll......",
+      "......llllllllllllllllllllllll......",
+      "......llllllllllllllllllllllll......",
+      "......llllllllllllllllllllllll......",
+      "......llllllllllllllllllllllll......",
+      "......llllllllllllllllllllllll......",
+      "......llllllllllllllllllllllll......",
+      "......yyyyyyyyyyyyyyyyyyyyyyyy......"
+    ],
+    "eyes": [
+      1,
+      22,
+      3,
+      8
+    ]
+  },
+  "clothes": {
+    "sleeves": "k",
+    "picture": [
+      "yyyyyyyyyyyyyyyyyyyyyyyy",
+      "llllllllllllllllllllllll",
+      "lllkkkkkllllllllkkkkklll",
+      "lllkkkkkllllllllkkkkklll",
+      "yyyyyyyyyyyyyyyyyyyyyyyy",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Let Me Solo Her",
+  "colors": {
+    "s": "#b9835a",
+    "z": "#8a5a3c"
+  },
+  "hat": {
+    "down": 3,
+    "picture": [
+      "...zzzzzzzzzzzzzzzzzz...",
+      "...zzzzzzzzzzzzzzzzzz...",
+      ".....ssssssssssssss.....",
+      "...ssssssssssssssssss...",
+      ".ssssssssssssssssssssss.",
+      "ssssssssssssssssssssssss",
+      "ssssszzzzsssssszzzzsssss",
+      "sssszzzzzzsssszzzzzzssss",
+      "ssssszzzzsssssszzzzsssss",
+      "ssssssssssssssssssssssss"
+    ]
+  },
+  "clothes": {
+    "sleeves": "",
+    "picture": [
+      "........................",
+      "........................",
+      "........................",
+      "hhhhhhhhhhhhhhhhhhhhhhhh",
+      "tttttttttttttttttttttttt",
+      "....hhhhhhhhhhhhhhhh...."
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "ppp.",
+      "ppp.",
+      ".ppp",
+      ".ppp",
+      ".ppp",
+      ".ppp",
+      ".ppp",
+      ".ppp",
+      ".ppp",
+      ".ppp",
+      ".ppp",
+      "kkkk",
+      "kkkk",
+      ".bb.",
+      ".bb.",
+      ".bb."
+    ]
+  }
+}

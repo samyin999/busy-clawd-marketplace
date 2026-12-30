@@ -1,0 +1,47 @@
+{
+  "name": "Ranni",
+  "colors": {
+    "s": "#86b4dc"
+  },
+  "hat": {
+    "down": 9,
+    "picture": [
+      "...........wwwwwwwwwwwwww...........",
+      "..........wwwwwwwwwwwwwwww..........",
+      "..........wwwwwwwwwwwwwwww..........",
+      ".........wwwwwwwwwwwwwwwwww.........",
+      ".........wwwwwwwwwwwwwwwwww.........",
+      "........wwwwwwwwwwwwwwwwwwww........",
+      "........llllllllllllllllllll........",
+      "...wwwwwwwwwwwwwwwwwwwwwwwwwwwwww...",
+      "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+      "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+      "llllllllllllllllllllllllllllllllllll",
+      "......ssssssssssssssssssssssss......",
+      "......ssssssssssssssssssssssss......",
+      "......ssssssssssssssssssssssss......",
+      "......ssssssssssssssssssssssss......",
+      "......ssssssssssssssssssssssss......",
+      "......ssssssssssssssssssssssss......",
+      "......ssssssssssssssssssssssss......",
+      "......ssssssssssssssssssssssss......"
+    ],
+    "eyes": [
+      1,
+      22,
+      3,
+      8
+    ]
+  },
+  "clothes": {
+    "sleeves": "s",
+    "picture": [
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+      "wwwwwwwwwwwwwwwwwwwwwwww",
+      "lwwwwwwwwwffffwwwwwwwwwl",
+      "hhhhhwwwwwffffwwwwwhhhhh",
+      "hhhhhhhhhhhhhhhhhhhhhhhh",
+      "hhhhhhhhhhhhhhhhhhhhhhhh"
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+ "name": "Clan flag",
+ "when": "finished",
+ "things": {
+  "flag": {
+   "picture": [
+    "oo..................",
+    "TTrrrrrrrrrrrrrrrr..",
+    "TTrrrrrrrrrrrrrrrrr.",
+    "TTrrrroooooooorrrrr.",
+    "TTrrrroYYYYYYorrrr..",
+    "TTrrrroYYYYYYorrrr..",
+    "TTrrrroYYYYYYorrrrr.",
+    "TTrrrrroYYYYorrrrrr.",
+    "TTrrrrrrooooorrrrr..",
+    "TTrrrrrrrrrrrrrrrr..",
+    "TTRRRRRRRRRRRRRRRR..",
+    "TT..................",
+    "TT..................",
+    "TT..................",
+    "TT..................",
+    "TT..................",
+    "TT..................",
+    "TT..................",
+    "TT..................",
+    "TT..................",
+    "TT..................",
+    "TT..................",
+    "TT..................",
+    "TT..................",
+    "TT..................",
+    "TT.................."
+   ]
+  },
+  "dust": {
+   "comes": "grows",
+   "picture": [
+    ".tt....tt.",
+    "tttt..tttt"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "takes": 5,
+   "eyes": [3, -2],
+   "arms": [0, 8],
+   "move": {
+    "flag": [28, 8]
+   }
+  },
+  {
+   "takes": 3,
+   "pace": "faster",
+   "eyes": [3, 0],
+   "arms": [0, 2],
+   "dip": 2,
+   "move": {
+    "flag": [28, 0],
+    "dust": [24, 0]
+   }
+  },
+  {
+   "takes": 3,
+   "dip": 0,
+   "move": {
+    "dust": "away"
+   }
+  },
+  {
+   "takes": 6,
+   "eyes": [0, 0],
+   "arms": [7, 7],
+   "jump": 5
+  },
+  {
+   "takes": 3,
+   "arms": [3, 3]
+  },
+  {
+   "takes": 5
+  }
+ ]
+}

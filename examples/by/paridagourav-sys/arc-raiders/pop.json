@@ -1,0 +1,39 @@
+{
+  "name": "Pop",
+  "hat": {
+    "down": 10,
+    "picture": [
+      ".......kkkkkkkkkk.......",
+      "....kkkkkkkkkkkkkkkk....",
+      "..kkkkkkkaaaaaakkkkkkk..",
+      ".kkkkkkkkaaaaaakkkkkkkk.",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "KKKKKKKKKKKKKKKKKKKKKKKK",
+      "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "KKKKKKKKKKKKKKKKKKKKKKKK",
+      "KKKKKKKKKKKKKKKKKKKKKKKK",
+      "KKKKKKKKKKKKKKKKKKKKKKKK",
+      "KKKKKKKKKKKKKKKKKKKKKKKK",
+      "KKKKKKKKKKKKKKKKKKKKKKKK",
+      "KKKKKKKKKKKKKKKKKKKKKKKK",
+      "KKKKKKKKKKKKKKKKKKKKKKKK"
+    ],
+    "eyes": [
+      1,
+      22,
+      3,
+      8
+    ]
+  },
+  "clothes": {
+    "sleeves": "k",
+    "picture": [
+      "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "KKKKKKKKKKKKKKKKKKKKKKKK",
+      "KKKKKKKKKaaaaaaKKKKKKKKK",
+      "kkkkkkkkkaaaaaakkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
+    ]
+  }
+}

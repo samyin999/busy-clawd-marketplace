@@ -1,0 +1,38 @@
+{
+  "name": "Shark",
+  "colors": {
+    "s": "#6f8ba3"
+  },
+  "hat": {
+    "down": 10,
+    "picture": [
+      "................sss.........",
+      "..............sssss.........",
+      "............ssssss..........",
+      "...........sssssss..........",
+      "....ssssssssssssssssssss....",
+      "..ssssssssssssssssssssssss..",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "sssswwsswwsswwsswwsswwssssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss"
+    ]
+  },
+  "clothes": {
+    "sleeves": "s",
+    "picture": [
+      "sssswwwwwwwwwwwwwwwwssss",
+      "sssswwwwwwwwwwwwwwwwssss",
+      "ssswwwwwwwwwwwwwwwwwwsss",
+      "ssswwwwwwwwwwwwwwwwwwsss",
+      "sssswwwwwwwwwwwwwwwwssss",
+      "sssswwwwwwwwwwwwwwwwssss"
+    ]
+  }
+}

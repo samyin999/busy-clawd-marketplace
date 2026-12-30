@@ -1,0 +1,60 @@
+{
+  "name": "Destined One",
+  "hat": {
+    "down": 10,
+    "picture": [
+      ".rrr............................rrr.",
+      "rrrrrr........................rrrrrr",
+      "rr..rrrr....................rrrr..rr",
+      "......rrrr................rrrr......",
+      "........rrr..............rrr........",
+      ".........rrr............rrr.........",
+      "..........rr....oooo....rr..........",
+      "..........rrr..oooooo..rrr..........",
+      ".......TTTToooorroorrooooTTTT.......",
+      "......TTToooooorroorrooooooTTT......",
+      "......oooooooooooooooooooooooo......",
+      "......OOOOOOOOOOOOOOOOOOOOOOOO......",
+      "......TTTTTTTTTTTTTTTTTTTTTTTT......",
+      "......TT....................TT......",
+      "......TT....................TT......",
+      "......TT....................TT......",
+      "......TT....................TT......",
+      "......TT....................TT......",
+      "......TT....................TT......",
+      "......TTT..................TTT......"
+    ]
+  },
+  "clothes": {
+    "sleeves": "o",
+    "picture": [
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "RRrrrrrrrrrrrrrrrrrrrrRR",
+      "oooooRRooooooooooRRooooo",
+      "ooooooRRooooooooRRoooooo",
+      "kkkkkkkkkooooookkkkkkkkk",
+      "RRRRooRRRRRRRRRRRRooRRRR"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "ooo",
+      "ooo",
+      "ooo",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "RRR",
+      "ooo",
+      "ooo",
+      "ooo"
+    ]
+  }
+}

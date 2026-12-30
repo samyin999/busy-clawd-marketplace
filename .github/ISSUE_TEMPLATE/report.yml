@@ -1,0 +1,16 @@
+name: Report a post
+description: Something that shouldn't be on the marketplace.
+body:
+  - type: input
+    id: which
+    attributes:
+      label: Which one
+      description: Its number, which is at the end of its link.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What is wrong with it
+    validations:
+      required: true

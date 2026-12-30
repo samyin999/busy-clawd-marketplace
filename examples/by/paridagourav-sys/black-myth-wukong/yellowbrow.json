@@ -1,0 +1,45 @@
+{
+  "name": "Yellowbrow",
+  "hat": {
+    "down": 10,
+    "picture": [
+      "....oooooooooooooooo....",
+      "..oooooooooooooooooooo..",
+      "oooooooooooooooooooooooo",
+      "oooooooooooooooooooooooo",
+      "oowwwwwwoooooooowwwwwwoo",
+      "wwwwwwwwoooooooowwwwwwww",
+      "wwooooooooooooooooooooww",
+      "wwooooooooooooooooooooww",
+      "wwooooooooooooooooooooww",
+      "wwooooooooooooooooooooww",
+      "wwooooooooooooooooooooww",
+      "oooooooooooooooooooooooo"
+    ],
+    "eyes": [
+      1,
+      22,
+      3,
+      8
+    ]
+  },
+  "clothes": {
+    "sleeves": "R",
+    "picture": [
+      "oooooooooooooooooooooooo",
+      "RRRRooooooooooooooooRRRR",
+      "RRRRRRooooooooooooRRRRRR",
+      "kkRRRRRRooooooooRRRRRRkk",
+      "RRkkRRRRRRRRRRRRRRRRkkRR",
+      "RRRRkkkkkkkkkkkkkkkkRRRR"
+    ]
+  },
+  "accessory": {
+    "on": "nose",
+    "down": 1,
+    "picture": [
+      "RRRRRRRR",
+      ".wwwwww."
+    ]
+  }
+}

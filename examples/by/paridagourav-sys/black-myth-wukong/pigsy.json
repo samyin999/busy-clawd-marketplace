@@ -1,0 +1,38 @@
+{
+  "name": "Pigsy",
+  "hat": {
+    "down": 6,
+    "picture": [
+      "..........kkkkkkkk..........",
+      ".....ccccckkkkkkkkccccc.....",
+      "..cccccccccccccccccccccccc..",
+      "cccccccccccccccccccccccccccc",
+      "ccCccccccccccccccccccccccCcc",
+      "cCCccccccccccccccccccccccCCc",
+      "cCC......................CCc",
+      "CCC......................CCC",
+      "CC........................CC"
+    ]
+  },
+  "clothes": {
+    "sleeves": "n",
+    "picture": [
+      "nnnnccccccccccccccccnnnn",
+      "nnnnnccccccccccccccnnnnn",
+      "nnnnnccccccccccccccnnnnn",
+      "nnnnnccccccCCccccccnnnnn",
+      "oooooooooooooooooooooooo",
+      "nnnnnnnnnnnnnnnnnnnnnnnn"
+    ]
+  },
+  "accessory": {
+    "on": "nose",
+    "down": -1,
+    "picture": [
+      "cccccccc",
+      "cCCccCCc",
+      "cCCccCCc",
+      "cccccccc"
+    ]
+  }
+}

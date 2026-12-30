@@ -1,0 +1,57 @@
+{
+  "name": "Leaper",
+  "hat": {
+    "down": 9,
+    "picture": [
+      "......yyyyyyyyyyyy......",
+      "...llllllllllllllllll...",
+      ".llllllllllllllllllllll.",
+      "llllllllllllllllllllllll",
+      "llllllllllllllllllllllll",
+      "yyyyyyyyyyyyyyyyyyyyyyyy",
+      "pppppppppppppppppppppppp",
+      "pppppppppppppppppppppppp",
+      "pppppppppppppppppppppppp",
+      "pppppppppppppppppppppppp",
+      "pppppppppppppppppppppppp",
+      "yyyyyyyyyyyyyyyyyyyyyyyy"
+    ],
+    "eyes": [
+      1,
+      22,
+      3,
+      8
+    ]
+  },
+  "clothes": {
+    "sleeves": "y",
+    "picture": [
+      "llllllllllllllllllllllll",
+      "llllllllllllllllllllllll",
+      "yyyyyyyyyffffffyyyyyyyyy",
+      "yyyyyyyyyffffffyyyyyyyyy",
+      "llllllllllllllllllllllll",
+      "yyyyyyyyyyyyyyyyyyyyyyyy"
+    ]
+  },
+  "accessory": {
+    "on": "back",
+    "down": -4,
+    "picture": [
+      "...lll..",
+      "..lllll.",
+      ".lll.lll",
+      ".ll...ll",
+      "lll....l",
+      "ll......",
+      "ll......",
+      "ll......",
+      "ll......",
+      "ll......",
+      "ll......",
+      "kk......",
+      "kk......",
+      "kk......"
+    ]
+  }
+}
