@@ -14,7 +14,8 @@ const data = all => JSON.stringify(all).replaceAll('<', '\\u003c').replaceAll('\
 const MAIN = 'https://github.com/samyin999/busy-clawd', WIKI = 'https://samyin999.github.io/busy-clawd/'
 const TITLE = 'busy-clawd marketplace'
 const ABOUT = 'Animations and costumes for busy-clawd, the small pixel Clawd on Claude Code’s message box, made by the people who have him.'
-const ICON = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#d97757" d="M4 6h24v16H4zM0 13h4v4H0zM28 13h4v4h-4zM6 22h2v5H6zM10 22h2v5h-2zM20 22h2v5h-2zM24 22h2v5h-2z"/><path fill="#1f1e1d" d="M8 10h2v4H8zM22 10h2v4h-2z"/></svg>')}`
+/** Him in his top hat. Everything is on even numbers, so it is sharp at 16 pixels as well. */
+const ICON = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#d97757" d="M4 10h24v16H4zM0 18h4v4H0zM28 18h4v4h-4zM6 26h2v6H6zM10 26h2v6h-2zM20 26h2v6h-2zM24 26h2v6h-2z"/><path fill="#1f1e1d" d="M8 14h2v4H8zM22 14h2v4h-2z"/><path fill="#5c6178" d="M10 0h12v6H10zM6 8h20v2H6z"/><path fill="#c8323c" d="M10 6h12v2H10z"/></svg>')}`
 
 export const build = ({ posts, out, repo, site, isPreview = false, support = JSON.parse(file('support.json')) }) => {
   if (support.url === '' && isPreview) support.url = 'https://ko-fi.com/'
