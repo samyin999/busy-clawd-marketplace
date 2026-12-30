@@ -49,6 +49,16 @@ const mainOf = post => Object.values(post.files[post.places[0]])
 const minisOf = post => (post.kind === 'team' ? 5 : post.kind === 'pack' ? Math.min(5, mainOf(post).length - 1) : 0)
 /** The laptop that stands beside him: he taps on it, and all he has on can be seen. */
 const BESIDE = 0
+/** How many frames he only stands there before an animation begins again, and after how many of those it does: about half a second in all. */
+const [REST, BEFORE] = [14, 4]
+/** From when to when there is something to see of one: whoever drew it may have him stand there for a while at either end. */
+const lively = (which, lasts) => {
+  const at = t => String(Mod.frame('idle', 0, 0, undefined, undefined, 0, { which, t }))
+  let [from, to] = [0, lasts]
+  while (from + 1 < to && at(from + 1) === at(0)) from += 1
+  while (to - 1 > from && at(to - 1) === at(lasts)) to -= 1
+  return { from, to }
+}
 const storyOf = (post, place = post.places[0]) => {
   const [[slug, data]] = Object.entries(post.files[place])
   if (post.kind !== 'animation') {
@@ -58,10 +68,11 @@ const storyOf = (post, place = post.places[0]) => {
   const id = idOf(post, slug, place)
   if (data.when === 'finished') {
     const { lasts = 20, still = 0.5 } = Mod.CHEER.turns.find(one => one.id === id) ?? {}
-    return { from: { act: 'reply', computer: BESIDE }, ticks: () => ({ [`${Mod.CHEER.id}/*`]: false, [`${Mod.CHEER.id}/${id}`]: true }), loop: 150 + lasts * 3, on: { 0: c => c.tell({ act: 'reply' }), 45: c => c.tell({ act: 'done' }) }, still: 60 + Math.round(still * 3) }
+    return { from: { act: 'reply', computer: BESIDE }, ticks: () => ({ [`${Mod.CHEER.id}/*`]: false, [`${Mod.CHEER.id}/${id}`]: true }), loop: 90 + REST + lasts * 3, on: { 0: c => c.tell({ act: 'reply' }), 45: c => c.tell({ act: 'done' }) }, still: 60 + Math.round(still * 3) }
   }
-  const { lasts = 60, still = 30 } = Mod.IDLES.find(one => one.id === id) ?? {}
-  return { from: { act: 'idle' }, loop: lasts * 3 + 75, on: { 20: c => { if (c.live.idle === undefined) c.live.idle = { which: Mod.IDLES.findIndex(one => one.id === id), t: 0, free: 0 } } }, still: 20 + Math.round(still * 3) }
+  const which = Mod.IDLES.findIndex(one => one.id === id), { lasts = 60, still = 30 } = Mod.IDLES[which] ?? {}, { from, to } = lively(which, lasts)
+  // The next begins whether or not he was quite done: by then he only stood there.
+  return { from: { act: 'idle' }, loop: (to - from) * 3 + REST, on: { [BEFORE]: c => { c.live.idle = { which, t: from, free: 0 } } }, still: BEFORE + Math.max(0, Math.round((still - from) * 3)) }
 }
 
 // ---- The pictures ----
