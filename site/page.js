@@ -203,9 +203,8 @@ const plainOf = text => text.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, 
 const card = post => {
   const { box, begin, change } = holder(post)
   const open = `#${post.n}`
+  // It only opens the one: what comes and where it goes is said there, beside the button that has it come.
   const get = make('a', { href: open, className: `get${post.asks ? ' main' : ''}` }, post.asks ? 'Support me!' : 'Download')
-  // It comes at once, and where it goes is said in what opens.
-  get.addEventListener('click', () => { if (!post.asks) save(post) })
   const one = make('article', { className: `entry card${minisOf(post) > 0 ? ' wide' : ''}` },
     make('a', { href: open, className: 'pic', tabIndex: -1, ariaHidden: 'true' }, box),
     make('h3', {}, make('a', { href: open }, post.name)),
@@ -297,7 +296,7 @@ const getIt = post => {
 const jar = post => {
   const yes = make('button', { type: 'button' }, 'Yup, you have my support')
   const box = make('div', { className: 'getting' }, make('p', {}, make('b', {}, 'Support me to get this one.')),
-    make('div', { className: 'buttons' }, link(SUPPORT.url, `Support me on ${SUPPORT.name}`), yes),
+    make('div', { className: 'buttons' }, link(SUPPORT.url, `Support me on ${SUPPORT.name}`, { className: 'main' }), yes),
     make('p', { className: 'fine' }, 'Enjoying Busy-Clawd counts as support. He is free for everyone, and so is this.'))
   yes.addEventListener('click', () => { save(post); const got = getIt(post); box.replaceChildren(make('p', {}, make('b', {}, 'Thank you!'), ' That was all it took.'), got); got.querySelector('button').focus() })
   return box

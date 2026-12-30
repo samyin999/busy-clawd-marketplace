@@ -34,7 +34,8 @@ export default async ({ open, run, shoot, wait, requests, ask }) => {
   const isBroke = async () => (await first()) === 'Flat Broke,Support me!,true'
   is(await isBroke(), 'Flat Broke is first by likes, and has none', await first()); await pick('#sort', 'new'); is(await isBroke(), 'and first by age', await first())
   is(await run(`[...document.querySelectorAll('.get')].filter(e => e.textContent === 'Support me!').length === 1 && document.querySelectorAll('.like').length === 10`), 'it is the only one like that')
-  await click('.card .get'); is(await run(`document.querySelector('#one .like') === null && document.querySelector('#one .last').textContent === 'Report'`), 'nor does it have any in its window')
+  await click('.card .get'); is(await run(`(([a, b]) => a.textContent === 'Support me on Ko-fi' && a.href === 'https://ko-fi.com/' && getComputedStyle(a).backgroundColor === getComputedStyle(document.querySelector('.row a.yours')).backgroundColor && getComputedStyle(b).backgroundColor !== getComputedStyle(a).backgroundColor)(document.querySelectorAll('#one .buttons > *'))`), 'the button to support me is the orange one')
+  is(await run(`document.querySelector('#one .like') === null && document.querySelector('#one .last').textContent === 'Report'`), 'nor does it have any in its window')
   await run(`[...document.querySelectorAll('#one button')].find(b => b.textContent === 'Yup, you have my support').click()`); await wait(700); is(existsSync('work/shots/flat-broke-by-samyin999.json'), 'a yes is all it takes'); await click('#one .close')
   // ---- In the app and in a terminal
   const places = card => run(`[...document.querySelectorAll('.card')].find(c => c.querySelector('h3').textContent === ${JSON.stringify(card)}).querySelector('.places').textContent`)
@@ -56,12 +57,15 @@ export default async ({ open, run, shoot, wait, requests, ask }) => {
   // ---- Downloading
   const saved = 'work/shots/shark-by-samyin999.json'
   const cardOf = name => `[...document.querySelectorAll('.card')].find(c => c.querySelector('h3').textContent === '${name}')`
+  const inFolder = () => (existsSync('work/shots') ? readdirSync('work/shots').join() : ''), already = inFolder(), press = () => run(`document.querySelector('#one .buttons .main').click()`)
   await run(`${cardOf('Shark')}.querySelector('.get').click()`); await wait(900)
-  is(existsSync(saved) && JSON.stringify(JSON.parse(readFileSync(saved, 'utf8'))) === JSON.stringify(JSON.parse(readFileSync('examples/costumes-desktop/shark.json', 'utf8'))), 'Download saves the very same shark')
-  is(await run(`document.getElementById('one').open && document.querySelector('#one h2').textContent === 'Shark'`), 'and says where it goes')
+  is(await run(`document.getElementById('one').open && document.querySelector('#one h2').textContent === 'Shark' && document.querySelector('#one .buttons .main').textContent === 'Download'`), 'Download in the list only opens it')
+  is(inFolder() === already, 'and nothing is saved by that', inFolder()); await press(); await wait(900)
+  is(existsSync(saved) && JSON.stringify(JSON.parse(readFileSync(saved, 'utf8'))) === JSON.stringify(JSON.parse(readFileSync('examples/costumes-desktop/shark.json', 'utf8'))), 'Download in there saves the very same shark')
+  is(await run(`document.getElementById('one').open && /Goes in .*costumes-desktop/.test(document.querySelector('#one .getting').textContent)`), 'and says where it goes')
   await click('#one .close'); is(await run(`!document.getElementById('one').open && location.hash === ''`), 'closing it clears the link')
   await run('history.back()'); await wait(500); is(await run(`document.getElementById('one').open`), 'back opens it again'); await ask('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); await wait(400); is(await run(`!document.getElementById('one').open`), 'Escape closes it')
-  await run(`${cardOf('Bakery')}.querySelector('.get').click()`); await wait(900); is(readdirSync('work/shots').some(one => one === 'Bakery by samyin999.zip'), 'a team comes as a .zip', readdirSync('work/shots').join())
+  await run(`${cardOf('Bakery')}.querySelector('.get').click()`); await wait(500); await press(); await wait(900); is(readdirSync('work/shots').some(one => one === 'Bakery by samyin999.zip'), 'a team comes as a .zip', readdirSync('work/shots').join())
   // ---- For Claude
   await run(`navigator.clipboard.writeText = async t => { (window.copied ??= []).push(t) }`)
   await run(`[...document.querySelectorAll('#one button')].find(b => b.textContent === 'Copy for Claude').click()`)
