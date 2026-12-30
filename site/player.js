@@ -17,6 +17,8 @@ class Player {
     this.worn = Mod.everyoneFrom(story.wears ?? NONE)
     this.doing = { ...START, ...story.from }
     this.live = Mod.begin(this.doing, this.worn, story.arrives?.(), 5, story.ticks?.() ?? {}, this.time)
+    // He is told where he is, as some of what he does is different in a terminal.
+    this.live.isInTerminal = this.style !== undefined
     this.live.outfit = this.worn.him
     this.live.helpers.forEach(h => { h.wears = this.worn.minis[h.look] })
   }
@@ -65,18 +67,8 @@ class Player {
     }
     if (this.style === undefined) this.parts().forEach(one => box(...one)); else this.characters(this.parts(), box)
   }
-  /** The same as a terminal has it: each character is two dots across and four down, and a dot is two of his pixels wide and high. */
-  characters(parts, box) {
-    Mod.Cells.cells(parts, this.room, this.style).forEach((row, j) => {
-      let i = 0
-      row.map(Mod.Cells.inked).forEach(({ text, color, backgroundColor }) => [...text].forEach(one => {
-        if (backgroundColor) box(i * 4, j * 8, 4, 8, backgroundColor)
-        const mask = Mod.Cells.BLOCKS.indexOf(one)
-        for (let bit = 0; bit < 8 && mask > 0; bit++) if ((mask >> bit) & 1) box(i * 4 + (bit % 2) * 2, j * 8 + (bit >> 1) * 2, 2, 2, color)
-        i += 1
-      }))
-    })
-  }
+  /** The same as a terminal has it. Some of it is made of signs and thin lines rather than blocks, and the mod knows how each of them looks. */
+  characters(parts, box) { Mod.Cells.boxesOf(Mod.Cells.cells(parts, this.room, this.style), this.room).forEach(([x, y, w, h, color]) => box(x, y, w, h, color)) }
   /** One good moment of it, for when nothing may move. */
   hold() { this.reset(); for (let i = 0; i <= (this.story.still ?? 30); i++) this.step(); this.draw() }
 }
