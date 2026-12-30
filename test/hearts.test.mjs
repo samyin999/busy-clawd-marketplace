@@ -57,12 +57,14 @@ test('one address can’t give a thousand, and nothing of it is kept', async () 
 test('the page can start: its code reads as one piece, with nothing named twice, and may ask the counter', () => {
   const work = mkdtempSync(join(tmpdir(), 'hearts-')), out = join(work, 'site')
   try {
-    build({ posts: [], out, repo: 'boss/market', site: 'https://boss.github.io/market/', hearts: 'https://hearts.example.dev/' })
+    build({ posts: [], out, repo: 'boss/market', site: 'https://boss.github.io/market/', hearts: 'https://hearts.example.dev/', share: '' })
     const html = readFileSync(join(out, 'index.html'), 'utf8'), scripts = [...html.matchAll(/<script type="module">([^]*?)<\/script>|<script>([^]*?)<\/script>/g)].map(([, one, other]) => one ?? other)
     assert.equal(scripts.length, 2)
     scripts.forEach((text, i) => { const at = join(work, `${i}.mjs`); writeFileSync(at, text); execFileSync(process.execPath, ['--check', at], { stdio: 'pipe' }) })
     assert.match(html, /connect-src 'self' https:\/\/hearts\.example\.dev;/)
-    build({ posts: [], out, repo: 'boss/market', site: 'https://boss.github.io/market/', hearts: '' })
+    build({ posts: [], out, repo: 'boss/market', site: 'https://boss.github.io/market/', hearts: 'https://hearts.example.dev/', share: 'https://share.example.dev/' })
+    assert.match(readFileSync(join(out, 'index.html'), 'utf8'), /connect-src 'self' https:\/\/hearts\.example\.dev https:\/\/share\.example\.dev;/, 'and where things are shared, and nobody else')
+    build({ posts: [], out, repo: 'boss/market', site: 'https://boss.github.io/market/', hearts: '', share: '' })
     assert.match(readFileSync(join(out, 'index.html'), 'utf8'), /connect-src 'self';/)
   } finally { rmSync(work, { recursive: true }) }
 })
