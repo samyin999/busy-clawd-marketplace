@@ -1,4 +1,4 @@
-<!-- Made by clawd/update.mjs from busy-clawd 3.3.0. Change it there: skills/make/SKILL.md -->
+<!-- Made by clawd/update.mjs from busy-clawd 3.4.0. Change it there: skills/make/SKILL.md -->
 # How a file is written
 
 Each costume, team and animation is one small `.json` file, and only data. You don’t have to write one by hand: ask Claude Code for it. What makes a good one is in [STANDARDS.md](STANDARDS.md).

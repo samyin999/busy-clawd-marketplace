@@ -11,7 +11,7 @@ Costumes and animations for [busy-clawd](https://github.com/samyin999/busy-clawd
 
 ## Get one
 
-Press **Download** and put the file in the folder it names. A **collection** has many at once: teams, costumes and animations that belong together. A few seconds later he has it. You need busy-clawd 3.0.0 or newer, and 3.3.0 for a character.
+Press **Download** and put the file in the folder it names. A **collection** has many at once: teams, costumes and animations that belong together. A few seconds later he has it. You need busy-clawd 3.4.0 or newer.
 
 ## Make one
 

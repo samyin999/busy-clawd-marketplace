@@ -70,7 +70,7 @@ export default async ({ open, run, shoot, wait, requests, ask }) => {
   // ---- For Claude
   await run(`navigator.clipboard.writeText = async t => { (window.copied ??= []).push(t) }`)
   await run(`[...document.querySelectorAll('#one button')].find(b => b.textContent === 'Copy for Claude').click()`)
-  is(await run(`[...document.querySelectorAll('#one button')].some(b => b.textContent === 'Copied! Paste it into Claude Code') && document.querySelector('#one .getting').textContent.endsWith('Unzip into ~/.claude/busy-clawd')`), 'the button says what to do next')
+  is(await run(`[...document.querySelectorAll('#one button')].some(b => b.textContent === 'Copied! Paste it into Claude Code') && document.querySelector('#one .getting').textContent.includes('Unzip into ~/.claude/busy-clawd. It needs')`), 'the button says what to do next')
   await run(`location.hash = '#${examplesIn('examples').findIndex(({ name }) => name === 'kite') + 1}'`); await wait(500); await run(`[...document.querySelectorAll('#one button')].find(b => b.textContent === 'Copy for Claude').click()`)
   await run(`location.hash = '#99'`); await wait(500); await run(`[...document.querySelectorAll('#one button')].find(b => b.textContent === 'Copy for Claude').click()`)
   const copied = await run('window.copied'); writeFileSync('work/copied.json', JSON.stringify(copied)); is(copied.length === 3 && !copied[2].includes('<img'), 'what Claude is given never has somebody’s own words in it', copied[2])

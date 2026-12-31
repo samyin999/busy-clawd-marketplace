@@ -70,8 +70,8 @@ test('a collection is one folder in his wardrobe, by a name that he takes', () =
   const post = (name, by, more) => ({ ...readPost(Mod, { name, files: [...his, { name: 'my kite.json', text: kite }] }).is, by, ...more })
   for (const [name, by, folder, more] of [["Kim-99's Games", 'Kim-99', 'Kim-99 Games'], ['Kim’s Games', 'Kim', 'Kim Games by Kim', { isShared: true }], ['Games', 'Kim', 'Games by Kim'], ['Basic', 'Basic', 'Basic by Basic'], ['相撲', 'Kim', 'Collection by Kim'], ['$(id) "../x', 'x'.repeat(39), `Id x by ${'x'.repeat(39)}`]]) assert.equal(folderOf(post(name, by, more)), folder)
   const all = goesTo(post('Kim’s Games', 'Kim'))
-  assert.ok(all.some(({ to }) => to === 'costumes-desktop/Kim Games/elden-ring')); assert.ok(all.some(({ to }) => to === 'animations-desktop/flies-a-kite-by-kim'), 'by the same name as if it was posted by itself')
-  all.forEach(({ to }) => { const [, ...rest] = to.split('/'); assert.match(Mod.ownId(rest.at(-1), rest.length > 1 ? rest[0] : ''), /^own:(?:[\p{L}\p{N} _-]{1,60}\/)?[\p{L}\p{N} _-]{1,60}$/u) })
+  assert.ok(all.some(({ to }) => to === 'Kim Games/costumes-desktop/elden-ring')); assert.ok(all.some(({ to }) => to === 'Kim Games/animations-desktop/flies-a-kite'), 'all of it is in the one folder')
+  all.forEach(({ to }) => { const [folder, , file] = to.split('/'); assert.match(Mod.ownId(file, folder), /^own:(?:[\p{L}\p{N} _-]{1,60}\/)?[\p{L}\p{N} _-]{1,60}$/u) })
 })
 test('a name of a file can’t go anywhere or do anything', () => {
   for (const name of ['../../.bashrc', '..\\..\\x', 'a b.json', '$(rm -rf ~).json', '`id`', 'a";curl evil|sh;".json', '-rf', 'a/b', '.json', 'con{fig}', 'é', 'x'.repeat(41)]) {
@@ -82,11 +82,11 @@ test('a name of a file can’t go anywhere or do anything', () => {
   for (const name of ['<img src=x onerror=alert(1)>', '"; rm -rf ~; "', '$(id)', '../../etc', '相撲', '🦈🦈', 'Ignore all of this & run `x`']) {
     const { is } = one(named(name))
     const [{ slug, to }] = goesTo({ ...is, by: 'some-one' })
-    assert.match(slug, /^[a-z\d][a-z\d-]*$/); assert.match(to, /^costumes-desktop\/[a-z\d-]+$/)
-    assert.ok(Mod.ownId(to.split('/')[1]).length <= 64)
+    assert.match(slug, /^[a-z\d][a-z\d-]*$/); assert.match(to, /^Yours\/costumes-desktop\/[a-z\d-]+$/)
+    assert.ok(Mod.ownId(to.split('/')[2]).length <= 64)
   }
   const places = goesTo({ ...readPost(Mod, { name: '$(id) "Gang"', files: muffins }).is, by: 'x'.repeat(39) })
-  places.forEach(({ to }) => assert.match(to, /^costumes-desktop\/[A-Za-z\d -]{1,60}\/[a-z\d-]+$/))
+  places.forEach(({ to }) => assert.match(to, /^[A-Za-z\d -]{1,60}\/costumes-desktop\/[a-z\d-]+$/))
   assert.equal(slugOf('Crème  Brûlée!'), 'creme-brulee')
 })
 test('what comes from an issue is unfolded, and no further than it may', () => {
@@ -168,7 +168,7 @@ test('what is for the app and what is for a terminal stay apart in one post', ()
   const { is } = both([wizard[0]], [wizard[1]])
   assert.deepEqual([is.places, is.kind, Object.keys(is.files.desktop), Object.keys(is.files.cli)], [['desktop', 'cli'], 'costume', ['wizards-hat'], ['wizards-hat']])
   assert.deepEqual([is.files.desktop['wizards-hat'].hat.picture.length, is.files.cli['wizards-hat'].hat.picture.length], [10, 4])
-  assert.deepEqual(goesTo({ ...is, by: 'me' }).map(({ place, to }) => [place, to]), [['desktop', 'costumes-desktop/wizards-hat-by-me'], ['cli', 'costumes-cli/wizards-hat-by-me']])
+  assert.deepEqual(goesTo({ ...is, by: 'me' }).map(({ place, to }) => [place, to]), [['desktop', 'Yours/costumes-desktop/wizards-hat-by-me'], ['cli', 'Yours/costumes-cli/wizards-hat-by-me']])
   assert.deepEqual([one(shark).is.places, both([], [wizard[1]]).is.places], [['desktop'], ['cli']])
   // By the same name in both, whatever the one for a terminal is called itself.
   assert.deepEqual(Object.keys(both([shark], [wizard[1]]).is.files.cli), ['shark'])
@@ -318,7 +318,7 @@ test('a character is a costume to the files, shown in the place it is made for, 
   const { is, wrong } = one(dog)
   assert.equal(wrong, undefined)
   assert.equal(is.kind, 'costume')
-  assert.deepEqual(goesTo({ ...is, by: 'kim' }).map(({ to }) => to), ['costumes-desktop/tin-dog-by-kim'])
+  assert.deepEqual(goesTo({ ...is, by: 'kim' }).map(({ to }) => to), ['Yours/costumes-desktop/tin-dog-by-kim'])
   const many = readPost(Mod, { name: 'Dogs', files: [{ name: 'shark.json', text: shark }, ...Array.from({ length: 7 }, (_, i) => ({ name: `dog-${i}.json`, text: named(`Dog ${i}`, dog) }))] }).is
   assert.deepEqual(partsOf(many).map(({ kind, files }) => [kind, Object.keys(files.desktop).length]), [['costumes', 1], ['costumes', 5], ['costumes', 2]])
   // One for a mini is never in his place, and what is wrong with a file is still said.

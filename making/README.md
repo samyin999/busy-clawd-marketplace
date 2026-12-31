@@ -4,7 +4,7 @@ You don't have to draw or write code. Tell Claude what you would like, and look 
 
 ## Ask Claude
 
-In Claude Code, with busy-clawd 3.0.0 or newer, or 3.3.0 for a character:
+In Claude Code, with busy-clawd 3.4.0 or newer:
 
 > make busy-clawd a costume of a beekeeper
 
@@ -20,7 +20,7 @@ Not quite right? Say what: "the hat is too small", or "slower, and let him watch
 
 ![A balloon floats down to Clawd. He catches it, smiles, lets it go and watches it fly off](../docs/first-animation.gif)
 
-This is all of it. Save it as `balloon.json` in `~/.claude/busy-clawd/animations-desktop`:
+This is all of it. Save it as `balloon.json` in `~/.claude/busy-clawd/Yours/animations-desktop`:
 
 ```json
 {

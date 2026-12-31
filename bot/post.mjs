@@ -155,13 +155,14 @@ export const folderOf = post => {
 
   return shortly(words[0].toUpperCase() + words.slice(1), isTheirs ? '' : ` by ${who}`)
 }
+const isAlone = ({ kind }) => kind === 'costume' || kind === 'animation'
 /**
  * Where it goes in somebody’s `busy-clawd` folder: `[{ place, slug, to }]`, a path without `.json` for each file. Who made it is in the
  * name, so that two of the same name don’t meet and nobody’s own files are written over. Only letters, digits, `-` and spaces.
- * He looks for animations in one folder and in none inside it, so those of a collection are beside all others.
+ * A team or a collection is a folder with everything in it, and one thing alone goes into Yours. busy-clawd has looked there since 3.4.0.
  */
 export const goesTo = post => entriesOf(post).map(({ place, slug, data }) => ({
   place,
   slug,
-  to: `${isAct(data) ? 'animations' : 'costumes'}-${place}/${isAct(data) || post.kind === 'costume' ? shortly(slug, `-by-${makerOf(post).toLowerCase()}`) : `${folderOf(post)}/${slug}`}`,
+  to: `${isAlone(post) ? 'Yours' : folderOf(post)}/${isAct(data) ? 'animations' : 'costumes'}-${place}/${isAlone(post) ? shortly(slug, `-by-${makerOf(post).toLowerCase()}`) : slug}`,
 }))

@@ -127,7 +127,7 @@ There he is made of characters, and one dot is eight times as large.
 - **One thing at most, on his head.** It has to be known by its outline in a dozen dots, and he always stays himself. There are no teams.
 - **It never changes its shape**, whatever he does. `node tools/check.mjs` must not name any character with too many colors.
 - **Draw the one for a mini anew too**, with only what it is known by. Without it only Clawd can wear it.
-- These go in `costumes-cli` and `animations-cli`, and never show up in the app or VS Code.
+- These go in the `costumes-cli` and `animations-cli` of a collection, and never show up in the app or VS Code.
 
 ## Names, and what is fine
 
@@ -182,7 +182,7 @@ None of them can tell whether it is good. That is what the lists are for.
 This is for a pull request to [busy-clawd](https://github.com/samyin999/busy-clawd) itself, so that everybody has it from the start. For anything else, just post it.
 
 1. The parts go into `HATS`, `CLOTHES` and `ACCESSORIES` in `hooks/costumes.ts`. An id stays for good, because people's choices are kept by it.
-   Each also has a file in `costumes-desktop/Basic` or `/Extra`, under its name in small letters with `-` between the words. It is written like any other costume, and has to look the same as far as a file can.
+   Each also has a file in `Basic/costumes-desktop` or `Extra/costumes-desktop`, under its name in small letters with `-` between the words. It is written like any other costume, and has to look the same as far as a file can.
 2. A team goes into `CREWS` in `hooks/crews.ts`, with `also` for words that people might search for. It is in the Extra collection by itself. What is in Basic is chosen in `hooks/packs.ts`.
 3. Run the tests:
 

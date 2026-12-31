@@ -11,6 +11,6 @@ export default async ({ open, run, shoot }) => {
     if (hash === '#characters') { is(await run(`document.querySelectorAll('.card').length === 1 && document.querySelector('.card').textContent.includes('Tin Dog')`), 'the character is under Characters'); await shoot(`${view}-characters`) }
   }
   await open('computer', { hash: '#costumes' }); is(!(await run(`document.getElementById('list').textContent.includes('Tin Dog')`)), 'and not under Costumes')
-  await open('computer', { hash: '#101' }); is(await run(`!!document.querySelector('dialog[open]')?.textContent.includes('for Clawd and a mini')`), 'what it is for is said'); is(await run(`document.querySelector('dialog[open]').textContent.includes('needs busy-clawd 3.3.0')`), 'and which version it needs'); await shoot('character')
+  await open('computer', { hash: '#101' }); is(await run(`!!document.querySelector('dialog[open]')?.textContent.includes('for Clawd and a mini')`), 'what it is for is said'); is(await run(`document.querySelector('dialog[open]').textContent.includes('needs busy-clawd 3.4.0')`), 'and which version it needs'); await shoot('character')
   console.log(bad === 0 ? 'all fine' : `${bad} WRONG`)
 }

@@ -65,24 +65,31 @@ const lively = (which, lasts) => {
   while (to - 1 > from && at(to - 1) === at(lasts)) to -= 1
   return { from, to }
 }
-/** How long he and his minis are to be seen in one thing out of a collection, and how long he only stands there before an animation. */
-const [WEARS, STANDS] = [150, 24]
-/** All that is in a collection, one after another: he and his minis change, and between two teams he does one of the animations. */
+/** How long they are to be seen in each thing out of a collection, in frames, how long it takes them to change before an animation, and how many go one after another. */
+const [WEARS, CHANGES, SOME] = [52, 26, 6]
+/**
+ * All that is in a collection, quickly, as nobody looks at a preview for long: a few teams one after another, then as many animations, and so on until all
+ * of it was there once. What takes minutes in his day goes twice as fast here, and for each animation they have something else on.
+ */
 const tourOf = (post, place) => {
   const parts = partsOf(post, place), acts = parts.filter(({ kind }) => kind === 'animation'), sets = parts.filter(({ kind }) => kind !== 'animation')
   const room = Math.max(0, ...sets.map(minisOf)), helpersOf = set => Array.from({ length: set ? minisOf(set) : 0 }, (_, i) => i), on = {}
-  let at = 0
-  for (let i = 0; i < Math.max(sets.length, acts.length); i++) {
-    const set = sets[i % sets.length], act = acts[i % acts.length]
-    if (set) { on[at] = c => { c.live.wants = Mod.everyoneFrom(wearsOf(set, place)); c.tell({ act: 'reply', computer: BESIDE, helpers: helpersOf(set) }) }; at += WEARS }
-    if (act) {
-      const { from, ticks, loop, on: its } = storyOf(act, place)
-      on[at] = c => { c.live.chosen = ticks?.() ?? {}; c.tell({ ...from, helpers: helpersOf(set) }) }
-      Object.entries(its).forEach(([when, what]) => { on[at + STANDS + Number(when)] = what })
-      at += STANDS + loop
-    }
+  const dress = (c, set) => { if (set) c.live.wants = Mod.everyoneFrom(wearsOf(set, place)) }
+  let [at, wore] = [0, 0]
+  const wear = set => { on[at] = c => { dress(c, set); c.tell({ act: 'reply', computer: BESIDE, helpers: helpersOf(set) }) }; at += WEARS }
+  const does = act => {
+    // Whoever had their turn longest ago.
+    const set = sets[wore++ % (sets.length || 1)], isEnd = mainOf(act)[0].when === 'finished', { from, ticks, loop, on: its } = storyOf(act, place)
+    on[at] = c => { c.live.chosen = ticks?.() ?? {}; dress(c, set); c.tell({ ...from, helpers: helpersOf(set) }) }
+    at += CHANGES
+    if (isEnd) { on[at] = its[45]; at += loop - 45 - REST; return }
+    on[at] = its[BEFORE]
+    const lasts = Math.ceil((loop - REST) / 2)
+    for (let i = Mod.FRAMES_PER_TICK; i < lasts; i += Mod.FRAMES_PER_TICK) on[at + i] = c => { if (c.live.idle) c.live.idle.t += 1 }
+    at += lasts
   }
-  return { room, ...(sets.length > 0 ? { wears: wearsOf(sets[0], place), from: { act: 'reply', computer: BESIDE, helpers: helpersOf(sets[0]) }, still: 60 } : { from: { act: 'idle' }, still: STANDS + storyOf(acts[0], place).still }), loop: at, on }
+  for (let i = 0; i < Math.max(sets.length, acts.length); i += SOME) { sets.slice(i, i + SOME).forEach(wear); acts.slice(i, i + SOME).forEach(does) }
+  return { room, ...(sets.length > 0 ? { wears: wearsOf(sets[0], place), from: { act: 'reply', computer: BESIDE, helpers: helpersOf(sets[0]) }, still: 40 } : { from: { act: 'idle' }, still: CHANGES + Math.round(storyOf(acts[0], place).still / 2) }), loop: at, on }
 }
 /**
  * The life of a character: it works, gets a letter, is done and goes, and the next time its work fails. The letter comes first, as nobody looks at a preview for
@@ -329,10 +336,10 @@ const commandFor = post => {
 const pretty = data => `${JSON.stringify(data, null, 2)}\n`
 const download = (name, bytes, type) => { const a = make('a', { href: URL.createObjectURL(new Blob([bytes], { type })), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) }
 const save = post => {
-  const all = goesTo(post), [{ place, slug, to }] = all, [, called] = to.split('/')
+  const all = goesTo(post), [{ place, slug, to }] = all, [folder, , called] = to.split('/')
   if (all.length === 1) return download(`${called}.json`, pretty(post.files[place][slug]), 'application/json')
   // With the folders in it that he looks into, so that it only has to be unzipped.
-  download(`${post.kind === 'collection' ? folderOf(post) : called}.zip`, zip(all.map(one => ({ name: `${one.to}.json`, text: pretty(post.files[one.place][one.slug]) }))), 'application/zip')
+  download(`${folder === 'Yours' ? called : folder}.zip`, zip(all.map(one => ({ name: `${one.to}.json`, text: pretty(post.files[one.place][one.slug]) }))), 'application/zip')
 }
 const getIt = post => {
   const saves = make('button', { type: 'button', className: 'main' }, 'Download'), copies = make('button', { type: 'button' }, 'Copy for Claude')
@@ -340,7 +347,7 @@ const getIt = post => {
   copies.addEventListener('click', () => copy(commandFor(post), copies))
   const all = goesTo(post)
   return make('div', { className: 'getting' }, make('div', { className: 'buttons' }, saves, copies),
-    make('p', { className: 'fine' }, all.length > 1 ? 'Unzip into ' : 'Goes in ', make('code', {}, `~/.claude/busy-clawd${all.length > 1 ? '' : `/${all[0].to.split('/')[0]}`}`), ...(mainOf(post).some(isCharacter) ? ['. A character needs busy-clawd 3.3.0 or newer.'] : [])))
+    make('p', { className: 'fine' }, all.length > 1 ? 'Unzip into ' : 'Goes in ', make('code', {}, `~/.claude/busy-clawd${all.length > 1 ? '' : `/${all[0].to.slice(0, all[0].to.lastIndexOf('/'))}`}`), '. It needs busy-clawd 3.4.0 or newer.'))
 }
 /** Looks like a shop, and isn’t one: whoever says yes has it, and nothing is ever asked or checked. */
 const jar = post => {
