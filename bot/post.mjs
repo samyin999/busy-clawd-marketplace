@@ -129,6 +129,11 @@ export const entriesOf = ({ files }) => Object.entries(files).flatMap(([place, i
 /** What makes two posts the same: what is drawn, whatever they are called. */
 export const keyOf = is => JSON.stringify(entriesOf(is).map(({ place, data }) => [place, data]))
 
+/** The most characters that busy-clawd reads in one file. */
+const MOST_IN_FILE = 20_000
+/** What somebody has on their disk: easy to read, unless he would find that too long. As it was read here, it fits without the spaces. */
+export const toFile = data => { const text = `${JSON.stringify(data, null, 2)}\n`; return text.length > MOST_IN_FILE ? JSON.stringify(data) : text }
+
 /** A post in as few letters as there can be, which is what goes into the link to GitHub and comes back in the issue. */
 export const MARK = 'clawd1.'
 export const toPack = ({ name, theme, files }) => JSON.stringify({ name, theme, files })

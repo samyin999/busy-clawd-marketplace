@@ -333,13 +333,12 @@ const commandFor = post => {
   const what = [...groups].map(([key, slugs]) => { const [, place, to] = /^(\S+) (.*)$/.exec(key); return slugs.length === 1 ? `-o "${at}/${to.replace('#1', slugs[0])}.json" "${from}${place}/${slugs[0]}.json"` : `-o "${at}/${to}.json" "${from}${place}/{${slugs.join(',')}}.json"` }).join(' ')
   return `Please run this command. It downloads ${{ animation: 'an animation', team: 'a team', collection: 'a collection' }[post.kind] ?? (areCharacters(post) ? 'a character' : 'a costume')} for busy-clawd from its marketplace into its folder:\n\ncurl -fsSL --create-dirs ${what}`
 }
-const pretty = data => `${JSON.stringify(data, null, 2)}\n`
 const download = (name, bytes, type) => { const a = make('a', { href: URL.createObjectURL(new Blob([bytes], { type })), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) }
 const save = post => {
   const all = goesTo(post), [{ place, slug, to }] = all, [folder, , called] = to.split('/')
-  if (all.length === 1) return download(`${called}.json`, pretty(post.files[place][slug]), 'application/json')
+  if (all.length === 1) return download(`${called}.json`, toFile(post.files[place][slug]), 'application/json')
   // With the folders in it that he looks into, so that it only has to be unzipped.
-  download(`${folder === 'Yours' ? called : folder}.zip`, zip(all.map(one => ({ name: `${one.to}.json`, text: pretty(post.files[one.place][one.slug]) }))), 'application/zip')
+  download(`${folder === 'Yours' ? called : folder}.zip`, zip(all.map(one => ({ name: `${one.to}.json`, text: toFile(post.files[one.place][one.slug]) }))), 'application/zip')
 }
 const getIt = post => {
   const saves = make('button', { type: 'button', className: 'main' }, 'Download'), copies = make('button', { type: 'button' }, 'Copy for Claude')

@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { entriesOf } from '../bot/post.mjs'
+import { entriesOf, toFile } from '../bot/post.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const file = (...at) => readFileSync(join(here, ...at), 'utf8').replaceAll('\r\n', '\n')
@@ -87,7 +87,7 @@ ${isPreview ? `<script type="application/json" id="posts">${data(all)}</script>\
   all.forEach(({ n, files }) => entriesOf({ files }).forEach(({ place, slug, data: one }) => {
     mkdirSync(join(out, 'get', String(n), place), { recursive: true })
     // The names were made of small letters, digits and `-` when they were read.
-    writeFileSync(join(out, 'get', String(n), place, `${slug}.json`), `${JSON.stringify(one, null, 2)}\n`)
+    writeFileSync(join(out, 'get', String(n), place, `${slug}.json`), toFile(one))
   }))
 
   return { kb }

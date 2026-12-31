@@ -8,7 +8,7 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { deflateRawSync } from 'node:zlib'
-import { folderOf, goesTo, MARK, partsOf, readPost, slugOf, toPack } from '../bot/post.mjs'
+import { folderOf, goesTo, MARK, partsOf, readPost, slugOf, toFile, toPack } from '../bot/post.mjs'
 import { issueOf, seedsIn } from '../bot/seed.mjs'
 import { BOT, filesIn, sweep as sweepAll } from '../bot/sweep.mjs'
 import * as Mod from '../clawd/reader.mjs'
@@ -72,6 +72,13 @@ test('a collection is one folder in his wardrobe, by a name that he takes', () =
   const all = goesTo(post('Kim’s Games', 'Kim'))
   assert.ok(all.some(({ to }) => to === 'Kim Games/costumes-desktop/elden-ring')); assert.ok(all.some(({ to }) => to === 'Kim Games/animations-desktop/flies-a-kite'), 'all of it is in the one folder')
   all.forEach(({ to }) => { const [folder, , file] = to.split('/'); assert.match(Mod.ownId(file, folder), /^own:(?:[\p{L}\p{N} _-]{1,60}\/)?[\p{L}\p{N} _-]{1,60}$/u) })
+})
+test('what is downloaded is never too long for him, though it was fine when it was posted', () => {
+  const long = JSON.parse(kite), [step] = long.steps
+  while (JSON.stringify(long).length < 17_000) long.steps.push(step)
+  const read = text => Mod.actFrom(text, 'desktop').wrong ?? ''
+  assert.match(read(JSON.stringify(long, null, 2)), /too long/); assert.doesNotMatch(read(toFile(long)), /too long/); assert.deepEqual(JSON.parse(toFile(long)), long)
+  assert.equal(toFile(JSON.parse(shark)), `${JSON.stringify(JSON.parse(shark), null, 2)}\n`, 'any other is easy to read')
 })
 test('a name of a file can’t go anywhere or do anything', () => {
   for (const name of ['../../.bashrc', '..\\..\\x', 'a b.json', '$(rm -rf ~).json', '`id`', 'a";curl evil|sh;".json', '-rf', 'a/b', '.json', 'con{fig}', 'é', 'x'.repeat(41)]) {
@@ -214,7 +221,7 @@ const github = async (issues, run, isLooked = true) => {
   })
   await new Promise(go => server.listen(0, '127.0.0.1', go))
   const work = mkdtempSync(join(tmpdir(), 'market-')), bot = new URL('../bot/run.mjs', import.meta.url)
-  const env = { ...process.env, GITHUB_TOKEN: 'secret', GITHUB_REPOSITORY: 'boss/market', GITHUB_API_URL: `http://127.0.0.1:${server.address().port}`, GITHUB_EVENT_PATH: join(work, 'event.json'), REVIEWED: join(work, 'reviewed.json'), REST: '0' }
+  const env = { ...process.env, GITHUB_TOKEN: 'secret', GITHUB_REPOSITORY: 'boss/market', GITHUB_API_URL: `http://127.0.0.1:${server.address().port}`, GITHUB_EVENT_PATH: join(work, 'event.json'), REVIEWED: join(work, 'reviewed.json'), POSTS: join(work, 'posts'), REST: '0' }
   const { waiting } = sweepAll(Mod, issues.map(({ number, body, user }) => ({ n: number, body: body.replaceAll('\r\n', '\n'), by: user?.login ?? 'ghost', at: '2027-01-01', labels: [], likes: 0, isOpen: true, isPull: false })))
   writeFileSync(env.REVIEWED, JSON.stringify(isLooked ? Object.fromEntries(waiting.map(({ n, mark }) => [n, { mark, ok: true }])) : {}))
   const go = what => promisify(execFile)(process.execPath, [bot.pathname.replace(/^\/([A-Z]:)/i, '$1').replaceAll('%20', ' '), what], { cwd: work, env })
