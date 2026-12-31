@@ -1,0 +1,755 @@
+{
+ "n": 1000002,
+ "by": "Test-name",
+ "at": "2026-12-31T10:13:21.539Z",
+ "name": "Temmie",
+ "theme": "games",
+ "files": {
+  "desktop": {
+   "temmie": {
+    "name": "Temmie",
+    "colors": {
+     "k": "#000000",
+     "s": "#ffffff",
+     "g": "#a6aba9",
+     "b": "#00a2e8",
+     "c": "#ffaec9",
+     "r": "#ed1c24"
+    },
+    "character": {
+     "pictures": {
+      "stand": [
+       "...............kkkk....kk.........",
+       ".........kk...kkkkkk..ksk.........",
+       "........kssk..k.kkkk.kssgkk.......",
+       ".......ksggsk..kkkk.kksggkk.......",
+       ".......ksgggskkkkkkkkkgkgkk.......",
+       ".......ksggggkkkkkkkkkkkkkk.......",
+       ".......ksggkkkkkkkkgkkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkksssssssskkkkkk.....",
+       ".....kkkkkkkkkgssssssksgkkkkk.kk..",
+       ".....kkkkkkkkksssssssssskkkkkkssk.",
+       "....kkkkkkkkkksksssksssskkkkksssk.",
+       "...ksskkkkkkkssssssssgsskkkkkssk..",
+       "...kssskkkkkgssskssskksskkkkkkk...",
+       "....ksskkkkkksssskkkssskkkkkk.....",
+       ".....kkkkkkkkssssssssskkkkkk......",
+       "..kk....kkkkkkkssssskkkkkkkk......",
+       ".ksskkkkkkkkkbkggggkk.kkkkkk......",
+       ".kssssgsbkkkkbbkkkkbk.kkkkk.......",
+       "..kssgssbbbkkbbbbbbbk..kkkk.......",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       ".....ksssbbbbbbkbbbk..............",
+       ".....ksskkkksskksssk..............",
+       ".....ksk....ksk.kssk..............",
+       ".....kkk....kk..kkkk.............."
+      ],
+      "laugh": [
+       "...............kkkk....kk.........",
+       ".........kk...kkkkkk..ksk.........",
+       "........kssk..k.kkkk.kssgkk.......",
+       ".......ksggsk..kkkk.kksggkk.......",
+       ".......ksgggskkkkkkkkkgkgkk.......",
+       ".......ksggggkkkkkkkkkkkkkk.......",
+       ".......ksggkkkkkkkkgkkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkksssssssskkkkkk.....",
+       ".....kkkkkkkkkgssssssksgkkkkk.kk..",
+       ".....kkkkkkkkksssssssssskkkkkkssk.",
+       "....kkkkkkkkkksksssksssskkkkksssk.",
+       "...ksskkkkkkkssssssssgsskkkkkssk..",
+       "...kssskkkkkgssskssskksskkkkkkk...",
+       "....ksskkkkkkssskkkkssskkkkkk.....",
+       ".....kkkkkkkksssskkksskkkkkk......",
+       "..kk....kkkkkkkssssskkkkkkkk......",
+       ".ksskkkkkkkkkbkggggkk.kkkkkk......",
+       ".kssssgsbkkkkbbkkkkbk.kkkkk.......",
+       "..kssgssbbbkkbbbbbbbk..kkkk.......",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       ".....ksssbbbbbbkbbbk..............",
+       ".....ksskkkksskksssk..............",
+       ".....ksk....ksk.kssk..............",
+       ".....kkk....kk..kkkk.............."
+      ],
+      "bob1": [
+       "...............kkkk....kk.........",
+       ".........kk...kkkkkk..ksk.........",
+       "........kssk..k.kkkk.kssgkk.......",
+       ".......ksggsk..kkkk.kksggkk.......",
+       ".......ksgggskkkkkkkkkgkgkk.......",
+       ".......ksggggkkkkkkkkkkkkkk.......",
+       ".......ksggkkkkkkkkgkkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkksssssssskkkkkk.....",
+       ".....kkkkkkkkkgssssssksgkkkkk.kk..",
+       ".....kkkkkkkkksssssssssskkkkkkssk.",
+       "....kkkkkkkkkksksssksssskkkkksssk.",
+       "...ksskkkkkkkssssssssgsskkkkkssk..",
+       "...kssskkkkkgssskssskksskkkkkkk...",
+       "....ksskkkkkksssskkkssskkkkkk.....",
+       ".....kkkkkkkkssssssssskkkkkk......",
+       "..k.....kkkkkkkssssskkkkkkkk......",
+       ".kskkkkkkkkkkbkggggkk.kkkkkk......",
+       ".kssssgsbkkkkbbkkkkbk.kkkkk.......",
+       ".ksssgssbbbkkbbbbbbbk..kkkk.......",
+       "..kkkkssbbbbkbbkbbbbk...k.........",
+       "..kkkkssbbbbkbbkbbbbk...k.........",
+       "....kgkskbbbbbkbbbbskk............",
+       "...ksskkskksskkkkkkssk............",
+       "...kkk.kkkkkkk.....kkk............"
+      ],
+      "bob2": [
+       "...............kkkk....kk.........",
+       ".........kk...kkkkkk..ksk.........",
+       "........kssk..k.kkkk.kssgkk.......",
+       ".......ksggsk..kkkk.kksggkk.......",
+       ".......ksgggskkkkkkkkkgkgkk.......",
+       ".......ksggggkkkkkkkkkkkkkk.......",
+       ".......ksggkkkkkkkkgkkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkksssssssskkkkkk.....",
+       ".....kkkkkkkkkgssssssksgkkkkk.kk..",
+       ".....kkkkkkkkksssssssssskkkkkkssk.",
+       "....kkkkkkkkkksksssksssskkkkksssk.",
+       "...ksskkkkkkkssssssssgsskkkkkssk..",
+       "...kssskkkkkgssskssskksskkkkkkk...",
+       "....ksskkkkkksssskkkssskkkkkk.....",
+       ".....kkkkkkkkssssssssskkkkkk......",
+       "........kkkkkkkssssskkkkkkkk......",
+       "..kkkkkkkkkkkbkggggkk.kkkkkk......",
+       ".kssssgsbkkkkbbkkkkbk.kkkkk.......",
+       ".ksssgssbbbkkbbbbbbbk..kkkk.......",
+       "..kkkkssbbbbkbbbkbbbk...k.........",
+       "..kkkkssbbbbkbbbkbbbk...k.........",
+       "....kssssbbbbbbkbbbk..............",
+       "....kskkkkkkkksskkk...............",
+       "....kk.kkkk..kkkkkk..............."
+      ],
+      "tap": [
+       "...............kkkk....kk.........",
+       ".........kk...kkkkkk..ksk.........",
+       "........kssk..k.kkkk.kssgkk.......",
+       ".......ksggsk..kkkk.kksggkk.......",
+       ".......ksgggskkkkkkkkkgkgkk.......",
+       ".......ksggggkkkkkkkkkkkkkk.......",
+       ".......ksggkkkkkkkkgkkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkksssssssskkkkkk.....",
+       ".....kkkkkkkkkgssssssksgkkkkk.kk..",
+       ".....kkkkkkkkksssssssssskkkkkkssk.",
+       "....kkkkkkkkkksksssksssskkkkksssk.",
+       "...ksskkkkkkkssssssssgsskkkkkssk..",
+       "...kssskkkkkgssskssskksskkkkkkk...",
+       "....ksskkkkkksssskkkssskkkkkk.....",
+       ".....kkkkkkkkssssssssskkkkkk......",
+       "..kk....kkkkkkkssssskkkkkkkk......",
+       ".ksskkkkkkkkkbkggggkkbkkkkkkk.....",
+       ".kssssgsbkkkkbbkkkkbkbkkkkkbsk....",
+       "..kssgssbbbkkbbbbbbbkbbkkkkbssk...",
+       "...kkkssbbbbkbbbkbbbkkkkkkkkkk....",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       ".....ksssbbbbbbkbbbk..............",
+       ".....ksskkkksskksssk..............",
+       ".....ksk....ksk.kssk..............",
+       ".....kkk....kk..kkkk.............."
+      ],
+      "lift": [
+       "...............kkkk....kk.........",
+       ".........kk...kkkkkk..ksk.........",
+       "........kssk..k.kkkk.kssgkk.......",
+       ".......ksggsk..kkkk.kksggkk.......",
+       ".......ksgggskkkkkkkkkgkgkk.......",
+       ".......ksggggkkkkkkkkkkkkkk.......",
+       ".......ksggkkkkkkkkgkkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkksssssssskkkkkk.....",
+       ".....kkkkkkkkkgssssssksgkkkkk.kk..",
+       ".....kkkkkkkkksssssssssskkkkkkssk.",
+       "....kkkkkkkkkksksssksssskkkkksssk.",
+       "...ksskkkkkkkssssssssgsskkkkkssk..",
+       "...kssskkkkkgssskssskksskkkkkkk...",
+       "....ksskkkkkksssskkkssskkkkkk.....",
+       ".....kkkkkkkkssssssssskkkkkkbk....",
+       "..kk....kkkkkkkssssskkkkkkkkbsk...",
+       ".ksskkkkkkkkkbkggggkkbkkkkkkbssk..",
+       ".kssssgsbkkkkbbkkkkbkkkkkkkkkkk...",
+       "..kssgssbbbkkbbbbbbbk..kkkk.......",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       ".....ksssbbbbbbkbbbk..............",
+       ".....ksskkkksskksssk..............",
+       ".....ksk....ksk.kssk..............",
+       ".....kkk....kk..kkkk.............."
+      ],
+      "giggle": [
+       "...............kkkk....kk.........",
+       ".........kk...kkkkkk..ksk.........",
+       "........kssk..k.kkkk.kssgkk.......",
+       ".......ksggsk..kkkk.kksggkk.......",
+       ".......ksgggskkkkkkkkkgkgkk.......",
+       ".......ksggggkkkkkkkkkkkkkk.......",
+       ".......ksggkkkkkkkkgkkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkksssssssskkkkkk.....",
+       ".....kkkkkkkkkgssssssksgkkkkk.kk..",
+       ".....kkkkkkkkksssssssssskkkkkkssk.",
+       "....kkkkkkkkkksksssksssskkkkksssk.",
+       "...ksskkkkkkkssssssssgsskkkkkssk..",
+       "...kssskkkkkgssskssskksskkkkkkk...",
+       "....ksskkkkkkssskkkkssskkkkkk.....",
+       ".....kkkkkkkksssskkksskkkkkk......",
+       "..kk....kkkkkkkssssskkkkkkkk......",
+       ".ksskkkkkkkkkbkggggkkbkkkkkkk.....",
+       ".kssssgsbkkkkbbkkkkbkbkkkkkbsk....",
+       "..kssgssbbbkkbbbbbbbkbbkkkkbssk...",
+       "...kkkssbbbbkbbbkbbbkkkkkkkkkk....",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       ".....ksssbbbbbbkbbbk..............",
+       ".....ksskkkksskksssk..............",
+       ".....ksk....ksk.kssk..............",
+       ".....kkk....kk..kkkk.............."
+      ],
+      "read": [
+       "...............kkkk....kk..........",
+       ".........kk...kkkkkk..ksk..........",
+       "........kssk..k.kkkk.kssgkk........",
+       ".......ksggsk..kkkk.kksggkk........",
+       ".......ksgggskkkkkkkkkgkgkk........",
+       ".......ksggggkkkkkkkkkkkkkk........",
+       ".......ksggkkkkkkkkgkkkkkkkk.......",
+       "......kkgkkkkkkkkggskkkkkkkk.......",
+       "......kkgkkkkkkkkggskkkkkkkk.......",
+       "......kkkkkkkkkksssssskkkkkk.......",
+       "......kkkkkkkkkksssssskkkkkk.......",
+       "......kkkkkkkkksssssssskkkkkk......",
+       ".....kkkkkkkkkgssssssksgkkkkk.kk...",
+       ".....kkkkkkkkksssssssssskkkkkkssk..",
+       "....kkkkkkkkkksksssksssskkkkksssk..",
+       "...ksskkkkkkkssssssssgsskkkllllllll",
+       "...kssskkkkkgssskssskksskkklssssssl",
+       "....ksskkkkkksssskkkssskkkklsyyyysl",
+       ".....kkkkkkkkssssssssskkkkklssssssl",
+       "..kk....kkkkkkkssssskkkkkkkksyyyssl",
+       ".ksskkkkkkkkkbkggggkkbkkkkkkksssssl",
+       ".kssssgsbkkkkbbkkkkbkbkkkkkbskyyysl",
+       "..kssgssbbbkkbbbbbbbkbbkkkkbsskllll",
+       "...kkkssbbbbkbbbkbbbkkkkkkkkkk.....",
+       "...kkkssbbbbkbbbkbbbk...k..........",
+       ".....ksssbbbbbbkbbbk...............",
+       ".....ksskkkksskksssk...............",
+       ".....ksk....ksk.kssk...............",
+       ".....kkk....kk..kkkk..............."
+      ],
+      "aloud": [
+       "...............kkkk....kk..........",
+       ".........kk...kkkkkk..ksk..........",
+       "........kssk..k.kkkk.kssgkk........",
+       ".......ksggsk..kkkk.kksggkk........",
+       ".......ksgggskkkkkkkkkgkgkk........",
+       ".......ksggggkkkkkkkkkkkkkk........",
+       ".......ksggkkkkkkkkgkkkkkkkk.......",
+       "......kkgkkkkkkkkggskkkkkkkk.......",
+       "......kkgkkkkkkkkggskkkkkkkk.......",
+       "......kkkkkkkkkksssssskkkkkk.......",
+       "......kkkkkkkkkksssssskkkkkk.......",
+       "......kkkkkkkkksssssssskkkkkk......",
+       ".....kkkkkkkkkgssssssksgkkkkk.kk...",
+       ".....kkkkkkkkksssssssssskkkkkkssk..",
+       "....kkkkkkkkkksksssksssskkkkksssk..",
+       "...ksskkkkkkkssssssssgsskkkllllllll",
+       "...kssskkkkkgssskssskksskkklssssssl",
+       "....ksskkkkkkssskkkkssskkkklsyyyysl",
+       ".....kkkkkkkksssskkksskkkkklssssssl",
+       "..kk....kkkkkkkssssskkkkkkkksyyyssl",
+       ".ksskkkkkkkkkbkggggkkbkkkkkkksssssl",
+       ".kssssgsbkkkkbbkkkkbkbkkkkkbskyyysl",
+       "..kssgssbbbkkbbbbbbbkbbkkkkbsskllll",
+       "...kkkssbbbbkbbbkbbbkkkkkkkkkk.....",
+       "...kkkssbbbbkbbbkbbbk...k..........",
+       ".....ksssbbbbbbkbbbk...............",
+       ".....ksskkkksskksssk...............",
+       ".....ksk....ksk.kssk...............",
+       ".....kkk....kk..kkkk..............."
+      ],
+      "hive1": [
+       "...............kkkk....kk.........",
+       ".........kk...kkkkkk..ksk.........",
+       "........kssk..k.kkkk.kssgkk.......",
+       ".......ksggsk..kkkk.kksggkk.......",
+       ".......ksgggskkkkkkkkkgkgkk.......",
+       ".......ksggggkkkkkkkkkkkkkk.......",
+       ".......ksggkkkkkkkkgkkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkgkkkkkkkkggskkkkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkkksssssskkkkkk......",
+       "......kkkkkkkkksssssssskkkkkk.....",
+       ".....kkkkkkkkkgssssssksgkkkkk.kk..",
+       ".....kkkkkkkkkssssssssscskkkkkssk.",
+       "....kkkkkkkkkksksssksssrckkkksssk.",
+       "...ksskkkkkkkssssssssgscskkkkssk..",
+       "...kssskkkkkgssskssskksskkkkkkk...",
+       "....ksskkkkkksssskkkssskkkkkk.....",
+       ".....kkkkkkkkssssssssskkkkkk......",
+       "..kk....kkkkkkkssssskkkkkkkk......",
+       ".ksskkkkkkkkkbkggggkk.kkkkkk......",
+       ".kssssgsbkkkkbbkkkkbk.kkkkk.......",
+       "..kssgssbbbkkbbbbbbbk..kkkk.......",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       ".....ksssbbbbbbkbbbk..............",
+       ".....ksskkkksskksssk..............",
+       ".....ksk....ksk.kssk..............",
+       ".....kkk....kk..kkkk.............."
+      ],
+      "hive2": [
+       "...............kkkk....kk.........",
+       ".........kk...kkkkkk..ksk.........",
+       "........kssk..k.kkkk.kssgkk.......",
+       ".......ksggsk..kkkk.kksggkk.......",
+       ".......ksgggskkkkkkkkkgkgkk.......",
+       ".......ksggggkkkkkkkkkkkkkk.......",
+       ".......ksggkkkkkkkkgkkkkkkkk......",
+       "......kkgkkkkkkksssskkkkkkkk......",
+       "......kkgkkkkkkksssskkkkkkkk......",
+       "......kkkkkkkkgscssssskkkkkk......",
+       "......kkkkkkkkgscssssskkkkkk......",
+       "......kkkkkkkkscrccsssskkkkkk.....",
+       ".....kkkkkkkkksscssssksgkkkkk.kk..",
+       ".....kkkkkkkkkssssssssscskkkkkssk.",
+       "....kkkkkkkkkksksssksssrckkkksssk.",
+       "...ksskkkkkkkssssssssgscskkkkssk..",
+       "...kssskkkkkgssskssskksskkkkkkk...",
+       "....ksskkkkkksssskkkssskkkkkk.....",
+       ".....kkkkkkkkssssssssskkkkkk......",
+       "..kk....kkkkkkkssssskkkkkkkk......",
+       ".ksskkkkkkkkkbkggggkk.kkkkkk......",
+       ".kssssgsbkkkkbbkkkkbk.kkkkk.......",
+       "..kssgssbbbkkbbbbbbbk..kkkk.......",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       ".....ksssbbbbbbkbbbk..............",
+       ".....ksskkkksskksssk..............",
+       ".....ksk....ksk.kssk..............",
+       ".....kkk....kk..kkkk.............."
+      ],
+      "hive3": [
+       "...............kkkk....kk.........",
+       ".........kk...kkkkkk..ksk.........",
+       "........kssk..k.kkkk.kssgkk.......",
+       ".......ksggsk..kkkk.kksggkk.......",
+       ".......ksgggskkkkkkkkkgkgkk.......",
+       ".......ksggggkkkkkkkkkkkkkk.......",
+       ".......ksggkkkkkkkkgkkkkkkkk......",
+       "......kkgkkkkkkksssskkkkkkkk......",
+       "......kkgkkkkkkksssskkkkkkkk......",
+       "......kkkkkkkkgscssssskkkkkk......",
+       "......kkkkkkkkgscssssskkkkkk......",
+       "......kkkkkkkkscrccsssskkkkkk.....",
+       ".....kkkkkkkkksscssssksgkkkkk.kk..",
+       ".....kkkkkkkkkssssssssscskkkkkssk.",
+       "....kkkkkkkkkgsskssskssrckkkksssk.",
+       "...ksskkkkkkgscssssssgscskkkkssk..",
+       "...kssskkkkkscrsgkkskksskkkkkkk...",
+       "....ksskkkkkgscsskkkssskkkkkk.....",
+       ".....kkkkkkkkssssssssskkkkkk......",
+       "..kk....kkkkkkkssssskkkkkkkk......",
+       ".ksskkkkkkkkkbkggggkk.kkkkkk......",
+       ".kssssgsbkkkkbbkkkkbk.kkkkk.......",
+       "..kssgssbbbkkbbbbbbbk..kkkk.......",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       ".....ksssbbbbbbkbbbk..............",
+       ".....ksskkkksskksssk..............",
+       ".....ksk....ksk.kssk..............",
+       ".....kkk....kk..kkkk.............."
+      ],
+      "hive4": [
+       "...............kkkk....kk.........",
+       ".........kk...kkkkkk..ksk.........",
+       "........kssk..k.kkkk.kssgkk.......",
+       ".......ksggsk..kkkk.kksggkk.......",
+       ".......ksgggskkkkkkkkkgkgkk.......",
+       ".......ksggggkkkkkkkkkkkkkk.......",
+       ".......ksggkkkkkkkkgkkkkkkkk......",
+       "......kkgkkkkkkksssskkkkkkkk......",
+       "......kkgkkkkkkksssskkkkkkkk......",
+       "......kkkkkkkkgscssssskkkkkk......",
+       "......kkkkkkkkgscssssskkkkkk......",
+       "......kkkkkkkkscrccsskskkkkkk.....",
+       ".....kkkkkkkkksssssssssgkkkkk.kk..",
+       ".....kkkkkkkkkssksssksscskkkkkssk.",
+       "....kkkkkkkkkgsssssssgsrckkkksssk.",
+       "...ksskkkkkkgscsgkkskkscskkkkssk..",
+       "...kssskkkkkscrsskkksssskkkkkkk...",
+       "....ksskkkkkgscsssssssskkkkkk.....",
+       ".....kkkkkkkksssssssrckkkkkk......",
+       "..kk....kkkkkkksssscckkkkkkk......",
+       ".ksskkkkkkkkkbkggggkk.kkkkkk......",
+       ".kssssgsbkkkkbbkkkkbk.kkkkk.......",
+       "..kssgssbbbkkbbbbbbbk..kkkk.......",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       ".....ksssbbbbbbkbbbk..............",
+       ".....ksskkkksskksssk..............",
+       ".....ksk....ksk.kssk..............",
+       ".....kkk....kk..kkkk.............."
+      ],
+      "hivetalk": [
+       "...............kkkk....kk.........",
+       ".........kk...kkkkkk..ksk.........",
+       "........kssk..k.kkkk.kssgkk.......",
+       ".......ksggsk..kkkk.kksggkk.......",
+       ".......ksgggskkkkkkkkkgkgkk.......",
+       ".......ksggggkkkkkkkkkkkkkk.......",
+       ".......ksggkkkkkkkkgkkkkkkkk......",
+       "......kkgkkkkkkksssskkkkkkkk......",
+       "......kkgkkkkkkksssskkkkkkkk......",
+       "......kkkkkkkkgscssssskkkkkk......",
+       "......kkkkkkkkgscssssskkkkkk......",
+       "......kkkkkkkkscrccsskskkkkkk.....",
+       ".....kkkkkkkkksssssssssgkkkkk.kk..",
+       ".....kkkkkkkkkssksssksscskkkkkssk.",
+       "....kkkkkkkkkgsssssssgkrckkkksssk.",
+       "...ksskkkkkkgscsgkkskkkcskkkkssk..",
+       "...kssskkkkkscrsskkkkksskkkkkkk...",
+       "....ksskkkkkgscssssskkskkkkkk.....",
+       ".....kkkkkkkksssssssrckkkkkk......",
+       "..kk....kkkkkkksssscckkkkkkk......",
+       ".ksskkkkkkkkkbkggggkk.kkkkkk......",
+       ".kssssgsbkkkkbbkkkkbk.kkkkk.......",
+       "..kssgssbbbkkbbbbbbbk..kkkk.......",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       "...kkkssbbbbkbbbkbbbk...k.........",
+       ".....ksssbbbbbbkbbbk..............",
+       ".....ksskkkksskksssk..............",
+       ".....ksk....ksk.kssk..............",
+       ".....kkk....kk..kkkk.............."
+      ]
+     },
+     "animations": {
+      "arrives": [
+       {
+        "show": "stand",
+        "takes": 1,
+        "at": [
+         0,
+         -30
+        ]
+       },
+       {
+        "show": "stand",
+        "takes": 2.5,
+        "at": [
+         0,
+         -14
+        ]
+       },
+       {
+        "show": "stand",
+        "takes": 4
+       },
+       {
+        "show": "laugh",
+        "takes": 5,
+        "at": [
+         0,
+         0
+        ],
+        "jump": 8
+       },
+       {
+        "repeat": 1,
+        "steps": [
+         {
+          "show": "laugh",
+          "takes": 1.7
+         },
+         {
+          "show": "stand",
+          "takes": 1.7
+         }
+        ]
+       }
+      ],
+      "working": [
+       {
+        "repeat": 5,
+        "steps": [
+         {
+          "show": "tap",
+          "takes": 2
+         },
+         {
+          "show": "lift",
+          "takes": 2
+         }
+        ]
+       },
+       {
+        "show": "tap",
+        "takes": 4
+       },
+       {
+        "repeat": 4,
+        "steps": [
+         {
+          "show": "tap",
+          "takes": 2
+         },
+         {
+          "show": "lift",
+          "takes": 2
+         }
+        ]
+       },
+       {
+        "repeat": 2,
+        "steps": [
+         {
+          "show": "giggle",
+          "takes": 1.7
+         },
+         {
+          "show": "tap",
+          "takes": 1.7
+         }
+        ]
+       },
+       {
+        "repeat": 4,
+        "steps": [
+         {
+          "show": "tap",
+          "takes": 2
+         },
+         {
+          "show": "lift",
+          "takes": 2
+         }
+        ]
+       },
+       {
+        "show": "stand",
+        "takes": 5
+       },
+       {
+        "repeat": 2,
+        "steps": [
+         {
+          "show": "stand",
+          "takes": 1.7
+         },
+         {
+          "show": "bob1",
+          "takes": 1.7
+         },
+         {
+          "show": "stand",
+          "takes": 1.7
+         },
+         {
+          "show": "bob2",
+          "takes": 1.7
+         }
+        ]
+       },
+       {
+        "show": "stand",
+        "takes": 4
+       }
+      ],
+      "message": [
+       {
+        "show": "lift",
+        "takes": 3
+       },
+       {
+        "repeat": 3,
+        "steps": [
+         {
+          "show": "read",
+          "takes": 1.7
+         },
+         {
+          "show": "aloud",
+          "takes": 1.7
+         }
+        ]
+       }
+      ],
+      "clicked": [
+       {
+        "show": "laugh",
+        "takes": 2,
+        "jump": 3
+       },
+       {
+        "repeat": 4,
+        "steps": [
+         {
+          "show": "laugh",
+          "takes": 1,
+          "at": [
+           -1,
+           0
+          ]
+         },
+         {
+          "show": "laugh",
+          "takes": 1,
+          "at": [
+           1,
+           0
+          ]
+         }
+        ]
+       },
+       {
+        "show": "stand",
+        "takes": 1,
+        "at": [
+         0,
+         0
+        ]
+       },
+       {
+        "repeat": 2,
+        "steps": [
+         {
+          "show": "laugh",
+          "takes": 1.7
+         },
+         {
+          "show": "stand",
+          "takes": 1.7
+         }
+        ]
+       }
+      ],
+      "done": [
+       {
+        "show": "laugh",
+        "takes": 5,
+        "jump": 12
+       },
+       {
+        "show": "stand",
+        "takes": 1
+       },
+       {
+        "show": "laugh",
+        "takes": 5,
+        "jump": 8
+       },
+       {
+        "repeat": 3,
+        "steps": [
+         {
+          "show": "laugh",
+          "takes": 1.7
+         },
+         {
+          "show": "stand",
+          "takes": 1.7
+         }
+        ]
+       }
+      ],
+      "failed": [
+       {
+        "show": "stand",
+        "takes": 3
+       },
+       {
+        "show": "hive1",
+        "takes": 1.7
+       },
+       {
+        "show": "hive2",
+        "takes": 1.7
+       },
+       {
+        "show": "hive3",
+        "takes": 1.7
+       },
+       {
+        "show": "hive4",
+        "takes": 1.7
+       },
+       {
+        "repeat": 3,
+        "steps": [
+         {
+          "show": "hivetalk",
+          "takes": 1.7
+         },
+         {
+          "show": "hive4",
+          "takes": 1.7
+         }
+        ]
+       }
+      ],
+      "walks": [
+       {
+        "show": "stand",
+        "takes": 1.7
+       },
+       {
+        "show": "bob1",
+        "takes": 1.7
+       },
+       {
+        "show": "stand",
+        "takes": 1.7
+       },
+       {
+        "show": "bob2",
+        "takes": 1.7
+       }
+      ],
+      "leaves": [
+       {
+        "show": "stand",
+        "takes": 1
+       },
+       {
+        "show": "stand",
+        "takes": 4,
+        "at": [
+         0,
+         -31
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}
