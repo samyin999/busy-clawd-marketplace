@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import * as Mod from '../clawd/reader.mjs'
-import { A_DAY, answer, FIRST, MOST_BYTES, MOST_WAITING, nameFrom, Share, streetOf, TRIES } from '../share/share.mjs'
+import { A_DAY, answer, FIRST, MOST_BYTES, MOST_KEPT, MOST_WAITING, nameFrom, Share, streetOf, TRIES } from '../share/share.mjs'
 
 const SITE = 'https://boss.github.io', KEY = 'a-key-that-only-we-have-1', PAGE = `${SITE}/market/`
 const at = name => fileURLToPath(new URL(`../examples/${name}`, import.meta.url)), example = name => readFileSync(at(name), 'utf8')
@@ -41,12 +41,19 @@ test('so are an animation, a hat for a terminal, a whole team, and one for both 
   for (const what of [{ files: [['desktop', 'k.json', kite]] }, { files: [['cli', 'w.json', wizard]] }, { by: 'Ana', theme: 'food', files: team }, { files: [['desktop', 'w.json', example('costumes-desktop/wizard.json')], ['cli', 'w.json', wizard]] }]) assert.equal((await send(what)).ok, true)
   assert.deepEqual((await waiting()).map(({ by, name, theme, files }) => [by, name, theme, Object.keys(files).join(), Object.values(files).flatMap(Object.keys).length]), [['someone', 'Flies a kite', undefined, 'desktop', 1], ['someone', 'Wizard’s hat', undefined, 'cli', 1], ['Ana', 'Bakery', 'food', 'desktop', 3], ['someone', 'Wizard’s hat', undefined, 'desktop,cli', 2]])
 })
+test('a collection says what it is called, and only so much of them waits', async () => {
+  const { send, waiting, db, one } = begin(), files = [['desktop', 'a.json', shark], ['desktop', 'b.json', kite]]
+  assert.match((await send({ files })).says, /together they are a collection\. Send what it is called/)
+  assert.equal((await send({ name: 'Sea and sky', files })).name, 'Sea and sky')
+  assert.deepEqual((await waiting()).map(({ name, files: its }) => [name, Object.keys(its.desktop)]), [['Sea and sky', ['a', 'flies-a-kite']]])
+  db.prepare('UPDATE shared SET post = ?').run('x'.repeat(MOST_KEPT)); assert.equal((await one(sharkNo(7))).status, 503)
+})
 test('text will do instead of a file', async () => { const { ask } = begin(); const form = new FormData(); form.append('desktop', shark); assert.equal((await ask('POST', form)).ok, true) })
 test('what isn’t a costume or an animation is refused with a reason, and nothing of it is kept', async () => {
   const { one, send, ask, db, waiting } = begin()
   for (const [text, says] of [['hello', /./], ['{}', /./], ['{"name":"x"}', /./], ['[1,2]', /./], ['null', /./], [shark.replace('"hat"', '"onclick"'), /there is no “onclick”/], ['{"name":"x","__proto__":{"a":1},"hat":{"picture":["rr"]}}', /nothing can have this name/], ['{'.repeat(50_000), /./], [`{"name":"${'x'.repeat(50_000)}"}`, /./], ['-----BEGIN PRIVATE KEY-----\nMIIE', /./], ['AWS_SECRET=abc', /./], ['\u0000\uFFFD', /./]]) { const got = await one(text, 'Kim', { address: `a${Math.random()}` }); assert.equal(got.status, 422, text.slice(0, 40)); assert.equal(got.ok, false); assert.match(got.says, says); assert.ok(got.says.length < 400, 'and briefly') }
   assert.match((await send({ by: 'Kim' })).says, /no file in it/); assert.match((await send({ by: 'Kim', files: [['mobile', 'x.json', shark]] })).says, /no file in it/)
-  assert.equal((await send({ files: Array.from({ length: 13 }, (_, i) => ['desktop', `s${i}.json`, sharkNo(i)]) })).status, 422)
+  assert.equal((await send({ files: Array.from({ length: 101 }, (_, i) => ['desktop', `s${i}.json`, sharkNo(i)]) })).status, 422)
   assert.equal((await send({ files: [['cli', 'shark.json', shark]] })).status, 422, 'drawn for the app, and sent for a terminal')
   for (const [body, type] of [['x', 'text/plain'], [shark, 'application/json'], ['--a\r\n', 'multipart/form-data; boundary=b'], ['', 'multipart/form-data'], ['%%%', undefined]]) assert.ok([400, 422].includes((await ask('POST', body, { type })).status), type)
   assert.deepEqual(await waiting(), []); assert.equal(db.prepare('SELECT COUNT(*) AS n FROM shared').get().n, 0)
@@ -57,7 +64,7 @@ test('nothing too large is read to its end', async () => {
   // One that says nothing about its size, and never ends.
   let given = 0, isOver = false
   const endless = new ReadableStream({ async pull(to) { await undefined; if (isOver) return; given += 1; to.enqueue(new Uint8Array(10_000)) }, cancel() { isOver = true } })
-  assert.equal((await ask('POST', endless, { type: 'multipart/form-data; boundary=x' })).status, 413); assert.ok(given < 20, `${given} pieces`)
+  assert.equal((await ask('POST', endless, { type: 'multipart/form-data; boundary=x' })).status, 413); assert.ok(given < MOST_BYTES / 10_000 + 8, `${given} pieces`)
 })
 test('names say no more than that somebody typed them', () => {
   for (const [text, by] of [[undefined, 'someone'], ['  ', 'someone'], [' Kim  Lee ', 'Kim Lee'], ['José', 'José'], ['李雷', '李雷'], ['x', 'x'], ['cool_cat-99', 'cool_cat-99'], ['Samantha', 'Samantha'], ['Claudette', 'Claudette']]) assert.deepEqual(nameFrom(text), { by })

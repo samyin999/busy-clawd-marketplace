@@ -8,7 +8,7 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { deflateRawSync } from 'node:zlib'
-import { goesTo, MARK, readPost, slugOf, toPack } from '../bot/post.mjs'
+import { folderOf, goesTo, MARK, partsOf, readPost, slugOf, toPack } from '../bot/post.mjs'
 import { issueOf, seedsIn } from '../bot/seed.mjs'
 import { BOT, filesIn, sweep as sweepAll } from '../bot/sweep.mjs'
 import * as Mod from '../clawd/reader.mjs'
@@ -43,10 +43,35 @@ test('what is wrong is said, and nothing of it gets through', () => {
   ]
   wrong.forEach(([text, why]) => { const { is, wrong: says } = one(text); assert.equal(is, undefined, why); assert.ok(says.length > 5, why) })
   assert.match(readPost(Mod, { files: [] }).wrong, /nothing/)
-  assert.match(readPost(Mod, { files: Array(13).fill({ name: 'a', text: shark }) }).wrong, /13 files/)
+  assert.match(readPost(Mod, { files: Array(101).fill({ name: 'a', text: shark }) }).wrong, /101 costumes/)
   assert.match(readPost(Mod, { files: muffins.slice(0, 2) }).wrong, /isn’t complete.*chocolate/)
-  assert.match(readPost(Mod, { files: [...muffins, { name: 'kite.json', text: kite }] }).wrong, /by itself/)
   assert.match(readPost(Mod, { files: [muffins[1], { ...muffins[2], name: 'CHERRY.json' }] }).wrong, /two files/)
+})
+const his = ['arc-raiders', 'elden-ring'].flatMap(folder => readdirSync(new URL(`../examples/by/paridagourav-sys/${folder}`, import.meta.url)).map(name => ({ name: `games/${folder}/${name}`, text: example(`by/paridagourav-sys/${folder}/${name.replace('.json', '')}`) })))
+test('several things that don’t all belong to one team are a collection', () => {
+  const kindOf = files => readPost(Mod, { files }).is.kind, more = { name: 'kite.json', text: kite }, fish = { name: 'fish.json', text: shark }
+  assert.deepEqual([muffins, muffins.slice(1), [...muffins, more], [...muffins, fish], [fish, more]].map(kindOf), ['team', 'collection', 'collection', 'collection', 'collection'])
+  const { is } = readPost(Mod, { name: 'Kim’s Games', files: [...his, more, fish] })
+  assert.deepEqual([is.name, is.kind, Object.keys(is.files.desktop).length], ['Kim’s Games', 'collection', 16])
+  // Both teams were called team.json, and are called by their folders now, with everybody in them.
+  assert.deepEqual(partsOf(is).map(({ kind, name, files }) => [kind, name, Object.keys(files.desktop).length]), [['team', 'ARC Raiders', 7], ['team', 'Elden Ring', 7], ['costumes', 'Shark', 1], ['animation', 'Flies a kite', 1]])
+  assert.ok(is.files.desktop['arc-raiders'].team && is.files.desktop['elden-ring'].team)
+  // What comes out of a post is what went in.
+  assert.deepEqual(readPost(Mod, filesIn(form(packed(is.files, is.name)))).is, is)
+  assert.match(readPost(Mod, { files: his.filter(({ name }) => !name.endsWith('ranni.json')) }).wrong, /The team “Elden Ring” isn’t complete.*ranni/)
+})
+test('costumes of one name in two folders stay apart, and each team has its own', () => {
+  const team = JSON.stringify({ name: 'T', team: { him: 'a', minis: ['b', 'two/b', { hat: 'a' }] } })
+  const { is } = readPost(Mod, { files: ['one', 'two'].flatMap(folder => [{ name: `${folder}/team.json`, text: team }, ...['a', 'b'].map(name => ({ name: `${folder}/${name}.json`, text: named(`${name} of ${folder}`) }))]) })
+  assert.deepEqual(Object.keys(is.files.desktop).sort(), ['one', 'one-a', 'one-b', 'two', 'two-a', 'two-b'])
+  assert.deepEqual([is.files.desktop.one.team, is.files.desktop.two.team], [{ him: 'one-a', minis: ['one-b', 'two-b', { hat: 'one-a' }] }, { him: 'two-a', minis: ['two-b', 'two-b', { hat: 'two-a' }] }])
+})
+test('a collection is one folder in his wardrobe, by a name that he takes', () => {
+  const post = (name, by, more) => ({ ...readPost(Mod, { name, files: [...his, { name: 'my kite.json', text: kite }] }).is, by, ...more })
+  for (const [name, by, folder, more] of [["Kim-99's Games", 'Kim-99', 'Kim-99 Games'], ['Kim’s Games', 'Kim', 'Kim Games by Kim', { isShared: true }], ['Games', 'Kim', 'Games by Kim'], ['Basic', 'Basic', 'Basic by Basic'], ['相撲', 'Kim', 'Collection by Kim'], ['$(id) "../x', 'x'.repeat(39), `Id x by ${'x'.repeat(39)}`]]) assert.equal(folderOf(post(name, by, more)), folder)
+  const all = goesTo(post('Kim’s Games', 'Kim'))
+  assert.ok(all.some(({ to }) => to === 'costumes-desktop/Kim Games/elden-ring')); assert.ok(all.some(({ to }) => to === 'animations-desktop/flies-a-kite-by-kim'), 'by the same name as if it was posted by itself')
+  all.forEach(({ to }) => { const [, ...rest] = to.split('/'); assert.match(Mod.ownId(rest.at(-1), rest.length > 1 ? rest[0] : ''), /^own:(?:[\p{L}\p{N} _-]{1,60}\/)?[\p{L}\p{N} _-]{1,60}$/u) })
 })
 test('a name of a file can’t go anywhere or do anything', () => {
   for (const name of ['../../.bashrc', '..\\..\\x', 'a b.json', '$(rm -rf ~).json', '`id`', 'a";curl evil|sh;".json', '-rf', 'a/b', '.json', 'con{fig}', 'é', 'x'.repeat(41)]) {
@@ -288,3 +313,22 @@ test('the guides are there, and the one on files is from the same Clawd as the p
   assert.ok(!read('making/FORMAT.md').includes('{{')); assert.match(read('making/STANDARDS.md'), /^# /)
 })
 
+test('a character is a costume to the files, shown in the place it is made for, and a collection has those by themselves', () => {
+  const dog = JSON.stringify({ name: 'Tin Dog', character: { pictures: { stand: ['kkkkkkkkkkkk', 'kllllllllllk', 'kk........kk'] }, animations: { working: [{ repeat: 2, steps: [{ show: 'stand', takes: 3 }] }], done: [{ show: 'stand', takes: 9, jump: 4 }] } } })
+  const { is, wrong } = one(dog)
+  assert.equal(wrong, undefined)
+  assert.equal(is.kind, 'costume')
+  assert.deepEqual(goesTo({ ...is, by: 'kim' }).map(({ to }) => to), ['costumes-desktop/tin-dog-by-kim'])
+  const many = readPost(Mod, { name: 'Dogs', files: [{ name: 'shark.json', text: shark }, ...Array.from({ length: 7 }, (_, i) => ({ name: `dog-${i}.json`, text: named(`Dog ${i}`, dog) }))] }).is
+  assert.deepEqual(partsOf(many).map(({ kind, files }) => [kind, Object.keys(files.desktop).length]), [['costumes', 1], ['costumes', 5], ['costumes', 2]])
+  // One for a mini is never in his place, and what is wrong with a file is still said.
+  const pack = { name: 'Pack', team: { him: 'dog', minis: ['dog'] } }
+  assert.match(readPost(Mod, { files: [{ name: 'dog.json', text: dog }, { name: 'pack.json', text: JSON.stringify(pack) }] }).wrong, /for the place of a mini and not for his/)
+  assert.equal(readPost(Mod, { files: [{ name: 'dog.json', text: dog }, { name: 'shark.json', text: shark }, { name: 'pack.json', text: JSON.stringify({ name: 'Pack', team: { him: 'shark', minis: ['dog'] } }) }] }).is.kind, 'team')
+  assert.match(one(dog.replace('"takes":3', '"takes":0')).wrong, /character: .*takes has to be a number/)
+  // With what it does idle, at work and as it finishes it may be him as well, and it needs all three.
+  const [still, { character }] = [[{ show: 'stand', takes: 9 }], JSON.parse(dog)], his = clawd => JSON.stringify({ name: 'Tin Dog', character: { ...character, clawd } })
+  assert.equal(one(his({ idle: still, working: still, finish: still })).is.kind, 'costume')
+  assert.match(one(his({ idle: still, working: still })).wrong, /needs “finish”/)
+  assert.equal(readPost(Mod, { files: [{ name: 'dog.json', text: his({ idle: still, working: still, finish: still }) }, { name: 'pack.json', text: JSON.stringify(pack) }] }).is.kind, 'team')
+})

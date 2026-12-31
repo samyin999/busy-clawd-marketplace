@@ -1,6 +1,6 @@
 # Looking at posts before they go up
 
-`node tools/review.mjs list` says what is waiting and draws each post at eight moments, in `work/review/<number>.png`. Look at every picture, and read the names.
+`node tools/review.mjs list` says what is waiting and draws each post at eight moments, in `work/review/<number>.png`. Look at every picture, and read the names. A collection has a picture for each team and each animation in it, `<number>-1.png` and so on: all of it goes up, or none.
 
 **It may go up** if it is a costume or an animation, whatever it is of and however well it is drawn. Taste is no reason.
 

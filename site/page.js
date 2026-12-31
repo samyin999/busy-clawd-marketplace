@@ -17,7 +17,7 @@ let posts = []
 const draftOf = { post: undefined }
 const everyPost = () => [...posts, ...(draftOf.post ? [draftOf.post] : [])]
 /** The name a file of a post goes by here. */
-const idOf = (post, slug, place) => (post.kind === 'animation' ? Mod.ownId(`${place} ${post.n}-${slug}`) : Mod.ownId(slug, `${place} ${post.n}`))
+const idOf = (post, slug, place) => (isAct(post.files[place][slug]) ? Mod.ownId(`${place} ${post.n}-${slug}`) : Mod.ownId(slug, `${place} ${post.n}`))
 /** What is worn, as it is in that place, by its name here. */
 let costumes = {}
 /** The little top hat of the one on the search box, on the side of his head, where his Santa hat goes. */
@@ -32,21 +32,27 @@ const hang = () => {
   const [teams, acts] = [{}, {}]
   costumes = { [TOP_HAT]: topHat }
   everyPost().forEach(post => entriesOf(post).forEach(({ place, slug, data }) => {
-    const isAct = post.kind === 'animation', { is } = (isAct ? Mod.actFrom : Mod.wearableFrom)(JSON.stringify(data), place)
-    if (is) (isAct ? acts : Mod.isTeam(is) ? teams : costumes)[idOf(post, slug, place)] = is
+    const { is } = (isAct(data) ? Mod.actFrom : Mod.wearableFrom)(JSON.stringify(data), place)
+    if (is) (isAct(data) ? acts : Mod.isTeam(is) ? teams : costumes)[idOf(post, slug, place)] = is
   }))
   Mod.hangUp(costumes); Mod.gather(teams); Mod.teach(acts, true)
 }
-const lookOf = (post, slug, place) => { const id = idOf(post, slug, place); if (costumes[id]?.cap) return { hat: id }; return Object.fromEntries(['hat', 'clothes', 'accessory'].filter(slot => costumes[id]?.[slot] !== undefined).map(slot => [slot, id])) }
+const lookOf = (post, slug, place) => { const id = idOf(post, slug, place); if (costumes[id]?.cap) return { hat: id }; return Object.fromEntries(['hat', 'clothes', 'accessory', 'character'].filter(slot => costumes[id]?.[slot] !== undefined).map(slot => [slot, id])) }
 const wearsOf = (post, place) => {
   const its = post.files[place], slugs = Object.keys(its), team = slugs.find(slug => its[slug].team !== undefined)
   if (team !== undefined) return Mod.CREWS[idOf(post, team, place)]
-  const [him, ...others] = slugs.map(slug => lookOf(post, slug, place))
-  return { him, minis: Array.from({ length: 5 }, (_, i) => others[i % others.length] ?? {}) }
+  // A character is in his place, in that of a mini or in both, as its file says. If there is none for him, he is as he comes.
+  const looks = slugs.map(slug => lookOf(post, slug, place)), all = Object.values(its)
+  const [him, ...others] = looks[0].character ? [looks[all.findIndex(isForHim)] ?? {}, ...looks.filter((_, i) => isForMinis(all[i]))] : looks
+  return { him, minis: Array.from({ length: 5 }, (_, i) => others[i % (others.length || 1)] ?? {}) }
 }
 /** What there is in the first place it is for, which is the app if it is for that. */
 const mainOf = post => Object.values(post.files[post.places[0]])
-const minisOf = post => (post.kind === 'team' ? 5 : post.kind === 'pack' ? Math.min(5, mainOf(post).length - 1) : 0)
+/** Whose place a character may take: his, or that of a mini. */
+const isForHim = data => data.character?.clawd !== undefined, isForMinis = data => data.character?.animations !== undefined
+/** Whether all there is to a post, or to this part of one, is characters. */
+const areCharacters = post => (post.kind === 'costume' || post.kind === 'costumes') && mainOf(post).every(isCharacter)
+const minisOf = post => (post.kind === 'team' ? 5 : areCharacters(post) ? Math.min(5, mainOf(post).filter(isForMinis).length) : post.kind === 'costumes' ? Math.min(5, mainOf(post).length - 1) : post.kind === 'collection' ? Math.max(0, ...partsOf(post).map(minisOf)) : 0)
 /** The laptop that stands beside him: he taps on it, and all he has on can be seen. */
 const BESIDE = 0
 /** How many frames he only stands there before an animation begins again, and after how many of those it does: about half a second in all. */
@@ -59,7 +65,46 @@ const lively = (which, lasts) => {
   while (to - 1 > from && at(to - 1) === at(lasts)) to -= 1
   return { from, to }
 }
+/** How long he and his minis are to be seen in one thing out of a collection, and how long he only stands there before an animation. */
+const [WEARS, STANDS] = [150, 24]
+/** All that is in a collection, one after another: he and his minis change, and between two teams he does one of the animations. */
+const tourOf = (post, place) => {
+  const parts = partsOf(post, place), acts = parts.filter(({ kind }) => kind === 'animation'), sets = parts.filter(({ kind }) => kind !== 'animation')
+  const room = Math.max(0, ...sets.map(minisOf)), helpersOf = set => Array.from({ length: set ? minisOf(set) : 0 }, (_, i) => i), on = {}
+  let at = 0
+  for (let i = 0; i < Math.max(sets.length, acts.length); i++) {
+    const set = sets[i % sets.length], act = acts[i % acts.length]
+    if (set) { on[at] = c => { c.live.wants = Mod.everyoneFrom(wearsOf(set, place)); c.tell({ act: 'reply', computer: BESIDE, helpers: helpersOf(set) }) }; at += WEARS }
+    if (act) {
+      const { from, ticks, loop, on: its } = storyOf(act, place)
+      on[at] = c => { c.live.chosen = ticks?.() ?? {}; c.tell({ ...from, helpers: helpersOf(set) }) }
+      Object.entries(its).forEach(([when, what]) => { on[at + STANDS + Number(when)] = what })
+      at += STANDS + loop
+    }
+  }
+  return { room, ...(sets.length > 0 ? { wears: wearsOf(sets[0], place), from: { act: 'reply', computer: BESIDE, helpers: helpersOf(sets[0]) }, still: 60 } : { from: { act: 'idle' }, still: STANDS + storyOf(acts[0], place).still }), loop: at, on }
+}
+/**
+ * The life of a character: it works, gets a letter, is done and goes, and the next time its work fails. The letter comes first, as nobody looks at a preview for
+ * long, and it never waits longer than it takes to see what it was at. What it does is as fast as ever.
+ */
+const lifeOf = (post, place) => {
+  const from = { act: 'reply', computer: BESIDE }, wears = wearsOf(post, place), room = minisOf(post)
+  // In his place it is what he does that there is to see: he thinks, works, is done, and stands there for a while. A mini comes along if it can be one as well.
+  if (mainOf(post).some(isForHim)) {
+    return { room, wears, from: { act: 'idle', computer: BESIDE }, still: 150, loop: 400, on: {
+      0: c => c.tell({ act: 'idle', helpers: [] }), 40: c => c.tell({ act: 'think' }), 95: c => c.tell({ act: 'reply', helpers: room > 0 ? [0] : [] }), 250: c => c.tell({ act: 'done', helpers: [] }),
+    } }
+  }
+  return { room: 1, wears, from: { ...from, helpers: [0] }, ticks: () => ({ 'message/call': false }), still: 70, loop: 405, on: {
+    // It always comes as a plane, and each is a new one, also the next time round.
+    24: c => c.tell({ mail: [{ id: c.live.post.seen + 1, way: 'out', to: c.doing.helpers[0] }] }),
+    130: c => c.tell({ helpers: [] }), 205: c => c.tell({ helpers: [1], cut: [] }), 300: c => c.tell({ helpers: [], cut: [{ id: 1, how: 'failed' }] }), 380: c => c.tell({ helpers: [0], cut: [] }),
+  } }
+}
 const storyOf = (post, place = post.places[0]) => {
+  if (post.kind === 'collection') return tourOf(post, place)
+  if (post.kind === 'costume' && areCharacters(post)) return lifeOf(post, place)
   const [[slug, data]] = Object.entries(post.files[place])
   if (post.kind !== 'animation') {
     const minis = minisOf(post)
@@ -140,12 +185,18 @@ $('pause').addEventListener('click', () => setPaused(!isPaused))
 calm.addEventListener('change', () => setPaused(calm.matches))
 
 // ---- Words ----
-const KINDS = { animation: 'Animation', costume: 'Costume', team: 'Team', pack: 'Pack' }
+const KINDS = { animation: 'Animation', costume: 'Costume', character: 'Character', team: 'Team', collection: 'Collection' }
+/** What there is in a collection, by what it is: the teams, the costumes and the animations. */
+const sortsOf = post => {
+  const all = mainOf(post), acts = all.filter(isAct), teams = all.filter(({ team }) => team !== undefined)
+  return [['team', teams], ['costume', all.filter(one => !acts.includes(one) && !teams.includes(one) && !isCharacter(one))], ['character', all.filter(isCharacter)], ['animation', acts]].filter(([, some]) => some.length > 0)
+}
 const kindOf = post => {
   const [data] = mainOf(post)
   if (post.kind === 'animation') return data.when === 'finished' ? 'When Claude is done' : 'While he waits'
+  if (areCharacters(post)) return `Character, for ${[data.character.clawd && 'Clawd', data.character.animations && 'a mini'].filter(Boolean).join(' and ')}`
   if (post.kind === 'costume') return [data.hat && 'Hat', data.clothes && 'clothes', data.accessory && 'accessory'].filter(Boolean).join(', ').replace(/^./, one => one.toUpperCase())
-  return post.kind === 'team' ? 'Clawd and his minis' : `${mainOf(post).length} costumes`
+  return post.kind === 'team' ? 'Clawd and his minis' : sortsOf(post).map(([sort, { length }]) => `${length} ${sort}${length === 1 ? '' : 's'}`).join(', ')
 }
 const link = (href, text, props = {}) => make('a', { href, target: '_blank', rel: 'noopener', ...props }, text)
 /** A heart out of as few pixels as he is: an outline, and full while one points at it. */
@@ -187,9 +238,8 @@ const send = async post => {
   if (n === undefined) { setMine(post, !on); $('missed').showPopover(); setTimeout(() => $('missed').hidePopover(), 4000) } else counted[post.n] = n
   drawHearts(post)
 }
-/** Whoever is that broke has no likes either. */
 const likes = post => {
-  if (post.asks || HEARTS === '') return false
+  if (HEARTS === '') return false
   const one = make('button', { type: 'button', className: 'like', data: { heart: post.n } }, heart('line'), heart('full'), make('span'))
   one.addEventListener('click', () => { touched.add(post.n); setMine(post, !mine.has(post.n)); one.classList.toggle('is-new', mine.has(post.n)); drawHearts(post); if (HEARTS !== 'here') void send(post) })
   drawHeart(one, post)
@@ -205,7 +255,7 @@ const card = post => {
   const open = `#${post.n}`
   // It only opens the one: what comes and where it goes is said there, beside the button that has it come.
   const get = make('a', { href: open, className: `get${post.asks ? ' main' : ''}` }, post.asks ? 'Support me!' : 'Download')
-  const one = make('article', { className: `entry card${minisOf(post) > 0 ? ' wide' : ''}` },
+  const one = make('article', { className: `entry card${minisOf(post) > 0 || post.kind === 'collection' ? ' wide' : ''}` },
     make('a', { href: open, className: 'pic', tabIndex: -1, ariaHidden: 'true' }, box),
     make('h3', {}, make('a', { href: open }, post.name)),
     make('div', { className: 'about' }, make('p', { className: 'fine' }, `${kindOf(post)} · by ${post.by}`), placesFor(post, change)),
@@ -214,25 +264,26 @@ const card = post => {
 }
 /** What a costume is by itself: one with more than one part is an outfit. */
 const only = part => post => post.kind === 'costume' && ['hat', 'clothes', 'accessory'].filter(one => mainOf(post)[0][one] !== undefined).join() === part
-const isAct = when => post => post.kind === 'animation' && mainOf(post)[0].when === when
+const plays = when => post => post.kind === 'animation' && mainOf(post)[0].when === when
 const LISTS = [
-  { id: 'all', title: 'Everything', is: () => true },
+  { id: 'all', title: 'Everything', short: 'All', is: () => true },
+  { id: 'collections', title: 'Collections', is: post => post.kind === 'collection' },
   { id: 'animations', title: 'Animations', is: post => post.kind === 'animation' },
-  { id: 'idles', title: 'While he waits', is: isAct('waiting'), of: 'animations' },
-  { id: 'celebrations', title: 'When Claude is done', is: isAct('finished'), of: 'animations' },
-  { id: 'costumes', title: 'Costumes', is: post => post.kind !== 'animation' },
+  { id: 'idles', title: 'While he waits', is: plays('waiting'), of: 'animations' },
+  { id: 'celebrations', title: 'When Claude is done', is: plays('finished'), of: 'animations' },
+  { id: 'characters', title: 'Characters', is: areCharacters, isNew: true },
+  { id: 'costumes', title: 'Costumes', is: post => (post.kind === 'costume' && !areCharacters(post)) || post.kind === 'team' },
   { id: 'teams', title: 'Teams', is: post => post.kind === 'team', of: 'costumes' },
-  { id: 'packs', title: 'Packs', is: post => post.kind === 'pack', of: 'costumes' },
-  { id: 'outfits', title: 'Outfits', is: post => post.kind === 'costume' && !['hat', 'clothes', 'accessory'].some(part => only(part)(post)), of: 'costumes' },
+  { id: 'outfits', title: 'Outfits', is: post => post.kind === 'costume' && !areCharacters(post) && !['hat', 'clothes', 'accessory'].some(part => only(part)(post)), of: 'costumes' },
   { id: 'hats', title: 'Hats', is: only('hat'), of: 'costumes' },
   { id: 'clothes', title: 'Clothes', is: only('clothes'), of: 'costumes' },
   { id: 'accessories', title: 'Accessories', is: only('accessory'), of: 'costumes' },
 ]
 const TABS = Object.fromEntries(LISTS.map(one => [one.id, one]))
-/** Only the lists and the themes that have something in them. */
+/** Only the lists and the themes that have something in them. The main ones are always there, but for one that there may be nothing in yet. */
 const lay = () => {
-  const some = LISTS.filter(({ is, of }) => of === undefined || posts.some(is))
-  $('pause').before(...some.map(({ id, title, of }) => make('a', { href: `#${id}`, className: of ? 'sub' : '', data: { tab: id } }, make('span', {}, title), make('small'))))
+  const some = LISTS.filter(({ is, of, isNew }) => (of === undefined && !isNew) || posts.some(is))
+  $('pause').before(...some.map(({ id, title, short, of }) => make('a', { href: `#${id}`, className: of ? 'sub' : '', data: { tab: id, ...(short && { short }) } }, make('span', {}, title), make('small'))))
   $('theme').append(...Object.entries(THEMES).filter(([id]) => posts.some(({ theme }) => theme === id)).map(([value, title]) => make('option', { value }, title.toLowerCase())))
 }
 const list = () => {
@@ -243,9 +294,8 @@ const list = () => {
   // The one that asks for support comes first, however they are sorted, and then what is featured.
   const rank = ({ isFirst = false, asks = false }) => 2 * asks + isFirst
   ofTheme.sort((one, other) => rank(other) - rank(one) || (isLiked ? likesOf(other) - likesOf(one) : 0) || Date.parse(other.at) - Date.parse(one.at) || other.n - one.n)
-  // The group that is in use. Where there is little room only that one shows what is in it, and otherwise also all of them for everything.
+  // The group that is in use. Where there is little room only that one shows what is in it.
   const open = TABS[tab].of ?? tab
-  document.querySelector('.row').dataset.open = open
   document.querySelectorAll('[data-tab]').forEach(el => { const { id, is, of } = TABS[el.dataset.tab]; el.querySelector('small').textContent = ofTheme.filter(is).length; el.setAttribute('aria-current', id === tab); el.classList.toggle('is-open', of === open); el.classList.toggle('is-in', id === open) })
   const here = ofTheme.filter(TABS[tab].is)
   stop($('list'))
@@ -270,11 +320,11 @@ const copy = async (text, button, says = 'Copied! Paste it into Claude Code') =>
 /** What Claude is asked to do: only names made of plain letters are in it, never what somebody called their costume. */
 const commandFor = post => {
   const at = '${CLAUDE_CONFIG_DIR:-$HOME/.claude}/busy-clawd', from = new URL(`get/${post.n}/`, location.protocol === 'file:' ? $('home').href : location.href.replace(/[?#].*$/, '')).href
-  const what = post.places.map(place => {
-    const its = goesTo(post).filter(one => one.place === place), [{ slug, to }] = its
-    return its.length === 1 ? `-o "${at}/${to}.json" "${from}${place}/${slug}.json"` : `-o "${at}/${to.slice(0, to.lastIndexOf('/'))}/#1.json" "${from}${place}/{${its.map(one => one.slug).join(',')}}.json"`
-  }).join(' ')
-  return `Please run this command. It downloads ${post.kind === 'animation' ? 'an animation' : 'a costume'} for busy-clawd from its marketplace into its folder:\n\ncurl -fsSL --create-dirs ${what}`
+  // Those that only differ in the name of the file are asked for together.
+  const groups = new Map()
+  goesTo(post).forEach(({ place, slug, to }) => { const file = to.slice(to.lastIndexOf('/') + 1), key = `${place} ${to.slice(0, to.lastIndexOf('/') + 1)}${file.startsWith(slug) ? `#1${file.slice(slug.length)}` : file}`; groups.set(key, [...(groups.get(key) ?? []), slug]) })
+  const what = [...groups].map(([key, slugs]) => { const [, place, to] = /^(\S+) (.*)$/.exec(key); return slugs.length === 1 ? `-o "${at}/${to.replace('#1', slugs[0])}.json" "${from}${place}/${slugs[0]}.json"` : `-o "${at}/${to}.json" "${from}${place}/{${slugs.join(',')}}.json"` }).join(' ')
+  return `Please run this command. It downloads ${{ animation: 'an animation', team: 'a team', collection: 'a collection' }[post.kind] ?? (areCharacters(post) ? 'a character' : 'a costume')} for busy-clawd from its marketplace into its folder:\n\ncurl -fsSL --create-dirs ${what}`
 }
 const pretty = data => `${JSON.stringify(data, null, 2)}\n`
 const download = (name, bytes, type) => { const a = make('a', { href: URL.createObjectURL(new Blob([bytes], { type })), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) }
@@ -282,7 +332,7 @@ const save = post => {
   const all = goesTo(post), [{ place, slug, to }] = all, [, called] = to.split('/')
   if (all.length === 1) return download(`${called}.json`, pretty(post.files[place][slug]), 'application/json')
   // With the folders in it that he looks into, so that it only has to be unzipped.
-  download(`${called}.zip`, zip(all.map(one => ({ name: `${one.to}.json`, text: pretty(post.files[one.place][one.slug]) }))), 'application/zip')
+  download(`${post.kind === 'collection' ? folderOf(post) : called}.zip`, zip(all.map(one => ({ name: `${one.to}.json`, text: pretty(post.files[one.place][one.slug]) }))), 'application/zip')
 }
 const getIt = post => {
   const saves = make('button', { type: 'button', className: 'main' }, 'Download'), copies = make('button', { type: 'button' }, 'Copy for Claude')
@@ -290,7 +340,7 @@ const getIt = post => {
   copies.addEventListener('click', () => copy(commandFor(post), copies))
   const all = goesTo(post)
   return make('div', { className: 'getting' }, make('div', { className: 'buttons' }, saves, copies),
-    make('p', { className: 'fine' }, all.length > 1 ? 'Unzip into ' : 'Goes in ', make('code', {}, `~/.claude/busy-clawd${all.length > 1 ? '' : `/${all[0].to.split('/')[0]}`}`)))
+    make('p', { className: 'fine' }, all.length > 1 ? 'Unzip into ' : 'Goes in ', make('code', {}, `~/.claude/busy-clawd${all.length > 1 ? '' : `/${all[0].to.split('/')[0]}`}`), ...(mainOf(post).some(isCharacter) ? ['. A character needs busy-clawd 3.3.0 or newer.'] : [])))
 }
 /** Looks like a shop, and isn’t one: whoever says yes has it, and nothing is ever asked or checked. */
 const jar = post => {
@@ -304,10 +354,11 @@ const jar = post => {
 const show = post => {
   stop(dialog)
   const { box, begin, change } = holder(post, 4)
-  const names = mainOf(post).filter(({ team }) => !team).map(({ name }) => name)
+  const names = post.kind === 'collection' ? [] : mainOf(post).filter(({ team }) => !team).map(({ name }) => name)
   fill($('one-in'), box, make('div', { className: 'about' }, make('h2', {}, post.name), placesFor(post, change)),
     make('p', { className: 'fine' }, `${kindOf(post)} · by `, post.isShared ? post.by : link(`https://github.com/${encodeURIComponent(post.by)}`, post.by), ` · ${new Date(post.at).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' })}`),
     names.length > 1 && make('p', { className: 'fine' }, `In it: ${names.join(', ')}.`),
+    post.kind === 'collection' && make('div', { className: 'inside' }, ...sortsOf(post).map(([sort, some]) => make('p', { className: 'fine' }, make('b', {}, `${some.length === 1 ? KINDS[sort] : `${KINDS[sort]}s`}: `), some.map(({ name }) => name).join(', ')))),
     post.asks ? jar(post) : getIt(post),
     post.note && make('p', { className: 'fine' }, `${NOTES[post.note].says} `, link(NOTES[post.note].at, NOTES[post.note].link), '.'),
     make('p', { className: 'last' }, likes(post), link(`${GITHUB}/issues/new?template=report.yml&title=${encodeURIComponent(`Report: ${post.n}`)}&which=${post.n}`, 'Report')))
@@ -318,9 +369,22 @@ const show = post => {
 // ---- Posting one ----
 /** Where somebody sees at once whether it holds up: on a light and a dark screen, at work and asleep, when he lets go of what he holds. */
 const NOW = new Date(2027, 0, 13, 13, 5).getTime(), HOUR = 3_600_000
-const trials = (post, place) => {
-  const { wears } = storyOf(post, place)
-  const all = post.kind === 'animation' ? [['On a light screen', 'light'], ['On a dark screen', 'dark']] : [
+const trials = (whole, place) => {
+  // Of a collection the first in it, as all of it is above.
+  const [post] = partsOf(whole, place), { wears } = storyOf(post, place)
+  /** Of a character there is nothing to see on him, so it is what it does that is shown: again and again how its work ends. */
+  const works = { act: 'reply', computer: BESIDE }, its = (still, end) => ({ room: 1, wears, from: { ...works, helpers: [0] }, still, ...(end && { loop: 190, on: { 0: c => c.tell({ ...works, helpers: [0], cut: [] }), 60: c => c.tell({ ...works, helpers: [], ...end }) } }) })
+  const all = post.kind === 'animation' ? [['On a light screen', 'light'], ['On a dark screen', 'dark']] : mainOf(post).some(isForHim) ? [
+    ['On a light screen', 'light', { wears, from: { act: 'idle' }, still: 60 }],
+    ['On a dark screen', 'dark', { wears, from: { act: 'idle' }, still: 60 }],
+    ['At work', '', { wears, from: works, still: 60 }],
+    ['As an answer is done', '', { wears, from: works, loop: 190, on: { 0: c => c.tell(works), 60: c => c.tell({ act: 'done' }) }, still: 100 }],
+  ] : areCharacters(post) ? [
+    ['On a light screen', 'light', its(60)],
+    ['On a dark screen', 'dark', its(60)],
+    ['Its work is done', '', its(75, {})],
+    ['Its work failed', '', its(110, { cut: [{ id: 0, how: 'failed' }] })],
+  ] : [
     ['On a light screen', 'light', { wears, from: { act: 'idle' }, still: 60 }],
     ['On a dark screen', 'dark', { wears, from: { act: 'idle' }, still: 60 }],
     ['At his computer', '', { wears, from: { act: 'reply', computer: BESIDE }, still: 60 }],
@@ -337,15 +401,15 @@ const sendTo = async form => {
 }
 const formOf = fields => { const form = new FormData(); fields.forEach(field => form.append(...field)); return form }
 /** What somebody’s own Claude is asked to do. Only the files that are meant are sent, and it says so. */
-const PROMPT = `Please share my busy-clawd costume or animation on the busy-clawd marketplace, ${$('home').href}. What I want to share is at the end.
+const PROMPT = `Please share my busy-clawd costume, animation or collection on the busy-clawd marketplace, ${$('home').href}. What I want to share is at the end.
 
-1. Find its .json file in ~/.claude/busy-clawd. A folder in there that ends in -cli is for a terminal (cli), and the others are for the app (desktop). If I mean a team, it is a folder of its own, and all the files in it belong together. Leave out Basic and Extra, which came with busy-clawd. If it isn't clear which one I mean, show me what is there and ask.
+1. Find its .json file in ~/.claude/busy-clawd. A folder in there that ends in -cli is for a terminal (cli), and the others are for the app (desktop). If I mean a team or a collection, it is a folder of its own, and all the files in it belong together. A collection can have animations too, which are in another folder: ask me which. Leave out Basic and Extra, which came with busy-clawd. If it isn't clear which one I mean, show me what is there and ask.
 2. If I didn't say which name to put on it, ask me. It is shown on the page, and "someone" is fine too.
 3. Send that file and nothing else, in a field called desktop or cli. In Windows PowerShell it is curl.exe:
 
    curl -sS --form-string "by=NAME" -F "desktop=@FILE.json" ${/^https?:/.test(SHARE) ? SHARE : 'https://ADDRESS/'}
 
-   For a team, add another -F for each of its files, all in one command. Two things that don't belong together are two commands.
+   For a team or a collection, add another -F for each of its files, all in one command, and for a collection also --form-string "name=WHAT IT IS CALLED". Every file in it needs a name of its own. Two things that don't belong together are two commands.
 4. The answer is JSON. With "ok": true, tell me what "says" says, and the code that takes it down again. Otherwise tell me what is wrong, and offer to fix it.
 
 What I want to share: `
@@ -360,9 +424,15 @@ let adds = 'desktop'
 let filled = {}
 /** The name somebody puts on theirs, also on the next one. */
 let signs = '', isSigning = false
+/** What the folder was called that somebody dropped, which is as good a name for a collection as any. */
+let dropped = ''
 const NO_GITHUB = 'Share it without GitHub'
+/** How long an address GitHub takes, and how long the text of a post there. What is too long for the address is pasted. */
+const [MOST_LINK, MOST_ISSUE] = [7_000, 64_000]
 const allGiven = () => Object.entries(given).flatMap(([place, its]) => its.map(one => ({ ...one, place })))
 const give = (place, its) => { given[place] = its; if (allGiven().length === its.length) filled = {} }
+/** Up to four names, and how many others there are. */
+const someOf = names => (names.length > 5 ? `${names.slice(0, 4).join(', ')} and ${names.length - 4} more` : names.join(', '))
 /** Which place is being added to, and what there is already. */
 const mark = () => {
   fill($('for'), ...Object.entries(PLACES).flatMap(([place, called], i) => {
@@ -373,7 +443,7 @@ const mark = () => {
   fill($('has'), ...Object.entries(given).filter(([, its]) => its.length > 0).map(([place, its]) => {
     const out = make('button', { type: 'button', className: 'close', ariaLabel: `Take out what is for ${PLACES[place]}` }, '×')
     out.addEventListener('click', () => { give(place, []); check(); $('files').focus() })
-    return make('p', { className: 'fine' }, make('b', {}, PLACES[place]), ` ${its.map(({ name }) => name).join(', ')}`, out)
+    return make('p', { className: 'fine' }, make('b', {}, PLACES[place]), ` ${someOf(its.map(({ name }) => name.replace(/^.*\//, '')))}`, out)
   }))
 }
 const check = async () => {
@@ -392,8 +462,8 @@ const check = async () => {
   draftOf.post = { n: 'draft', by: 'you', at: new Date().toISOString(), likes: 0, ...is }
   hang()
   const data = mainOf(is), isMany = data.length > 1
-  const hints = entriesOf(is).flatMap(({ place, data: one }) => { const text = JSON.stringify(one); return one.team ? [] : is.kind === 'animation' ? Mod.hintsForAct(Mod.actFrom(text, place).is) : (place === 'cli' ? Mod.hintsForCli : Mod.hintsFor)(Mod.wearableFrom(text, place).is) })
-  const post = draftOf.post, isGroup = is.kind === 'team' || is.kind === 'pack', shown = make('div', {})
+  const hints = entriesOf(is).flatMap(({ place, data: one }) => { const text = JSON.stringify(one); return one.team ? [] : isAct(one) ? Mod.hintsForAct(Mod.actFrom(text, place).is) : (place === 'cli' ? Mod.hintsForCli : Mod.hintsFor)(Mod.wearableFrom(text, place).is) })
+  const post = draftOf.post, isGroup = is.kind === 'team' || is.kind === 'collection', shown = make('div', {})
   const look = () => {
     stop(shown)
     const whole = isGroup && stage(post, 3, placeOf(post)), looks = trials(post, placeOf(post))
@@ -401,12 +471,23 @@ const check = async () => {
     if (whole) whole.begin()
     looks.begin()
   }
-  const called = isMany && make('input', { id: 'called', value: filled.name ?? is.name, maxLength: 30, autocomplete: 'off' })
-  const goes = link('', 'Share it with GitHub', { className: 'main' }), told = make('p', { className: 'fine', hidden: true }, 'GitHub opens with everything filled in. Press ', make('b', {}, 'Create'), ' there, and that’s it.')
-  goes.addEventListener('click', () => { told.hidden = false })
+  const called = isMany && make('input', { id: 'called', value: filled.name ?? ((is.kind === 'collection' && Mod.plain(dropped, 30)) || is.name), maxLength: 30, autocomplete: 'off' })
+  const goes = link('', 'Share it with GitHub', { className: 'main' }), told = make('p', { className: 'fine', hidden: true })
+  // Only a short one fits into the link.
+  let toPaste
+  goes.addEventListener('click', () => {
+    if (toPaste !== undefined) navigator.clipboard.writeText(toPaste).catch(() => undefined)
+    fill(told, ...(toPaste === undefined ? ['GitHub opens with everything filled in. Press '] : ['GitHub opens, and all of it is copied. ', make('b', {}, 'Paste it'), ' into the box there, and press ']), make('b', {}, 'Create'), toPaste === undefined && ' there, and that’s it.', toPaste !== undefined && '.')
+    told.hidden = false
+  })
   const about = make('select', { id: 'about-what' }, make('option', { value: '' }, 'none of these'), ...Object.entries(THEMES).map(([value, title]) => make('option', { value, selected: value === filled.theme }, title)))
   const nameNow = () => (called && called.value.trim()) || is.name
-  const point = async () => { const name = nameNow(); goes.href = `${GITHUB}/issues/new?${new URLSearchParams({ template: 'post.yml', title: name, post: MARK + (await pack64(toPack({ name: isMany ? name : '', theme: about.value || undefined, files: is.files }))) })}` }
+  const point = async () => {
+    const name = nameNow(), text = MARK + (await pack64(toPack({ name: isMany ? name : '', theme: about.value || undefined, files: is.files })))
+    toPaste = text.length > MOST_LINK ? text : undefined
+    goes.href = `${GITHUB}/issues/new?${new URLSearchParams({ template: 'post.yml', title: name, ...(toPaste === undefined && { post: text }) })}`
+    goes.hidden = text.length > MOST_ISSUE
+  }
   await point()
   if (called) called.addEventListener('input', () => { filled.name = called.value; point() })
   about.addEventListener('change', () => { filled.theme = about.value; point() })
@@ -430,31 +511,49 @@ const check = async () => {
     if (draftOf.post === post) { Object.keys(given).forEach(place => give(place, [])); check() }
     thanks.focus(); thanks.scrollIntoView({ block: 'nearest' })
   })
-  fill(result, shown, called ? make('label', { className: 'called' }, 'What it is called', called) : make('h3', {}, is.name), make('p', { className: 'fine' }, `${kindOf(post)} · for ${is.places.map(place => PLACES[place]).join(' and ')}`),
+  fill(result, shown, called ? make('label', { className: 'called' }, is.kind === 'collection' ? 'What the collection is called' : 'What it is called', called) : make('h3', {}, is.name), make('p', { className: 'fine' }, `${kindOf(post)} · for ${is.places.map(place => PLACES[place]).join(' and ')}`),
     ...[...new Set(hints)].slice(0, 2).map(one => make('p', { className: 'fine' }, make('b', {}, 'Could be better: '), one)),
     make('label', { className: 'called' }, 'Theme', about), make('div', { className: 'buttons' }, goes, SHARE && without), told, SHARE && signing,
     make('p', { className: 'fine means' }, 'Sharing means that it is yours to share, and that anyone may use it and change it.'))
   look()
 }
 const MOST_BYTES = 100_000
+/** Which place a file is for, if it is in one of his own folders. */
+const placeIn = path => /(?:^|\/)(?:costumes|animations)-([a-z]+)\//.exec(path)?.[1]
 const take = async files => {
   const some = [...files].filter(({ name }) => /\.json$/i.test(name))
-  if (some.length === 0) return void $('result').replaceChildren(make('p', { className: 'wrong', role: 'alert' }, 'A costume or an animation is a .json file.'))
-  give(adds, await Promise.all(some.slice(0, 40).map(async file => ({ name: file.name, text: await file.slice(0, MOST_BYTES).text() }))))
+  if (some.length === 0) return void $('result').replaceChildren(make('p', { className: 'wrong', role: 'alert' }, 'A costume or an animation is a .json file, and there is none in this.'))
+  const all = await Promise.all(some.slice(0, 401).map(async file => { const path = paths.get(file) || file.webkitRelativePath || file.name; return { path, name: path, text: await file.slice(0, MOST_BYTES).text() } }))
+  // Somebody’s whole folder has files for more than one place, and each of its folders says for which.
+  const placed = Object.keys(PLACES).filter(place => all.some(({ path }) => placeIn(path) === place)), other = all.filter(({ path }) => !Object.hasOwn(PLACES, placeIn(path) ?? ''))
+  dropped = /^([^/]+)\//.exec(all[0].path)?.[1] ?? ''
+  if (/^(?:costumes|animations)-/.test(dropped) || dropped === 'busy-clawd' || all.some(({ path }) => !path.startsWith(`${dropped}/`))) dropped = ''
+  for (const place of placed) give(place, all.filter(({ path }) => placeIn(path) === place))
+  if (other.length > 0) give(adds, [...(placed.includes(adds) ? given[adds] : []), ...other])
   check()
 }
-/** A pack is a folder, and that may be dropped as it is. */
+/** Where a file was in the folder that was dropped, which the file doesn’t say itself. */
+const paths = new WeakMap()
+/** A team and a collection are a folder, and that may be dropped as it is, with folders in it. */
 const filesFrom = async ({ items, files }) => {
   const entries = [...items].map(item => item.webkitGetAsEntry?.()).filter(Boolean)
   if (!entries.some(entry => entry.isDirectory)) return files
-  const fileOf = entry => new Promise((yes, no) => entry.file(yes, no))
-  const inside = await Promise.all(entries.map(entry => (entry.isFile ? [entry] : new Promise((yes, no) => entry.createReader().readEntries(yes, no)))))
-  return Promise.all(inside.flat().filter(entry => entry.isFile).map(fileOf))
+  const all = []
+  /** A folder gives a hundred at a time, until there are none left. */
+  const walk = async (entry, deep) => {
+    if (all.length > 400 || entry.name.startsWith('.')) return
+    if (entry.isFile) { if (/\.json$/i.test(entry.name)) { const file = await new Promise((yes, no) => entry.file(yes, no)); paths.set(file, entry.fullPath.replace(/^\//, '')); all.push(file) } return }
+    const reader = entry.createReader()
+    for (let some; deep < 5 && (some = await new Promise((yes, no) => reader.readEntries(yes, no))).length > 0;) for (const one of some) await walk(one, deep + 1)
+  }
+  for (const entry of entries) await walk(entry, 0)
+  return all
 }
 for (const type of ['dragover', 'dragenter']) poster.addEventListener(type, e => { e.preventDefault(); drop.classList.add('is-over') })
 for (const type of ['dragleave', 'drop']) poster.addEventListener(type, () => drop.classList.remove('is-over'))
 poster.addEventListener('drop', async e => { e.preventDefault(); take(await filesFrom(e.dataTransfer)) })
-$('files').addEventListener('change', e => { take(e.target.files); e.target.value = '' })
+for (const id of ['files', 'folder']) $(id).addEventListener('change', async e => { await take(e.target.files); e.target.value = '' })
+$('whole').addEventListener('click', e => { e.preventDefault(); $('folder').click() })
 $('ask').hidden = $('undo').hidden = !SHARE
 $('prompt').addEventListener('click', () => copy(PROMPT, $('prompt')))
 $('take-down').addEventListener('click', async () => {

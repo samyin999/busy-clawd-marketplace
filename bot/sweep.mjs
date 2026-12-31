@@ -11,7 +11,7 @@ export const STATES = [LIVE, WAITS, FIX, REFUSED]
 const GONE = 'removed', SUPPORT = 'support', FIRST = 'featured'
 const [MOST_A_DAY, REPORTS_TO_HIDE] = [10, 3]
 /** What a post may unfold to, so that a few letters can’t become a few gigabytes. */
-const MOST_UNFOLDED = 200_000
+const MOST_UNFOLDED = 400_000
 const DAY = 86_400_000
 const FORM = /^### Costume or animation\s*$/m
 const REPORT = /^### Which one\??\s+#?(\d{1,9})\s*$/m

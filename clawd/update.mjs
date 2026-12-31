@@ -63,7 +63,7 @@ writeFileSync(join(here, '../making/FORMAT.md'), `<!-- Made by clawd/update.mjs 
 
 Each costume, team and animation is one small \`.json\` file, and only data. You don’t have to write one by hand: ask Claude Code for it. What makes a good one is in [STANDARDS.md](STANDARDS.md).
 
-It goes into \`~/.claude/busy-clawd\`: \`costumes-desktop\` and \`animations-desktop\` for the app and VS Code, \`costumes-cli\` and \`animations-cli\` for a terminal. A folder in there is a pack.
+It goes into \`~/.claude/busy-clawd\`: \`costumes-desktop\` and \`animations-desktop\` for the app and VS Code, \`costumes-cli\` and \`animations-cli\` for a terminal. A folder with costumes in it is a collection.
 ${told.slice(from, to).trimEnd().replaceAll('The answer to your Write says', '`node tools/check.mjs` says')}
 `)
 console.log('FORMAT.md')

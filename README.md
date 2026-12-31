@@ -11,7 +11,7 @@ Costumes and animations for [busy-clawd](https://github.com/samyin999/busy-clawd
 
 ## Get one
 
-Press **Download** and put the file in the folder it names. A few seconds later he has it. You need busy-clawd 3.0.0 or newer.
+Press **Download** and put the file in the folder it names. A **collection** has many at once: teams, costumes and animations that belong together. A few seconds later he has it. You need busy-clawd 3.0.0 or newer, and 3.3.0 for a character.
 
 ## Make one
 
@@ -21,7 +21,7 @@ No drawing and no code. Just ask Claude Code:
 
 > make busy-clawd an animation in which he flies a kite
 
-Then drop the file on **[Post yours](https://samyin999.github.io/busy-clawd-marketplace/#post)**, see him in it, and share it, with GitHub or without an account. Or press **Copy the prompt** there, and your own Claude shares it for you. Every post is looked at before it goes up, usually within a day.
+Then drop the file, or the folder of a team or a whole collection, on **[Post yours](https://samyin999.github.io/busy-clawd-marketplace/#post)**, see him in it, and share it, with GitHub or without an account. Or press **Copy the prompt** there, and your own Claude shares it for you. Every post is looked at before it goes up, usually within a day.
 
 - **[Make your own](making/README.md):** your first animation, step by step
 - **[What makes a good one](making/STANDARDS.md):** the standards, and how to test yours

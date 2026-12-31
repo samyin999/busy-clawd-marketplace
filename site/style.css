@@ -89,6 +89,7 @@ dialog::backdrop{background:#0009}
 .buttons>*{min-height:44px}
 .buttons+.fine,.fine.means{margin-top:10px}
 .getting{margin-top:16px}.getting .getting{margin-top:0}
+.inside{margin-top:12px}.inside b{color:var(--ink)}
 .last{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:18px;padding-top:10px;font-size:15px}
 .last a:last-child{color:var(--soft);margin-left:auto}
 #post h2{padding-right:44px}
@@ -102,7 +103,7 @@ dialog::backdrop{background:#0009}
 #drop:hover,#drop.is-over{border-color:var(--clay);background:var(--tint)}
 #drop:focus-within{outline:3px solid var(--clay);outline-offset:2px}
 #drop input{position:absolute;opacity:0;width:1px;height:1px}
-#drop b{color:var(--link)}
+#drop b,#whole{color:var(--link)}#whole{border:0;background:none;padding:0;cursor:pointer}#whole:hover{text-decoration:underline}
 summary{cursor:pointer;color:var(--link)}
 #result{margin-top:18px}#result:empty{display:none}#result h3{margin-top:12px}
 .wrong{background:var(--tint);border-radius:10px;padding:12px 16px;overflow-wrap:anywhere}
@@ -123,18 +124,17 @@ header .words{grid-column:2;flex-direction:row;align-items:baseline;justify-cont
 .row a:hover,.row button:hover{background:var(--stage)}
 .row a[aria-current=true]:hover{background:var(--ink)}
 .row a.yours,.row a.yours:hover{background:var(--press);justify-content:center;height:44px;margin-bottom:8px}
-.row a.sub{padding-left:26px;height:32px}
-.row:not([data-open=all]) .sub:not(.is-open){display:none}
+.row a.sub{padding-left:40px;height:32px}
 .row button{justify-content:flex-start;margin-top:8px;box-shadow:inset 0 0 0 1px var(--edge)}
 }
-/* With little room: posting is beside the search, then the three groups across, and under them what is in the one that is open. */
+/* With little room: posting is beside the search, then the groups across, and under them what is in the one that is open. */
 @media(max-width:999px){
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .row{display:contents}
 .find{flex:1 1 calc(100% - 150px)}
 .find .on-top{right:-66px}
 .row a.yours{order:1;height:54px;border-radius:0 0 14px 14px;padding:0 18px}
-.row a[data-tab]:not(.sub){order:2;flex:1 1 calc((100% - 61px)/3);justify-content:center;border-radius:10px;padding:0 6px}
+.row a[data-tab]:not(.sub){order:2;flex:1 1 auto;justify-content:center;border-radius:10px;padding:0 6px}
 .row a.is-in,.row a.is-in small{background:var(--ink);color:var(--bg)}
 .row button{order:3;width:36px;padding:0;justify-content:center;border-radius:10px}
 .row button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -142,4 +142,4 @@ header .words{grid-column:2;flex-direction:row;align-items:baseline;justify-cont
 .row a.sub[aria-current=true]{color:var(--ink);border-color:var(--clay)}.row a.sub[aria-current=true] small{color:var(--soft)}
 .row .sub:not(.is-open){display:none}
 }
-@media(max-width:480px){.by{flex-wrap:nowrap;font-size:14px}.by select{min-width:0;flex:0 1 auto;padding:0 4px}.by label[for=sort]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.toggle{flex:none;margin-right:auto}.toggle button{padding:0 9px}.row a[data-tab]:not(.sub) small{display:none}.row a.yours{padding:0 14px}.find{flex-basis:calc(100% - 130px)}}
+@media(max-width:480px){.by{flex-wrap:nowrap;font-size:14px}.by select{min-width:0;flex:0 1 auto;padding:0 4px}.by label[for=sort]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.toggle{flex:none;margin-right:auto}.toggle button{padding:0 9px}.row a[data-tab]:not(.sub){font-size:13px;padding:0 2px}.row a[data-short] span{display:none}.row a[data-short]::before{content:attr(data-short)}.tools{column-gap:6px}.row button{width:32px}.row a[data-tab]:not(.sub) small{display:none}.row a.yours{padding:0 14px}.find{flex-basis:calc(100% - 118px)}}

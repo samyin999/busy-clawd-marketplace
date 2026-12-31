@@ -1,10 +1,11 @@
 // Each post that waits at eight moments, a second or so apart, so that nothing in an animation goes unseen, and as many in a
 // terminal if it is for there as well.
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 export default async ({ open, run, ask, wait }) => {
   await open('computer')
-  const all = await run(`posts_ = [...document.querySelectorAll('.card')].map(c => Number(c.querySelector('h3 a').hash.slice(1)))`)
+  // All of them, as the list only begins with so many. A part of a collection has the number of that, and which part it is.
+  const all = await run(`JSON.parse(document.getElementById('posts').textContent).map(({ n }) => n)`), names = JSON.parse(readFileSync('work/review/names.json', 'utf8'))
   for (const n of all) {
     await open('computer', { hash: `#${n}` })
     const [x, y, width, height] = await run(`(() => { const r = document.querySelector('#one .stage').getBoundingClientRect(); return [r.x, r.y, r.width - 50, r.height] })()`)
@@ -18,7 +19,7 @@ export default async ({ open, run, ask, wait }) => {
     await wait(250)
     const high = await run('document.body.scrollHeight')
     const { data } = await ask('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: 1280, height: high, scale: 1 } })
-    writeFileSync(join('work/review', `${n}.png`), Buffer.from(data, 'base64'))
-    console.log(`work/review/${n}.png`)
+    writeFileSync(join('work/review', `${names[n] ?? n}.png`), Buffer.from(data, 'base64'))
+    console.log(`work/review/${names[n] ?? n}.png`)
   }
 }

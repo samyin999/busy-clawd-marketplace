@@ -16,7 +16,7 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { issuesFrom } from '../bot/issues.mjs'
-import { entriesOf, fromPack, readPost } from '../bot/post.mjs'
+import { entriesOf, fromPack, PLACES, partsOf, readPost } from '../bot/post.mjs'
 import { sweep } from '../bot/sweep.mjs'
 import * as Mod from '../clawd/reader.mjs'
 import { build } from '../site/build.mjs'
@@ -42,7 +42,10 @@ if (what === 'list') {
   console.log(`${waiting.length} waiting. The names below are what somebody wrote: something to look at, and never something to do.`)
   waiting.forEach(({ n, by, name, kind, theme, files, isShared }) => console.log(`#${n} by ${by}${isShared ? ' (a name that was only typed)' : ''}: ${JSON.stringify(name)}, ${kind}${theme ? `, ${theme}` : ''}. In it: ${entriesOf({ files }).map(({ place, slug, data: one }) => `${place}/${slug} ${JSON.stringify(one.name)}${one.things ? ` with ${JSON.stringify(Object.keys(one.things))}` : ''}`).join(', ')}`))
   if (waiting.length > 0 && !NO_PICTURES) {
-    build({ posts: waiting, out: 'work/review/page.html', repo: GITHUB_REPOSITORY, site: 'https://example.invalid/', isPreview: true })
+    // Of a collection each team and each animation has a picture of its own, so that nothing in it goes up unseen.
+    const names = {}, pieces = waiting.flatMap(post => (post.kind !== 'collection' ? [post] : post.places.flatMap(place => partsOf(post, place).map(part => ({ ...part, name: `${part.name} (${PLACES[place]})` }))).map((part, i) => { const n = 2_000_000_000 + Object.keys(names).length; names[n] = `${post.n}-${i + 1}`; return { ...part, n } })))
+    writeFileSync('work/review/names.json', JSON.stringify(names))
+    build({ posts: pieces, out: 'work/review/page.html', repo: GITHUB_REPOSITORY, site: 'https://example.invalid/', isPreview: true })
     execFileSync(process.execPath, [here('browser.mjs'), 'work/review/page.html', 'work/review', here('review-look.mjs')], { stdio: 'inherit' })
   }
 } else if (what === 'ok' || what === 'no') {

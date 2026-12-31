@@ -61,7 +61,7 @@ ${file('style.css')}</style>
 <div id="missed" class="missed" role="status" popover="manual">Your heart didn’t get through. Try again in a moment.</div>
 <dialog id="one" aria-label="One of them"><div class="in"><button type="button" class="close" aria-label="Close">×</button><div id="one-in"></div></div></dialog>
 <dialog id="post" aria-labelledby="post-title"><div class="in"><button type="button" class="close" aria-label="Close">×</button><h2 id="post-title">Post yours</h2>
-<label id="drop"><input id="files" type="file" accept=".json" multiple><span><strong>Drag your own animation or costume here!</strong><br>or <b>choose a file</b>. <span class="fine">For a team, drop its whole folder.</span></span></label>
+<label id="drop"><input id="files" type="file" accept=".json" multiple><span><strong>Drag your own animation or costume here!</strong><br>or <b>choose a file</b>. <span class="fine">For a team or a whole collection, drop its folder or <button type="button" id="whole">choose a folder</button>.</span></span></label><input id="folder" type="file" webkitdirectory hidden aria-label="Choose a folder">
 <div class="about for"><p>Drawn for</p><span class="places" id="for" role="group" aria-label="What it was drawn for"></span></div>
 <div id="has"></div>
 <div id="result" aria-live="polite"></div>

@@ -1,6 +1,6 @@
 // Takes in what people share without an account, from the page or straight out of Claude Code. It runs at Cloudflare, like the hearts.
 //
-//   POST /         a form with a file for each costume or animation, `desktop` or `cli` by what it was drawn for, and `by`, a name for it
+//   POST /         a form with a file for each costume or animation, `desktop` or `cli` by what it was drawn for, and `by`, a name for it. A collection has a `name` too
 //                  curl -F "by=Kim" -F "desktop=@beekeeper.json" <address>. The answer is {"ok", "says", "code"}: a sentence, and the word that takes it down again
 //   POST /         a form with only `remove`, that word
 //   GET  /gone     the numbers of those that their makers took down
@@ -15,7 +15,9 @@ import { entriesOf, keyOf, PLACES, readPost, THEMES } from '../bot/post.mjs'
 export const [A_DAY, TRIES] = [10, 60]
 /** How many can wait at once, all together. Then it is somebody’s turn to look at them. */
 export const MOST_WAITING = 150
-export const MOST_BYTES = 120_000
+export const MOST_BYTES = 400_000
+/** How many letters can wait at once, as a collection may be long. */
+export const MOST_KEPT = 8_000_000
 /** Issues are counted from 1, and these from here, so that no two posts have the same number. */
 export const FIRST = 1_000_000
 const DAY = 86_400_000, FRESH = 300_000
@@ -96,13 +98,15 @@ export class Share {
     const theme = String(form.get('theme') ?? '')
     const { is, wrong } = readPost(this.Mod, { name: String(form.get('name') ?? '').slice(0, 100), ...(Object.hasOwn(THEMES, theme) && { theme }), files })
     if (wrong !== undefined) return no(422, wrong)
+    if (is.kind === 'collection' && String(form.get('name') ?? '').trim() === '') return no(422, 'These are several things that don’t all belong to one team, so together they are a collection. Send what it is called too: -F "name=Hats for winter"')
     const code = newCode(), [same, hidden] = await Promise.all([sha(keyOf(is)), sha(code)])
     // From here on nothing is waited for, so that no two can come in between.
     const [before] = this.rows('SELECT stands FROM shared WHERE same = ? AND stands != ?', same, 'gone')
     if (this.live.keys.has(same) || before?.stands === 'up') return no(409, `“${is.name}” is on the marketplace already.`)
     if (before !== undefined) return no(409, before.stands === 'waiting' ? `“${is.name}” is here already, and is waiting to be looked at.` : `“${is.name}” was looked at before, and isn’t going up.`)
     if (mine().n >= A_DAY) return no(429, `That is ${A_DAY} in a day, which is the most there may be. Please share the next one tomorrow.`)
-    if (this.rows('SELECT COUNT(*) AS n FROM shared WHERE stands = ?', 'waiting')[0].n >= MOST_WAITING) return no(503, 'There is a lot waiting to be looked at just now. Please try again tomorrow.')
+    const [{ n: waits, long }] = this.rows('SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(post)), 0) AS long FROM shared WHERE stands = ?', 'waiting')
+    if (waits >= MOST_WAITING || long >= MOST_KEPT) return no(503, 'There is a lot waiting to be looked at just now. Please try again tomorrow.')
     this.sql.exec('UPDATE given SET n = n + 1 WHERE day = ? AND whence = ?', day, whence)
     this.sql.exec('INSERT INTO shared (at, made_by, post, same, code, stands) VALUES (?, ?, ?, ?, ?, ?)', this.now(), by, JSON.stringify({ name: is.name, ...(is.theme && { theme: is.theme }), files: is.files }), same, hidden, 'waiting')
     const n = FIRST + this.rows('SELECT MAX(n) AS n FROM shared')[0].n

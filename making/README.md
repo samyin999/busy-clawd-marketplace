@@ -4,7 +4,7 @@ You don't have to draw or write code. Tell Claude what you would like, and look 
 
 ## Ask Claude
 
-In Claude Code, with busy-clawd 3.0.0 or newer:
+In Claude Code, with busy-clawd 3.0.0 or newer, or 3.3.0 for a character:
 
 > make busy-clawd a costume of a beekeeper
 
@@ -74,7 +74,7 @@ Change a number, save, and he has the new one a few seconds later. Everything el
    node tools/check.mjs balloon.json
    ```
 
-   It says what is wrong, and what could be better. For a team, give it the whole folder.
+   It says what is wrong, and what could be better. For a team or a collection, give it the whole folder.
 2. **Does it look right?** Drop it on [Post yours](https://samyin999.github.io/busy-clawd-marketplace/#post). It shows him on a light and on a dark screen, and in a costume also at his computer and asleep. Nothing is sent by that.
 3. **Is it good?** Go through [the checklist](STANDARDS.md#checklists).
 
@@ -83,5 +83,7 @@ Change a number, save, and he has the new one a few seconds later. Everything el
 On the same page, press **Share it with GitHub**, and then **Create** there: it goes up under your GitHub name. Or press **Share it without your GitHub account**, type a name, and press **Share it without GitHub**. Then keep the code you get, in case you want to take it down one day.
 
 Somebody looks at it, and usually within a day it is up.
+
+**A whole collection** goes the same way: put its costumes, teams and animations in one folder, drop that on the page, and say what it is called. [What makes a good one](STANDARDS.md#collections).
 
 Or press **Copy the prompt** there, and paste it into Claude Code with what you want to share.

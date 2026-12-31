@@ -6,6 +6,8 @@ For anything that other people will have too. How a file is written is in [FORMA
 
 - [Costumes](#costumes)
 - [Teams](#teams)
+- [Characters](#characters)
+- [Collections](#collections)
 - [Animations](#animations)
 - [For a terminal](#for-a-terminal)
 - [Names, and what is fine](#names-and-what-is-fine)
@@ -63,6 +65,27 @@ Clawd and his minis, dressed at once.
 - **Clawd is the one in charge:** the captain, the doctor, the head chef. The minis are the crew.
 - **Each mini differs from the next** in a color, a hat or a thing it holds, and all of them clearly belong together. One detail for each is enough at that size.
 - **All its files are in one folder**, and the team names each of them.
+
+## Characters
+
+Somebody else in the place of a mini, of Clawd himself, or of either. A costume goes on them, and a character is there instead: nothing of them is left, and everything it does is its own.
+
+- **As large as a mini**, which is 24 by 22 of its pixels. It is seen beside others, and at a laptop. In Clawd's place the same pictures are twice as large.
+- **In Clawd's place it needs `idle`, `working` and `finish`.** Whatever else it has nothing for, it goes on with one of those. `idle` is there all day: let it stand still for most of it, with something small now and then.
+- **Its own outline:** a light body with an edge in `k` shows on a light screen and on a dark one. Real black is fine where the style is known for it, as in Undertale, as long as enough of it is light.
+- **Count its legs.** If it types with a paw, that is one of those it has, and no longer on the ground.
+- **`done` and `failed` are told apart at a glance**, as that is what it is there for. Give it `arrives`, `message`, `clicked` and `leaves` too, or it only stands there then.
+- **`working` is calm.** It goes on for minutes, so nothing in it flashes or hops about, and it doesn't begin again every second.
+- **After somebody known, look at the real picture first**, and keep what it is known by.
+
+## Collections
+
+Any number of teams, costumes and animations that belong together, up to 100 costumes and 100 animations. In his wardrobe a collection is a folder that goes by its name, as **Basic** and **Extra** do.
+
+- **One theme for all of it**, and a name that says what it is.
+- **Everything in it has to be good.** It goes up as a whole or not at all, so leave out what you aren’t sure of.
+- **Teams first:** the marketplace shows them one after another, and he does the animations in between.
+- **One folder**, with folders in it if you like. Each team only has to name costumes that are in it too.
 
 ## Animations
 
@@ -160,7 +183,7 @@ This is for a pull request to [busy-clawd](https://github.com/samyin999/busy-cla
 
 1. The parts go into `HATS`, `CLOTHES` and `ACCESSORIES` in `hooks/costumes.ts`. An id stays for good, because people's choices are kept by it.
    Each also has a file in `costumes-desktop/Basic` or `/Extra`, under its name in small letters with `-` between the words. It is written like any other costume, and has to look the same as far as a file can.
-2. A team goes into `CREWS` in `hooks/crews.ts`, with `also` for words that people might search for. It is in the Extra pack by itself. What is in Basic is chosen in `hooks/packs.ts`.
+2. A team goes into `CREWS` in `hooks/crews.ts`, with `also` for words that people might search for. It is in the Extra collection by itself. What is in Basic is chosen in `hooks/packs.ts`.
 3. Run the tests:
 
    ```
