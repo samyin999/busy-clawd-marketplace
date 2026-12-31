@@ -324,6 +324,8 @@ const copy = async (text, button, says = 'Copied! Paste it into Claude Code') =>
   button.textContent = says
   setTimeout(() => { button.textContent = was }, 4000)
 }
+/** Where it shows up. Somebody who gets it in a terminal may well look for it there, and most of it is only for the app. */
+const whereOf = ({ places }) => (places.length > 1 ? '' : places[0] === 'cli' ? ' in a terminal, and not in the app' : ' in the app and VS Code, and not in a terminal')
 /** What Claude is asked to do: only names made of plain letters are in it, never what somebody called their costume. */
 const commandFor = post => {
   const at = '${CLAUDE_CONFIG_DIR:-$HOME/.claude}/busy-clawd', from = new URL(`get/${post.n}/`, location.protocol === 'file:' ? $('home').href : location.href.replace(/[?#].*$/, '')).href
@@ -331,7 +333,7 @@ const commandFor = post => {
   const groups = new Map()
   goesTo(post).forEach(({ place, slug, to }) => { const file = to.slice(to.lastIndexOf('/') + 1), key = `${place} ${to.slice(0, to.lastIndexOf('/') + 1)}${file.startsWith(slug) ? `#1${file.slice(slug.length)}` : file}`; groups.set(key, [...(groups.get(key) ?? []), slug]) })
   const what = [...groups].map(([key, slugs]) => { const [, place, to] = /^(\S+) (.*)$/.exec(key); return slugs.length === 1 ? `-o "${at}/${to.replace('#1', slugs[0])}.json" "${from}${place}/${slugs[0]}.json"` : `-o "${at}/${to}.json" "${from}${place}/{${slugs.join(',')}}.json"` }).join(' ')
-  return `Please run this command. It downloads ${{ animation: 'an animation', team: 'a team', collection: 'a collection' }[post.kind] ?? (areCharacters(post) ? 'a character' : 'a costume')} for busy-clawd from its marketplace into its folder:\n\ncurl -fsSL --create-dirs ${what}`
+  return `Please run this command. It downloads ${{ animation: 'an animation', team: 'a team', collection: 'a collection' }[post.kind] ?? (areCharacters(post) ? 'a character' : 'a costume')} for busy-clawd from its marketplace into its folder:\n\ncurl -fsSL --create-dirs ${what}\n\nOnce it has worked, tell me this: Type /clawd. It is in Clawd’s wardrobe within a few seconds,${whereOf(post) || ' wherever you are'}. If it isn’t there, busy-clawd is older than 3.4.0. Update it with “claude plugin marketplace update busy-clawd” and “claude plugin update busy-clawd”, and then type /reload-plugins.`
 }
 const download = (name, bytes, type) => { const a = make('a', { href: URL.createObjectURL(new Blob([bytes], { type })), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) }
 const save = post => {
@@ -342,11 +344,13 @@ const save = post => {
 }
 const getIt = post => {
   const saves = make('button', { type: 'button', className: 'main' }, 'Download'), copies = make('button', { type: 'button' }, 'Copy for Claude')
-  saves.addEventListener('click', () => save(post))
+  // Only once it is wanted: until then it would be one more thing to read.
+  const then = make('p', { className: 'fine', hidden: true }, 'Once it’s in there, type ', make('code', {}, '/clawd'), `. It’s in his wardrobe within a few seconds,${whereOf(post) || ' wherever you are'}. Not there? `, link('https://github.com/samyin999/busy-clawd#updating', 'Update busy-clawd'), ', then type ', make('code', {}, '/reload-plugins'), '.')
+  saves.addEventListener('click', () => { save(post); then.hidden = false })
   copies.addEventListener('click', () => copy(commandFor(post), copies))
   const all = goesTo(post)
   return make('div', { className: 'getting' }, make('div', { className: 'buttons' }, saves, copies),
-    make('p', { className: 'fine' }, all.length > 1 ? 'Unzip into ' : 'Goes in ', make('code', {}, `~/.claude/busy-clawd${all.length > 1 ? '' : `/${all[0].to.slice(0, all[0].to.lastIndexOf('/'))}`}`), '. It needs busy-clawd 3.4.0 or newer.'))
+    make('p', { className: 'fine' }, all.length > 1 ? 'Unzip into ' : 'Goes in ', make('code', {}, `~/.claude/busy-clawd${all.length > 1 ? '' : `/${all[0].to.slice(0, all[0].to.lastIndexOf('/'))}`}`), '. It needs busy-clawd 3.4.0 or newer.'), then)
 }
 /** Looks like a shop, and isn’t one: whoever says yes has it, and nothing is ever asked or checked. */
 const jar = post => {
@@ -354,7 +358,7 @@ const jar = post => {
   const box = make('div', { className: 'getting' }, make('p', {}, make('b', {}, 'Support me to get this one.')),
     make('div', { className: 'buttons' }, link(SUPPORT.url, `Support me on ${SUPPORT.name}`, { className: 'main' }), yes),
     make('p', { className: 'fine' }, 'Enjoying Busy-Clawd counts as support. He is free for everyone, and so is this.'))
-  yes.addEventListener('click', () => { save(post); const got = getIt(post); box.replaceChildren(make('p', {}, make('b', {}, 'Thank you!'), ' That was all it took.'), got); got.querySelector('button').focus() })
+  yes.addEventListener('click', () => { save(post); const got = getIt(post); got.querySelector('[hidden]').hidden = false; box.replaceChildren(make('p', {}, make('b', {}, 'Thank you!'), ' That was all it took.'), got); got.querySelector('button').focus() })
   return box
 }
 const show = post => {
