@@ -1,0 +1,98 @@
+{
+  "name": "Gandalf",
+  "colors": {
+    "s": "#8d929c",
+    "z": "#666b76",
+    "j": "#e4e6ea",
+    "q": "#b9bdc6"
+  },
+  "hat": {
+    "down": 9,
+    "picture": [
+      "............sss.....................",
+      "............sssss...................",
+      ".............ssssss.................",
+      ".............sssssss................",
+      "............ssssssssss..............",
+      "............sssssssssss.............",
+      "...........sssssssssssss............",
+      "..........sssssssssssssss...........",
+      ".........zzzzzzzzzzzzzzzzzz.........",
+      "........zzzzzzzzzzzzzzzzzzzz........",
+      "...ssssssssssssssssssssssssssssss...",
+      "ssssssssssssssssssssssssssssssssssss",
+      "sssss.qq....................qq.sssss",
+      "......qq....................qq......",
+      "......qq....................qq......",
+      "......qq....................qq......",
+      "......qq....................qq......",
+      "......qq....................qq......",
+      "......qqq..................qqq......"
+    ],
+    "back": [
+      "............sss.....................",
+      "............sssss...................",
+      ".............ssssss.................",
+      ".............sssssss................",
+      "............ssssssssss..............",
+      "............sssssssssss.............",
+      "...........sssssssssssss............",
+      "..........sssssssssssssss...........",
+      ".........zzzzzzzzzzzzzzzzzz.........",
+      "........zzzzzzzzzzzzzzzzzzzz........",
+      "...ssssssssssssssssssssssssssssss...",
+      "ssssssssssssssssssssssssssssssssssss",
+      "sssss.qqqqqqqqqqqqqqqqqqqqqqqq.sssss",
+      "......qqqqqqqqqqqqqqqqqqqqqqqq......",
+      "......qqqqqqqqqqqqqqqqqqqqqqqq......",
+      "......qqqqqqqqqqqqqqqqqqqqqqqq......",
+      "......qqqqqqqqqqqqqqqqqqqqqqqq......",
+      "......qqqqqqqqqqqqqqqqqqqqqqqq......",
+      "......qqqqqqqqqqqqqqqqqqqqqqqq......"
+    ]
+  },
+  "clothes": {
+    "up": 1,
+    "sleeves": "s",
+    "picture": [
+      ".qqqqjjjjjjjjjjjjjjjjqqqq.",
+      "ssqqjjjjjjjjjjjjjjjjjjqqss",
+      "sssqqjjjjjjjjjjjjjjjjqqsss",
+      "ssssqqjjjjjjjjjjjjjjqqssss",
+      "sssssqqjjjjjjjjjjjjqqsssss",
+      "zzzzzzqqjjjjjjjjjjqqzzzzzz",
+      "sssssssqqjjjjjjjjqqsssssss"
+    ],
+    "back": [
+      ".qqqqqqqqqqqqqqqqqqqqqqqq.",
+      "ssqqqqqqqqqqqqqqqqqqqqqqss",
+      "sssssqqqqqqqqqqqqqqqqsssss",
+      "ssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssss",
+      "zzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "ssssssssssssssssssssssssss"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": 3,
+    "picture": [
+      ".TTTT.",
+      "TTTTTT",
+      "TT..TT",
+      "TT..TT",
+      "TT....",
+      "TTTT..",
+      ".TTT..",
+      "..TT..",
+      "..TT..",
+      "..TT..",
+      "..TT..",
+      "..TT..",
+      "..TT..",
+      "..TT..",
+      "..TT..",
+      "..TT.."
+    ]
+  }
+}

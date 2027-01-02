@@ -1,0 +1,92 @@
+{
+  "name": "Saruman",
+  "colors": {
+    "s": "#9aa0b0",
+    "z": "#a9afbf",
+    "j": "#f4f2ec"
+  },
+  "hat": {
+    "down": 15,
+    "picture": [
+      "......wwwwwwwsswwwwwww......",
+      "...wwwwwwwwwwsswwwwwwwwww...",
+      "..wwwwwwwwwwwsswwwwwwwwwww..",
+      ".wwwwwwwwwwwssswwwwwwwwwwww.",
+      "wwwwwwwww..........wwwwwwwww",
+      "wwwwww.kkkk......kkkk.wwwwww",
+      "wwsww..................wwsww",
+      "wwss....................ssww",
+      "wwss....................ssww",
+      "wwss....................ssww",
+      "wwss....................ssww",
+      "wwss....................ssww",
+      "wwss....jjjjjjjjjjjj....ssww",
+      "wwss....................ssww",
+      "wwss....................ssww",
+      "wwss....................ssww",
+      "wwss....................ssww",
+      ".www....................www."
+    ],
+    "back": [
+      "......wwwwwwwsswwwwwww......",
+      "...wwwwwwwwwwsswwwwwwwwww...",
+      "..wwwwwwwwwwwsswwwwwwwwwww..",
+      ".wwwwwwwwwwwwwwwwwwwwwwwwww.",
+      ".wwwwwwwwwwwwwwwwwwwwwwwwww.",
+      ".wwwwwwwwwwwwwwwwwwwwwwwwww.",
+      "wwwwwwsswwwwwwwwwwwwsswwwwww",
+      "wwwwwwsswwwwwwwwwwwwsswwwwww",
+      "wwwwwwsswwwwwwwwwwwwsswwwwww",
+      "wwwwwwsswwwwwwwwwwwwsswwwwww",
+      "wwwwwwsswwwwwwwwwwwwsswwwwww",
+      "wwwwwwsswwwwwwwwwwwwsswwwwww",
+      "wwwwwwsswwwwwwwwwwwwsswwwwww",
+      "wwwwwwsswwwwwwwwwwwwsswwwwww",
+      "wwwwwwsswwwwwwwwwwwwsswwwwww",
+      "wwwwwwsswwwwwwwwwwwwsswwwwww",
+      "wwwwwwsswwwwwwwwwwwwsswwwwww",
+      ".wwwwwsswwwwwwwwwwwwsswwwww."
+    ]
+  },
+  "clothes": {
+    "sleeves": "z",
+    "picture": [
+      "zzzzzzjjjjxxxxxxjjjjzzzzzz",
+      "zzzzzzjjjjjjjjjjjjjjzzzzzz",
+      "zzzzzzjjjjjjjjjjjjjjzzzzzz",
+      "zzzzzzzjjjjjjjjjjjjzzzzzzz",
+      "zzzzzzzzjjjjjjjjjjzzzzzzzz",
+      "zzzzzzzzzzjjjjjjzzzzzzzzzz"
+    ],
+    "back": [
+      "zzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzzzz"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": 2,
+    "picture": [
+      "kk....kk",
+      "kk.pp.kk",
+      "kkppppkk",
+      "kkppppkk",
+      ".kkppkk.",
+      "..kkkk..",
+      "...kk...",
+      "...kk...",
+      "...kk...",
+      "...kk...",
+      "...kk...",
+      "...kk...",
+      "...kk...",
+      "...kk...",
+      "...kk...",
+      "...kk..."
+    ]
+  }
+}

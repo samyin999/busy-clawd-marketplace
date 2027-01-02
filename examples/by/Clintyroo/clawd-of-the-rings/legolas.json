@@ -1,0 +1,94 @@
+{
+  "name": "Legolas",
+  "colors": {
+    "s": "#9fd46a",
+    "z": "#6fa045",
+    "j": "#f3e2a4",
+    "q": "#d2ae58",
+    "c": "#c9bd98"
+  },
+  "hat": {
+    "down": 14,
+    "picture": [
+      "...........jjjjj....jjjjj...........",
+      ".........jjjjjjjqqqqjjjjjjj.........",
+      ".......jjjjjjjjjqqqqjjjjjjjjj.......",
+      "......jjjjjjjjjjqqqqjjjjjjjjjj......",
+      ".....jjjjjjjjjjj....jjjjjjjjjjj.....",
+      "xx...jjjjjjjj..........jjjjjjjj...xx",
+      "xxxx.jjjjj................jjjjj.xxxx",
+      ".xxxxjjj....................jjjxxxx.",
+      ".xxxxjjj....................jjjxxxx.",
+      "..xxxjjj....................jjjxxx..",
+      "....qjjj....................jjjq....",
+      "....qjjj....................jjjq....",
+      "....qjjj....................jjjq....",
+      "....qjjj....................jjjq....",
+      "....qjjj....................jjjq....",
+      "....qjj......................jjq....",
+      "....qjj......................jjq....",
+      ".....qj......................jq....."
+    ],
+    "back": [
+      "...........jjjjj....jjjjj...........",
+      ".........jjjjjjjjjjjjjjjjjj.........",
+      ".......jjjjjjjjjjjjjjjjjjjjjj.......",
+      "......jjjjjjjjjjjjjjjjjjjjjjjj......",
+      ".....jjjjjjjjjjjjjjjjjjjjjjjjjj.....",
+      "xx...jjjjjjjjjjjjjjjjjjjjjjjjjj...xx",
+      "xxxx.jjjjjjjjjjjjjjjjjjjjjjjjjj.xxxx",
+      ".xxxxjjjjjjjjjjjjjjjjjjjjjjjjjjxxxx.",
+      ".xxxxjjjjjjjjjjjjjjjjjjjjjjjjjjxxxx.",
+      "..xxxjjjjjjjjjjjjjjjjjjjjjjjjjjxxx..",
+      "....qjjjjjjjjjjjjjjjjjjjjjjjjjjq....",
+      "....qjjjjjjjjjjjjjjjjjjjjjjjjjjq....",
+      "....qjjjjjjjjjjjjjjjjjjjjjjjjjjq....",
+      "....qjjjjjjjjjjjjjjjjjjjjjjjjjjq....",
+      "....qjjjjjjjjjjjjjjjjjjjjjjjjjjq....",
+      "......qjjjjjjjjjjjjjjjjjjjjjjq......",
+      "........qjjjjjjjjjjjjjjjjjjq........",
+      "...........qjjjjjjjjjjjjq..........."
+    ]
+  },
+  "clothes": {
+    "sleeves": "s",
+    "picture": [
+      "sssssssssssssssssssTTTTTss",
+      "ssssssssssssssssTTTTTTssss",
+      "sssssssssssssTTTTTTsssssss",
+      "ssssssssssTTTTTTssssssssss",
+      "sssssssTTTTTTsssssssssssss",
+      "zzzzzzzzzzzzzzzzzzzzzzzzzz"
+    ],
+    "back": [
+      "ssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssss",
+      "zzzzzzzzzzzzzzzzzzzzzzzzzz"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": 1,
+    "picture": [
+      "....TTT...",
+      "...TTTT...",
+      "..TTTcc...",
+      "..TT.cc...",
+      ".TTT.cc...",
+      ".TT..cc...",
+      ".TT..cc...",
+      "TTT..cc...",
+      "TTT..cc...",
+      ".TT..cc...",
+      ".TT..cc...",
+      ".TTT.cc...",
+      "..TT.cc...",
+      "..TTTcc...",
+      "...TTTT...",
+      "....TTT..."
+    ]
+  }
+}

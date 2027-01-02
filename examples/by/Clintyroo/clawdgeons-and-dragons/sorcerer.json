@@ -1,0 +1,62 @@
+{
+  "name": "Sorcerer",
+  "hat": {
+    "down": 2,
+    "picture": [
+      "............oo............",
+      "...........oooo...........",
+      "..........oorroo..........",
+      "oo.......oorrrroo.......oo",
+      "oo......oorrrrrroo......oo",
+      "ooooooooooorrrrooooooooooo",
+      "oooooooooooorroooooooooooo"
+    ]
+  },
+  "clothes": {
+    "up": 5,
+    "sleeves": "r",
+    "picture": [
+      "oorr......................rroo",
+      "oorr......................rroo",
+      "oorr......................rroo",
+      "oorr......................rroo",
+      "oorr......................rroo",
+      "rrrrrrroooooooooooooooorrrrrrr",
+      "rrrrrrroooooooooooooooorrrrrrr",
+      "rrrrrrrrrrrrroooorrrrrrrrrrrrr",
+      "rrrrrrrrrrrrroooorrrrrrrrrrrrr",
+      "rrrrrrrrrrrrroooorrrrrrrrrrrrr",
+      "rrrrrrrrrrrrroooorrrrrrrrrrrrr"
+    ],
+    "back": [
+      "oooooooooooooooooooooooooooooo",
+      "oooooooooooooooooooooooooooooo",
+      "oorrrrrrrrrrrrrrrrrrrrrrrrrroo",
+      "oorrrrrrrrrrrrrrrrrrrrrrrrrroo",
+      "oorrrrrrrrrrrrrrrrrrrrrrrrrroo",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": 2,
+    "picture": [
+      "...a....",
+      "...aa...",
+      "..aaa..a",
+      "a.aaaaaa",
+      "aaaYYaaa",
+      "aaYYYYaa",
+      "aYYYYYYa",
+      "aYYwwYYa",
+      "aYYwwYYa",
+      ".aYwwYa.",
+      "..aaaa.."
+    ]
+  }
+}

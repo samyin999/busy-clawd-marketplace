@@ -1,0 +1,72 @@
+{
+  "name": "Balrog",
+  "colors": {
+    "D": "#7a2a22",
+    "H": "#a08a7c",
+    "S": "#6b4a52"
+  },
+  "hat": {
+    "down": 11,
+    "picture": [
+      "HH..............aaaa..............HH",
+      "HH..............aaaa..............HH",
+      "HH........aa....aaaa....aa........HH",
+      "HH........aa....aaaa....aa........HH",
+      "HHHH......aaaaaaaYYaaaaaaa......HHHH",
+      "HHHH......aaaaaaaYYaaaaaaa......HHHH",
+      "HHHH.....aaaYYaaYYYYaaYYaaa.....HHHH",
+      ".HHHHHH..aaaYYaaYYYYaaYYaaa..HHHHHH.",
+      "...HHHHHaaYYYYYYYYYYYYYYYYaaHHHHH...",
+      ".....DDDDDDDDDDDDDDDDDDDDDDDDDD.....",
+      ".....DDDDDDDDDDDDDDDDDDDDDDDDDD.....",
+      ".....DDDDDDDDDDDDDDDDDDDDDDDDDD.....",
+      ".....DDDDDDDDDDDDDDDDDDDDDDDDDD.....",
+      ".....DDD.....DDDDDDDDDD.....DDD.....",
+      ".....DDD........DDDD........DDD.....",
+      ".....DDD....................DDD.....",
+      ".....DDD....................DDD.....",
+      ".....DDD....................DDD.....",
+      ".....DDD....................DDD.....",
+      ".....DDDDDDDDDDDDDDDDDDDDDDDDDD.....",
+      ".....DDDDDDDDDDDDDDDDDDDDDDDDDD....."
+    ]
+  },
+  "clothes": {
+    "sleeves": "D",
+    "picture": [
+      "DDDDDDDDDDDYYDDDDDDDDDDD",
+      "DDDDDDDDDDDYYDDDDDDDDDDD",
+      "DDDDaaaDDDDYYDDDDaaaDDDD",
+      "DDDDaaaDDDDaaDDDDaaaDDDD",
+      "DDDDDDDDDDDaaDDDDDDDDDDD",
+      "DDDDDDDDDDDaaDDDDDDDDDDD"
+    ],
+    "back": [
+      "DDDDDDDDDDDYYDDDDDDDDDDD",
+      "DDDDDDDDDDDYYDDDDDDDDDDD",
+      "DDDDaaaDDDDYYDDDDaaaDDDD",
+      "DDDDaaaDDDDaaDDDDaaaDDDD",
+      "DDDDDDDDDDDaaDDDDDDDDDDD",
+      "DDDDDDDDDDDaaDDDDDDDDDDD"
+    ]
+  },
+  "accessory": {
+    "on": "back",
+    "down": -3,
+    "picture": [
+      "aaa......",
+      "aaa......",
+      "SSSaaa...",
+      "SSSaaa...",
+      "SSSSSSaaa",
+      "SSSSSSaaa",
+      "SSSSSSSSS",
+      "SSSSSSSSS",
+      "SSSSSSSSS",
+      "SSSSSSSSS",
+      "SS.SS.SSS",
+      "SS.SS.SSS",
+      "SS.SS.SSS"
+    ]
+  }
+}

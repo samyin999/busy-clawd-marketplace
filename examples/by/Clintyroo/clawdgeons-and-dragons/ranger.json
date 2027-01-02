@@ -1,0 +1,54 @@
+{
+  "name": "Ranger",
+  "colors": {
+    "s": "#3f8f4a",
+    "z": "#2c6b38",
+    "c": "#d8cba6"
+  },
+  "hat": {
+    "down": 2,
+    "picture": [
+      "......................rr........",
+      "....................rrrr........",
+      "..................rrrrr.........",
+      "........ssssss...rrrrr..........",
+      "......ssssssssssrrrr............",
+      ".....sssssssssssrrsss...........",
+      "....sssssssssssssssssss.........",
+      "....sssssssssssssssssssss.......",
+      "..zzzzzzzzzzzzzzzzzzzzzzzzzz....",
+      "..zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    ]
+  },
+  "clothes": {
+    "sleeves": "s",
+    "picture": [
+      "sTTTssssssssssssssssssss",
+      "ssTTTTssssssssssssssssss",
+      "ssssTTTTTsssssssssssssss",
+      "ssssssssTTTTTsssssssssss",
+      "TTTTTTTTTTTooooTTTTTTTTT",
+      "ssssssssssssssssssssssss"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "....TTT...",
+      "...TTTT...",
+      ".TTT.cc...",
+      ".TT..cc...",
+      "TTT..cc...",
+      "TT...cc...",
+      "TT...cc...",
+      "TT...cc...",
+      "TT...cc...",
+      "TT...cc...",
+      "TTT..cc...",
+      ".TT..cc...",
+      ".TTT.cc...",
+      "...TTTT...",
+      "....TTT..."
+    ]
+  }
+}

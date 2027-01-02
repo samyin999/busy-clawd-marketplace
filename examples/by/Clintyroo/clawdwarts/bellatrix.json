@@ -1,0 +1,56 @@
+{
+  "name": "Bellatrix",
+  "colors": {
+    "s": "#3b3547",
+    "z": "#8a6fb0"
+  },
+  "hat": {
+    "down": 11,
+    "picture": [
+      "....ssssss....ssssssss....ssssss....",
+      "....ssssss....ssssssss....ssssss....",
+      "..ssssssssssssssssssssssssssssssss..",
+      "..sssszzssssssssszzsssssssszzsssss..",
+      "..sssszzssssssssszzsssssssszzsssss..",
+      "ssssssssssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssssssssssss",
+      "sszzsssssssszzsssssssszzsssssssszzss",
+      "sszzsssssssszzsssssssszzsssssssszzss",
+      "ssssssss....................ssssssss",
+      "ssssssss....................ssssssss",
+      "sszzssss....................sssszzss",
+      "sszzssss....................sssszzss",
+      "ssssssss....................ssssssss",
+      "ssssssss....................ssssssss",
+      "..ssssss....................ssssss..",
+      "..ssss........................ssss.."
+    ]
+  },
+  "clothes": {
+    "sleeves": "k",
+    "picture": [
+      "kkkkkkkkzzzzzzzzkkkkkkkk",
+      "kkkkkkkkzzzppzzzkkkkkkkk",
+      "kkkkkkkkzzzzzzzzkkkkkkkk",
+      "kkkkkkkkzzzppzzzkkkkkkkk",
+      "kkkkkkkkzzzzzzzzkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": 2,
+    "picture": [
+      "zz....",
+      "zz....",
+      ".TT...",
+      ".TT...",
+      "..TT..",
+      "..TT..",
+      ".TT...",
+      ".TT...",
+      "..TT..",
+      "..TT.."
+    ]
+  }
+}

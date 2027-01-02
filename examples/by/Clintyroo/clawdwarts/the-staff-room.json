@@ -1,0 +1,15 @@
+{
+  "name": "The Staff Room",
+  "team": {
+    "him": "dumbledore",
+    "minis": [
+      "mcgonagall",
+      "snape",
+      "hagrid",
+      "seeker",
+      {
+        "hat": "sorting-hat"
+      }
+    ]
+  }
+}

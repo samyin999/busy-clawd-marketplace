@@ -1,0 +1,57 @@
+{
+  "name": "McGonagall",
+  "colors": {
+    "j": "#1fa368",
+    "z": "#0f5e3c",
+    "s": "#e6f1ee"
+  },
+  "hat": {
+    "down": 2,
+    "picture": [
+      "................kk................",
+      "................kk................",
+      "...............kkkk...............",
+      "...............kkkk...............",
+      "..............kkkkkk..............",
+      ".............kkkkkkkk.............",
+      "............kkkkkkkkkk............",
+      "...........kkkkkkkkkkkk...........",
+      "..........jjjjjjjjjjjjjj..........",
+      ".........jjjjjjjjjjjjjjjj.........",
+      "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+      ".kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk."
+    ]
+  },
+  "clothes": {
+    "sleeves": "j",
+    "picture": [
+      "zrrzzrrzzrrzzrrzzrrzzrrzzr",
+      "zrrzzrrzzrrzzrrzzrrzzrrzzr",
+      "jjjjrzzrrzzrrzzrrzzrrzjjjj",
+      "jjjjrzzrrzzrrzzrrzzrrzjjjj",
+      "jjjjjjjjzrrzzrrzzrjjjjjjjj",
+      "jjjjjjjjjjjjjjjjjjjjjjjjjj"
+    ],
+    "back": [
+      "zrrzzrrzzrrzzrrzzrrzzrrzzr",
+      "zrrzzrrzzrrzzrrzzrrzzrrzzr",
+      "jjjjrzzrrzzrrzzrrzzrrzjjjj",
+      "jjjjrzzrrzzrrzzrrzzrrzjjjj",
+      "jjjjjjjjzrrzzrrzzrjjjjjjjj",
+      "jjjjjjjjjjjjjjjjjjjjjjjjjj"
+    ]
+  },
+  "accessory": {
+    "on": "eyes",
+    "down": 0,
+    "picture": [
+      "kkkkkkkk......kkkkkkkk",
+      "kssssssk......kssssssk",
+      "kssssssk......kssssssk",
+      "ksssssskkkkkkkkssssssk",
+      "kssssssk......kssssssk",
+      "kssssssk......kssssssk",
+      "kkkkkkkk......kkkkkkkk"
+    ]
+  }
+}

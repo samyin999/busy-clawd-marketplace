@@ -1,0 +1,67 @@
+{
+  "name": "Sam",
+  "colors": {
+    "s": "#c79a5e",
+    "z": "#7d5230",
+    "H": "#e0b04e",
+    "j": "#c08c30",
+    "P": "#59616e",
+    "q": "#7f8896"
+  },
+  "hat": {
+    "down": 6,
+    "picture": [
+      "....HHHHHH..HHHHHH..HHHH....",
+      "..HHHHHHHHHHHHHHHHHHHHHHHH..",
+      "..HHHHjjHHHHHHHHHHHHjjHHHH..",
+      "..HHHHjjHHHHHHHHHHHHjjHHHH..",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHjjHHHHHHHjjHHHHHHHHjjHHHH",
+      "HHHjjHHHHHHHjjHHHHHHHHjjHHHH",
+      "HHHHHHH.HHHH....HHHH.HHHHHHH",
+      "HHHH.....HH......HH.....HHHH",
+      "HHHH....................HHHH",
+      ".HH......................HH."
+    ]
+  },
+  "clothes": {
+    "sleeves": "s",
+    "picture": [
+      "sssssszzzzzzzzzzzzssssss",
+      "sssssszzzzzoozzzzzssssss",
+      "sssssszzzzzoozzzzzssssss",
+      "sssssszzzzzzzzzzzzssssss",
+      "sssssszzzzzoozzzzzssssss",
+      "sssssszzzzzoozzzzzssssss"
+    ],
+    "back": [
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "..PPPPPP..",
+      ".PPPPPPPP.",
+      "PPwwwwPPPP",
+      "PPwwwwwwPP",
+      "PPwwYYwwPP",
+      "PPwwYYwwPP",
+      ".PPwwwwPP.",
+      "..PPPPPP..",
+      "....qq....",
+      "....qq....",
+      "....qq....",
+      "....qq....",
+      "....qq....",
+      "....qq....",
+      "....qq....",
+      "....qq...."
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Neville",
+  "colors": {
+    "s": "#6a4c38",
+    "j": "#c79a2b",
+    "z": "#9aa0a8",
+    "q": "#4f9a3a"
+  },
+  "hat": {
+    "down": 4,
+    "picture": [
+      "....ssssss..ssssssss....",
+      "..ssssssssssssssssssss..",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssss..ssssssssssssss",
+      "ssssss......ssssssssssss",
+      "ss....................ss"
+    ]
+  },
+  "clothes": {
+    "sleeves": "j",
+    "picture": [
+      "zzzzzzrrrrjjjjrrrrzzzzzz",
+      "zzzzzzzzrrrjjrrrzzzzzzzz",
+      "zzzzzzzzzzrrrrzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzz",
+      "jjjjjjjjjjjjjjjjjjjjjjjj",
+      "jjjjjjjjjjjjjjjjjjjjjjjj"
+    ],
+    "back": [
+      "zzzzzzzzzzzzzzzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzz",
+      "jjjjjjjjjjjjjjjjjjjjjjjj",
+      "jjjjjjjjjjjjjjjjjjjjjjjj"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "YYq..qYY",
+      "Yiq..qiY",
+      "qqqqqqqq",
+      "qqqqqqqq",
+      "dddddddd",
+      "qLLLLLLq",
+      "qqLLLLqq",
+      "qq....qq"
+    ]
+  }
+}

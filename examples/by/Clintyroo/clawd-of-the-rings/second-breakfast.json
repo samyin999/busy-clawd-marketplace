@@ -1,0 +1,13 @@
+{
+  "name": "Second Breakfast",
+  "team": {
+    "him": "pippin",
+    "minis": [
+      "merry",
+      "frodo",
+      "sam",
+      "boromir",
+      "aragorn"
+    ]
+  }
+}

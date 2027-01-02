@@ -1,0 +1,61 @@
+{
+  "name": "Monk",
+  "colors": {
+    "s": "#f5a81c",
+    "j": "#8e2436",
+    "W": "#a8743f"
+  },
+  "hat": {
+    "down": 8,
+    "picture": [
+      "....................................",
+      "......jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+      "......jjjjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+      "..............................jj....",
+      "..............................jjj...",
+      "...............................jjj..",
+      "................................jjj.",
+      ".................................jj."
+    ]
+  },
+  "clothes": {
+    "sleeves": "s",
+    "picture": [
+      "ssssssssxxxxxxxxssssssss",
+      "ssssssssssxxxxssssssssss",
+      "ssssssssssssssssssssssss",
+      "jjjjjjjjjjjjjjjjjjjjjjjj",
+      "jjjjjjjjjjjjjjjjjjjjjjjj",
+      "ssssssssssssssssssssssss"
+    ],
+    "back": [
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "jjjjjjjjjjjjjjjjjjjjjjjj",
+      "jjjjjjjjjjjjjjjjjjjjjjjj",
+      "ssssssssssssssssssssssss"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "WWW",
+      "WWW",
+      "WWW",
+      "WWW",
+      "WWW",
+      "WWW",
+      "WWW",
+      "WWW",
+      "WWW",
+      "WWW",
+      "WWW",
+      "WWW",
+      "WWW",
+      "WWW",
+      "WWW",
+      "WWW"
+    ]
+  }
+}

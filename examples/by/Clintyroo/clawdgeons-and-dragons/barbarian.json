@@ -1,0 +1,60 @@
+{
+  "name": "Barbarian",
+  "hat": {
+    "down": 3,
+    "picture": [
+      ".hh..............................hh.",
+      "hhh..............................hhh",
+      "hhhh............................hhhh",
+      "hhhhh.........yyyyyyyy.........hhhhh",
+      ".hhhhhh....yyyyyyyyyyyyyy....hhhhhh.",
+      "..hhhhhhhyyyyyyyyyyyyyyyyyyhhhhhhh..",
+      "...hhhhhhyyyyyyyyyyyyyyyyyyhhhhhh...",
+      ".....hhhyyyyyyyyyyyyyyyyyyyyhhh.....",
+      ".....TTTTTTTTTTTTTTTTTTTTTTTTTT.....",
+      ".....TTTTTTTTTTTTTTTTTTTTTTTTTT.....",
+      "......TT..TTT..TTTTTT..TTT..TT......"
+    ]
+  },
+  "clothes": {
+    "sleeves": "",
+    "picture": [
+      "tttttttttttxxxxxxxxxxxxx",
+      "TTtTTTtTTTTttxxxxxxxxxxx",
+      "TTTTTTTTTTTTTttxxxxxxxxx",
+      "TTTTTTTTTTTTTTTTttxxxxxx",
+      "ddddddddddoooodddddddddd",
+      "TTttTTttTTttTTttTTttTTtt"
+    ],
+    "back": [
+      "xxxxxxxxxxxxxttttttttttt",
+      "xxxxxxxxxxxttTTTTtTTTtTT",
+      "xxxxxxxxxttTTTTTTTTTTTTT",
+      "xxxxxxttTTTTTTTTTTTTTTTT",
+      "dddddddddddddddddddddddd",
+      "TTttTTttTTttTTttTTttTTtt"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": 8,
+    "picture": [
+      "ll.TT.ll..",
+      "lllTTlll..",
+      "lllTTlll..",
+      "lllTTlll..",
+      "lllTTlll..",
+      "lllTTlll..",
+      "ll.TT.ll..",
+      "...TT.....",
+      "...TT.....",
+      "...TT.....",
+      "...TT.....",
+      "...TT.....",
+      "...TT.....",
+      "...TT.....",
+      "...TT.....",
+      "...TT....."
+    ]
+  }
+}

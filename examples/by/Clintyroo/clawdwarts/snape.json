@@ -1,0 +1,88 @@
+{
+  "name": "Snape",
+  "colors": {
+    "z": "#5f4d82",
+    "q": "#434454",
+    "j": "#a6cbbf",
+    "g": "#3fbf5f"
+  },
+  "hat": {
+    "down": 12,
+    "eyes": [
+      2,
+      21,
+      3,
+      8
+    ],
+    "picture": [
+      ".....kkkkkkkkkKKkkkkkkkkk.....",
+      "...kkkkkkkkkkkKKkkkkkkkkkkk...",
+      "..kkkkkkkkkkkkKKkkkkkkkkkkkk..",
+      "..kkkkkkkkkkkkkkkkkkkkkkkkkk..",
+      "..kkkkkkkkkkk....kkkkkkkkkkk..",
+      "..kkkkk................kkkkk..",
+      "..kkk....................kkk..",
+      "..kkk....................kkk..",
+      "..kkk....................kkk..",
+      "..kkk....................kkk..",
+      "..kkk....................kkk..",
+      ".kkkk....................kkkk.",
+      ".kkkk....................kkkk.",
+      ".kkkk....................kkkk."
+    ],
+    "back": [
+      ".....kkkkkkkkkkkkkkkkkkkk.....",
+      "...kkkkkkkkkkkkkkkkkkkkkkkk...",
+      "..kkkkkkkkkkkkkkkkkkkkkkkkkk..",
+      "..kkkkkkkkkkkkkkkkkkkkkkkkkk..",
+      "..kkkkkkkkkkkkkkkkkkkkkkkkkk..",
+      "..kkkkkkkkkkkkkkkkkkkkkkkkkk..",
+      "..kkkkkkkkkkkkkkkkkkkkkkkkkk..",
+      "..kkkkkkkkkkkkkkkkkkkkkkkkkk..",
+      "..kkkkkkkkkkkkkkkkkkkkkkkkkk..",
+      "..kkkkkkkkkkkkkkkkkkkkkkkkkk..",
+      "..kkkkkkkkkkkkkkkkkkkkkkkkkk..",
+      ".kkkkkkkkkkkkkkkkkkkkkkkkkkkk.",
+      ".kkkkkkkkkkkkkkkkkkkkkkkkkkkk.",
+      ".kkkkkkkkkkkkkkkkkkkkkkkkkkkk."
+    ]
+  },
+  "clothes": {
+    "up": 1,
+    "sleeves": "k",
+    "picture": [
+      ".......zzzzz......zzzzz.......",
+      "zzzzzzzzzzzqqqppqqqzzzzzzzzzzz",
+      "zzzzzzqqqqqqqqqqqqqqqqqqzzzzzz",
+      "zzzzzzqqqqqqqqppqqqqqqqqzzzzzz",
+      "zzzzzzqqqqqqqqqqqqqqqqqqzzzzzz",
+      "zzzzzzqqqqqqqqppqqqqqqqqzzzzzz",
+      "zzzzzzqqqqqqqqqqqqqqqqqqzzzzzz"
+    ],
+    "back": [
+      "..............................",
+      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": 1,
+    "picture": [
+      "..TTTT..",
+      "..TTTT..",
+      "...jj...",
+      "...jj...",
+      "..jjjj..",
+      ".jggggj.",
+      "jggggggj",
+      "jggggggj",
+      "jggggggj",
+      ".jjjjjj."
+    ]
+  }
+}

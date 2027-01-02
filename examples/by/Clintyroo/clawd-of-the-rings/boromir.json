@@ -1,0 +1,70 @@
+{
+  "name": "Boromir",
+  "colors": {
+    "s": "#a07a42",
+    "z": "#7d5c2e",
+    "j": "#efe4c8",
+    "q": "#aab4c0"
+  },
+  "hat": {
+    "down": 13,
+    "picture": [
+      "........ssssszzsssss........",
+      ".....sssssssszzssssssss.....",
+      "...sssssssssszzssssssssss...",
+      "..ssssssssssszzsssssssssss..",
+      ".sssssssssss....sssssssssss.",
+      ".ssssssss..........ssssssss.",
+      "ssssss................ssssss",
+      "sssss..................sssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "sssss..................sssss",
+      "sssss..................sssss",
+      "ssss....................ssss"
+    ]
+  },
+  "clothes": {
+    "sleeves": "R",
+    "picture": [
+      "RRRRRooKKKKKKKKKKooRRRRR",
+      "RRRRRRooKKKKKKKKooRRRRRR",
+      "RRRRRRRoooKKKKoooRRRRRRR",
+      "RRRRRRRRRooooooRRRRRRRRR",
+      "ddddddddddoooodddddddddd",
+      "RRRRRRRRRRRooRRRRRRRRRRR"
+    ],
+    "back": [
+      "RRRRRRooooooooooooRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRR",
+      "RRRRRRRRRRRRRRRRRRRRRRRR",
+      "dddddddddddddddddddddddd",
+      "RRRRRRRRRRRRRRRRRRRRRRRR"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": 3,
+    "picture": [
+      ".qqqqqq...",
+      "qqddddqq..",
+      "qqqqqqqq..",
+      ".jjjjjjj..",
+      "..jjjjjjj.",
+      "...jjjjjj.",
+      "...oooooo.",
+      "....jjjjj.",
+      "....jjjjj.",
+      "...jjjjj..",
+      "..jjjjj...",
+      ".jjjj.....",
+      "qqqq......",
+      "qq........"
+    ]
+  }
+}

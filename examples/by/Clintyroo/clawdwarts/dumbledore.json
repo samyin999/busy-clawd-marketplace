@@ -1,0 +1,97 @@
+{
+  "name": "Dumbledore",
+  "colors": {
+    "s": "#c2c8d6",
+    "v": "#8a4fc4",
+    "z": "#4a4660",
+    "j": "#e9f5ff"
+  },
+  "hat": {
+    "down": 10,
+    "eyes": [
+      2,
+      21,
+      2,
+      8
+    ],
+    "picture": [
+      ".......vvvv...................",
+      ".......vvvvvv.................",
+      "........vvvvvvv...............",
+      ".........vvwwvvvv.............",
+      ".........vvwwvvvvv............",
+      ".........vvvvvvvwwvv..........",
+      "........vvwwvvvvwwvvv.........",
+      ".......vvvwwvvvvvvvvvvv.......",
+      "......ssssssssssssssssss......",
+      "......ssssssssssssssssss......",
+      "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      ".ssss....................ssss.",
+      ".ssss....................ssss.",
+      ".ssss....................ssss.",
+      ".ssss....................ssss.",
+      ".ssss....................ssss.",
+      ".ssss....................ssss.",
+      ".ssss....................ssss.",
+      "..sss....................sss.."
+    ],
+    "back": [
+      ".......vvvv...................",
+      ".......vvvvvv.................",
+      "........vvvvvvv...............",
+      ".........vvwwvvvv.............",
+      ".........vvwwvvvvv............",
+      ".........vvvvvvvwwvv..........",
+      "........vvwwvvvvwwvvv.........",
+      ".......vvvwwvvvvvvvvvvv.......",
+      "......ssssssssssssssssss......",
+      "......ssssssssssssssssss......",
+      "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      ".ssssssssssssssssssssssssssss.",
+      ".ssssssssssssssssssssssssssss.",
+      ".ssssssssssssssssssssssssssss.",
+      ".ssssssssssssssssssssssssssss.",
+      ".ssssssssssssssssssssssssssss.",
+      ".ssssssssssssssssssssssssssss.",
+      ".ssssssssssssssssssssssssssss.",
+      "...ssssssssssssssssssssssss..."
+    ]
+  },
+  "clothes": {
+    "up": 2,
+    "sleeves": "v",
+    "picture": [
+      "..........ssssss..........",
+      "......ssssssssssssss......",
+      "vvvvvvssssssssssssssvvvvvv",
+      "vvvvvvvssssssssssssvvvvvvv",
+      "vvvvvvvssssssssssssvvvvvvv",
+      "vvvvvvvvssssssssssvvvvvvvv",
+      "vvvvvvvvssssssssssvvvvvvvv",
+      "vvvvvvvvvssssssssvvvvvvvvv"
+    ],
+    "back": [
+      "..........................",
+      "..........................",
+      "vvvvssssssssssssssssssvvvv",
+      "vvvvvvssssssssssssssvvvvvv",
+      "vvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "vvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "vvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "vvvvvvvvvvvvvvvvvvvvvvvvvv"
+    ]
+  },
+  "accessory": {
+    "on": "eyes",
+    "down": 1,
+    "picture": [
+      "zzzzzzzzzzzzzzzzzzzzzz",
+      "zjjjjjjz......zjjjjjjz",
+      "zjjjjjjz......zjjjjjjz",
+      ".zjjjjz........zjjjjz.",
+      "..zzzz..........zzzz.."
+    ]
+  }
+}

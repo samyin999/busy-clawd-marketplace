@@ -1,0 +1,72 @@
+{
+  "name": "Draco",
+  "colors": {
+    "s": "#f0e8c8",
+    "z": "#b3a272",
+    "q": "#1f9150",
+    "j": "#6cc644"
+  },
+  "hat": {
+    "down": 7,
+    "picture": [
+      "........sszzsszzss........",
+      ".....sssszzsssszzssss.....",
+      "...ssszzssszsszssszzsss...",
+      "..ssszzssszzsszzssszzsss..",
+      ".ssszzsssszzsszzsssszzsss.",
+      "ssszzssssszzsszzssssszzsss",
+      "ssssssssssssssssssssssssss",
+      "ssss....ssssssssss....ssss",
+      "sss.......ssssss.......sss",
+      "sss....................sss",
+      "ss......................ss"
+    ],
+    "back": [
+      "........sszzsszzss........",
+      ".....sssszzsssszzssss.....",
+      "...ssszzssszsszssszzsss...",
+      "..ssszzssszzsszzssszzsss..",
+      ".ssszzsssszzsszzsssszzsss.",
+      "ssszzssssszzsszzssssszzsss",
+      "ssszzssssszzsszzssssszzsss",
+      "ssszzssssszzsszzssssszzsss",
+      "ssszzssssszzsszzssssszzsss",
+      "ssssssssssssssssssssssssss",
+      ".ssssssssssssssssssssssss."
+    ]
+  },
+  "clothes": {
+    "sleeves": "k",
+    "picture": [
+      "qqqqqlllqqqqqqqqlllqqqqq",
+      "qqqqqlllqqqqqqqqlllqqqqq",
+      "kkkkqqqqqkkkkkkkkkkkkkkk",
+      "kkkklllllkkkkkkkkkkkkkkk",
+      "kkkkqqqqqkkkkkkkkkkkkkkk",
+      "kkkkqqqqqkkkkkkkkkkkkkkk"
+    ],
+    "back": [
+      "qqqqqlllqqqqqqqqlllqqqqq",
+      "qqqqqlllqqqqqqqqlllqqqqq",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": 3,
+    "picture": [
+      "...TTqq.",
+      "...TTqq.",
+      ".jjTTjj.",
+      "jjjjjjjj",
+      "jjwjjjjj",
+      "jjwjjjjj",
+      "jjjjjjjj",
+      ".jjjjjj.",
+      "..jjjj.."
+    ]
+  }
+}

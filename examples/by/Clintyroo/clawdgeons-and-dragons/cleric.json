@@ -1,0 +1,69 @@
+{
+  "name": "Cleric",
+  "colors": {
+    "s": "#9cc8f2",
+    "z": "#5f97d3"
+  },
+  "hat": {
+    "down": 10,
+    "picture": [
+      ".............oo.............",
+      ".............oo.............",
+      "........oo........oo........",
+      "........oo..oooo..oo........",
+      "...........oooooo...........",
+      "..........oohhhhoo..........",
+      "....sssoosoohhhhoosoosss....",
+      "..sssssoosoohhhhoosoosssss..",
+      ".sssssssssoohhhhoosssssssss.",
+      ".ssssssssssoooooossssssssss.",
+      ".sssssssssssoooosssssssssss.",
+      ".oooooooooooooooooooooooooo.",
+      ".oooooooooooooooooooooooooo.",
+      ".sss....................sss.",
+      ".sss....................sss.",
+      ".sss....................sss.",
+      ".sss....................sss.",
+      ".sss....................sss.",
+      ".sss....................sss.",
+      ".sss....................sss."
+    ]
+  },
+  "clothes": {
+    "sleeves": "s",
+    "picture": [
+      "zzzzzzzzzzoooozzzzzzzzzz",
+      "sszzzzzzzzoooozzzzzzzzss",
+      "sssssszzzzoooozzzzssssss",
+      "ssssssssssoooossssssssss",
+      "ssssssssssoooossssssssss",
+      "ssssssssssoooossssssssss"
+    ],
+    "back": [
+      "zzzzzzzzzzzzzzzzzzzzzzzz",
+      "sszzzzzzzzzzzzzzzzzzzzss",
+      "sssssszzzzzzzzzzzzssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "...oo...",
+      ".llllll.",
+      "llllllll",
+      "oooooooo",
+      "llllllll",
+      ".llllll.",
+      "...oo...",
+      "...TT...",
+      "...TT...",
+      "...TT...",
+      "...TT...",
+      "...TT...",
+      "...oo..."
+    ]
+  }
+}

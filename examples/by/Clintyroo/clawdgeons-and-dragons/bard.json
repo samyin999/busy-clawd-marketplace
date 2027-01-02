@@ -1,0 +1,62 @@
+{
+  "name": "Bard",
+  "colors": {
+    "s": "#d93a9a",
+    "z": "#a3236f",
+    "j": "#e9bf6f"
+  },
+  "hat": {
+    "down": 2,
+    "picture": [
+      "............................YYYY..",
+      "..........................YYYYYYY.",
+      "..........ssssssss......YYYYYYYYYY",
+      "......ssssssssssssss...YYYYYY.YYYY",
+      "....sssssssssssssssss.YYYYYY...YY.",
+      "....ssssssssssssssssssYYYYY.......",
+      "....ssssssssssssssssssYYYY........",
+      "....ssssssssssssssssssYYY.........",
+      "....ssszzzzzzzzzzzzzzzzYYzzzzz....",
+      "....zzzzzzzzzzzzzzzzzzzzzzzzzz...."
+    ]
+  },
+  "clothes": {
+    "sleeves": "Y",
+    "picture": [
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "ssssYYYYYYYYYYYYYYYYssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssYYYYssssssssss",
+      "ssssssssssYYYYssssssssss",
+      "ssssssssssssssssssssssss"
+    ],
+    "back": [
+      "YYYYYYYYYYYYYYYYYYYYYYYY",
+      "ssssYYYYYYYYYYYYYYYYssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "..TTTT....",
+      "..TTTT....",
+      "..TTTT....",
+      "...TT.....",
+      "...TT.....",
+      "...TT.....",
+      "...TT.....",
+      "..jTTj....",
+      ".jjTTjj...",
+      ".jjddjj...",
+      "jjddddjj..",
+      "jjjddjjj..",
+      "jjjjjjjj..",
+      ".jTTTTj...",
+      "..jjjj...."
+    ]
+  }
+}

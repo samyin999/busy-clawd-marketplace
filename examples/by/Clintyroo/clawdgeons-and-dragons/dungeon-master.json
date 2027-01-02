@@ -1,0 +1,78 @@
+{
+  "name": "Dungeon Master",
+  "colors": {
+    "s": "#fff1b8"
+  },
+  "hat": {
+    "down": 10,
+    "picture": [
+      ".............kkkkk............",
+      "............kkkkkkk...........",
+      "...........kkkkkkkkk..........",
+      "..........kkkkkkkkkkk.........",
+      "........kkkkkkkkkkkkkk........",
+      "......kkkkkkkkkkkkkkkkkk......",
+      "....kkkkkkkkkkkkkkkkkkkkkk....",
+      "...kkkkkkkkkkkkkkkkkkkkkkkk...",
+      "..kkkkkkRRRRRRRRRRRRRRkkkkkk..",
+      ".kkkkRRRRRRRRRRRRRRRRRRRRkkkk.",
+      ".kkRRRRRRRRRRRRRRRRRRRRRRRRkk.",
+      ".kkRRRRRRRRRRRRRRRRRRRRRRRRkk.",
+      ".kkRR....................RRkk.",
+      ".kkRR....................RRkk.",
+      ".kkRR....................RRkk.",
+      ".kkRR....................RRkk.",
+      "kkkRR....................RRkkk",
+      "kkkRR....................RRkkk",
+      "kkkRRRRRRRRRRRRRRRRRRRRRRRRkkk"
+    ],
+    "back": [
+      ".............kkkkk............",
+      "............kkkkkkk...........",
+      "...........kkkkkkkkk..........",
+      "..........kkkkkkkkkkk.........",
+      "........kkkkkkkkkkkkkk........",
+      "......kkkkkkkkkkkkkkkkkk......",
+      "....kkkkkkkkkkkkkkkkkkkkkk....",
+      "...kkkkkkkkkkkkkkkkkkkkkkkk...",
+      "..kkkkkkkkkkkkkkkkkkkkkkkkkk..",
+      ".kkkkkkkkkkkkkkkkkkkkkkkkkkkk.",
+      ".kkkkkkkkkkkkkkkkkkkkkkkkkkkk.",
+      ".kkkkkkkkkkkkkkkkkkkkkkkkkkkk.",
+      ".kkkkkkkkkkkkkkkkkkkkkkkkkkkk.",
+      ".kkkkkkkkkkkkkkkkkkkkkkkkkkkk.",
+      ".kkkkkkkkkkkkkkkkkkkkkkkkkkkk.",
+      ".kkkkkkkkkkkkkkkkkkkkkkkkkkkk.",
+      "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+    ]
+  },
+  "clothes": {
+    "sleeves": "k",
+    "picture": [
+      "kkkkkkRRRRRRRRRRRRRRRRkkkkkk",
+      "kkkkkkRRRRRRRRRRRRRRRRkkkkkk",
+      "kkkkkkkkkkRRkkkkRRkkkkkkkkkk",
+      "kkkkkkkkkkRRkkkkRRkkkkkkkkkk",
+      "kkkkkkkkkkRRkkkkRRkkkkkkkkkk",
+      "kkkkkkkkkkRRkkkkRRkkkkkkkkkk"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": 3,
+    "picture": [
+      "...oo...",
+      ".oooooo.",
+      "ooossooo",
+      "OoossooO",
+      "OossssoO",
+      "OossssoO",
+      "OssssssO",
+      "OOOOOOOO",
+      ".OOOOOO.",
+      "...OO..."
+    ]
+  }
+}

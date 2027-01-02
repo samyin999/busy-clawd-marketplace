@@ -1,0 +1,51 @@
+{
+  "name": "Harry",
+  "hat": {
+    "down": 5,
+    "picture": [
+      "......kk........kk........",
+      "......kkkk..kk..kkkk..kk..",
+      "..kk..kkkkkkkkkkkkkkkkkk..",
+      "..kkkkkkkkkkkkkkkkkkkkkk..",
+      ".kkkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkkk.",
+      "kkkkkkkkkk...YYY.kkkkkkkkk",
+      "kk..........YYY.........kk",
+      "k..........YYYY..........k",
+      ".............YY...........",
+      "............YY............"
+    ]
+  },
+  "clothes": {
+    "sleeves": "k",
+    "picture": [
+      "rrrroorrrroorrrroorrrroo",
+      "rrrroorrrroorrrroorrrroo",
+      "rrrroorrrroorrrroorrrroo",
+      "kkkkkkkkkkkkkkkrrrrkkkkk",
+      "kkkkkkkkkkkkkkkooookkkkk",
+      "kkkkkkkkkkkkkkkrrrrkkkkk"
+    ],
+    "back": [
+      "rrrroorrrroorrrroorrrroo",
+      "rrrroorrrroorrrroorrrroo",
+      "rrrroorrrroorrrroorrrroo",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
+    ]
+  },
+  "accessory": {
+    "on": "eyes",
+    "picture": [
+      "..kkkk..........kkkk..",
+      ".kkkkkk........kkkkkk.",
+      "kkwwwwkk......kkwwwwkk",
+      "kkwwwwkkkkkkkkkkwwwwkk",
+      "kkwwwwkkkkkkkkkkwwwwkk",
+      "kkwwwwkk......kkwwwwkk",
+      ".kkkkkk........kkkkkk.",
+      "..kkkk..........kkkk.."
+    ]
+  }
+}

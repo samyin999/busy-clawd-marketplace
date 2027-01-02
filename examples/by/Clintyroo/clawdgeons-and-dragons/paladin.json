@@ -1,0 +1,55 @@
+{
+  "name": "Paladin",
+  "hat": {
+    "down": 10,
+    "picture": [
+      ".ww..............................ww.",
+      ".wwww..........................wwww.",
+      ".wwwwww.........oooo.........wwwwww.",
+      "..wwwwww......oooooooo......wwwwww..",
+      "..wwwwww...oooooooooooooo...wwwwww..",
+      "...wwwww.oooooooooooooooooo.wwwww...",
+      "....wwwwoooooooooooooooooooowwww....",
+      ".....wwooooooooooooooooooooooww.....",
+      ".....oooooooooooooooooooooooooo.....",
+      ".....oooooooooooooooooooooooooo.....",
+      ".....OOOOOOOOOOOOOOOOOOOOOOOOOO.....",
+      ".....ooo....................ooo.....",
+      ".....ooo....................ooo.....",
+      ".....ooo....................ooo.....",
+      ".....ooo....................ooo.....",
+      ".....ooo....................ooo.....",
+      ".....ooo....................ooo.....",
+      ".....ooo....................ooo....."
+    ]
+  },
+  "clothes": {
+    "sleeves": "l",
+    "picture": [
+      "llllwwwwwwoooowwwwwwllll",
+      "lllowwwwwoooooowwwwwolll",
+      "lllowwwoooooooooowwwolll",
+      "lllowwwoooooooooowwwolll",
+      "lllowwwwwoooooowwwwwolll",
+      "lllowwwwwwoooowwwwwwolll"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": 8,
+    "picture": [
+      "oooooooo..",
+      "oooooooo..",
+      "oowwwwoo..",
+      "oowwwwoo..",
+      "oowwwwoo..",
+      "oowwwwoo..",
+      "oowwwwoo..",
+      "oowwwwoo..",
+      "ooowwooo..",
+      ".oooooo...",
+      "..oooo....",
+      "...oo....."
+    ]
+  }
+}

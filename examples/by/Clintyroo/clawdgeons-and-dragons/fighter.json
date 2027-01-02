@@ -1,0 +1,61 @@
+{
+  "name": "Fighter",
+  "colors": {
+    "s": "#9cc3e0"
+  },
+  "hat": {
+    "down": 10,
+    "picture": [
+      "........rrrrrrrrrr........",
+      "......rrrrrrrrrrrrrr......",
+      "......rrrrrrrrrrrrrrrr....",
+      "........rrrrrrrrrrrrrrr...",
+      "...........rrrr..rrrrrr...",
+      ".......llllrrrrllll.rrrr..",
+      ".....llllllllllllllll.rrr.",
+      "...llllllllllllllllllll.r.",
+      "..llllllllllllllllllllll..",
+      ".llllllllllllllllllllllll.",
+      "llllllllllllllllllllllllll",
+      "yyyyyyyyyyyyyyyyyyyyyyyyyy",
+      "lll.........yy.........lll",
+      "lll.........yy.........lll",
+      "lll.........yy.........lll",
+      "lll.........yy.........lll",
+      "lll....................lll",
+      "lll....................lll",
+      "lll....................lll"
+    ]
+  },
+  "clothes": {
+    "sleeves": "l",
+    "picture": [
+      "llllyyyyyyyyyyyyyyyyllll",
+      "llllllllllllllllllllllll",
+      "yyllllllllllllllllllllyy",
+      "yyllllllllllllllllllllyy",
+      "rrrrrrrrrroooorrrrrrrrrr",
+      "yyyyllllyyyyyyyyllllyyyy"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "...ss.....",
+      "..ssss....",
+      "..ssss....",
+      "..ssss....",
+      "..ssss....",
+      "..ssss....",
+      "..ssss....",
+      "..ssss....",
+      "..ssss....",
+      "..ssss....",
+      "oooooooo..",
+      "oooooooo..",
+      "...TT.....",
+      "...TT.....",
+      "..oooo...."
+    ]
+  }
+}

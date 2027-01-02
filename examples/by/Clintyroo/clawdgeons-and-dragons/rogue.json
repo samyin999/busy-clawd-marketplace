@@ -1,0 +1,79 @@
+{
+  "name": "Rogue",
+  "colors": {
+    "s": "#5b6173",
+    "z": "#3d4252",
+    "j": "#1fa79b"
+  },
+  "hat": {
+    "down": 11,
+    "picture": [
+      "................sssss.......",
+      ".............ssssssss.......",
+      "...........ssssssssss.......",
+      ".........ssssssssssss.......",
+      ".......sssssssssssssss......",
+      ".....ssssssssssssssssss.....",
+      "...ssssssssssssssssssssss...",
+      ".ssssssssssssssssssssssssss.",
+      "ssssssssssssssssssssssssssss",
+      "sssszzzzzzzzzzzzzzzzzzzzssss",
+      "sssszzzzzzzzzzzzzzzzzzzzssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssjjjjjjjjjjjjjjjjjjjjjjjjss",
+      "ssjjjjjjjjjjjjjjjjjjjjjjjjss"
+    ],
+    "back": [
+      "................sssss.......",
+      ".............ssssssss.......",
+      "...........ssssssssss.......",
+      ".........ssssssssssss.......",
+      ".......sssssssssssssss......",
+      ".....ssssssssssssssssss.....",
+      "...ssssssssssssssssssssss...",
+      ".ssssssssssssssssssssssssss.",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssjjjjjjjjjjjjjjjjjjjjjjjjss",
+      "ssjjjjjjjjjjjjjjjjjjjjjjjjss"
+    ]
+  },
+  "clothes": {
+    "sleeves": "s",
+    "picture": [
+      "jjjjjjjjjjjjjjjjjjjjjjjj",
+      "zzzzzzzzzzzzzzzjjjjzzzzz",
+      "zzzzzzzzzzzzzzzjjjjzzzzz",
+      "tttttttttoooooottttttttt",
+      "tttttttttoooooottttttttt",
+      "zzzzzzzzzzzzzzzzzzzzzzzz"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "..ll......",
+      "..ll......",
+      ".llll.....",
+      ".llll.....",
+      ".llll.....",
+      ".llll.....",
+      "oooooo....",
+      "oooooo....",
+      "..dd......",
+      "..dd......"
+    ]
+  }
+}

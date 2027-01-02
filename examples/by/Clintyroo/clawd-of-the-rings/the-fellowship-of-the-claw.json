@@ -1,0 +1,13 @@
+{
+  "name": "The Fellowship of the Claw",
+  "team": {
+    "him": "gandalf",
+    "minis": [
+      "frodo",
+      "sam",
+      "aragorn",
+      "legolas",
+      "gimli"
+    ]
+  }
+}

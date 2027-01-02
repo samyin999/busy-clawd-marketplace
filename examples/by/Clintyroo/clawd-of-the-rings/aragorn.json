@@ -1,0 +1,92 @@
+{
+  "name": "Aragorn",
+  "colors": {
+    "s": "#3f6b4a",
+    "z": "#2f5139",
+    "j": "#65452f",
+    "q": "#8a6440",
+    "c": "#aebacb",
+    "y": "#7d8794"
+  },
+  "hat": {
+    "down": 13,
+    "picture": [
+      ".........jjjjjjjjjj.........",
+      ".....jjjjjjjjjjjjjjjjj......",
+      "...jjjjjjjjjjjjjjjjjjjjj....",
+      "..jjjjjjjjjjjjjjjjjjjjjjjj..",
+      ".jjjjjjjjj..jjjjjjjjjjjjjj..",
+      ".jjjjjjj......jjjjjjjjjjjjj.",
+      ".jjjjj...........jjjjjjjjjj.",
+      ".jjj....................jjj.",
+      ".jjj....................jjj.",
+      "jjjj....................jjj.",
+      "jjjj....................jjjj",
+      "jjjj....................jjjj",
+      "jjjj....................jjjj",
+      "jjjjjjjjj..........jjjjjjjjj",
+      "jjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+      "jjj...jjjjjjjjjjjjjjjj...jjj",
+      ".j.......................jj."
+    ],
+    "back": [
+      "......jjjjjjjjjj............",
+      "......jjjjjjjjjjjjjjjjj.....",
+      "....jjjjjjjjjjjjjjjjjjjjj...",
+      "..jjjjjjjjjjjjjjjjjjjjjjjj..",
+      "..jjjjjjjjjjjjjjjjjjjjjjjjj.",
+      ".jjjjjjjjjjjjjjjjjjjjjjjjjj.",
+      ".jjjjjjjjjjjjjjjjjjjjjjjjjj.",
+      ".jjjjjjjjjjjjjjjjjjjjjjjjjj.",
+      ".jjjjjjjjjjjjjjjjjjjjjjjjjj.",
+      "jjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+      "jjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+      "jjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+      "jjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+      "jjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+      "jjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+      "jjj.jjjjj..jjjjjj..jjjjj.jjj",
+      ".j...jjj....jjjj....jjj..jj."
+    ]
+  },
+  "clothes": {
+    "sleeves": "s",
+    "picture": [
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      ".sssssssssssccccsssssssssss.",
+      "ssssssssssqqqqqqqqssssssssss",
+      "sssssssssjjjjjjjjjjsssssssss",
+      "zzsssssssqqqqqqqqqqssssssszz"
+    ],
+    "back": [
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "zzsszzsszzsszzzzsszzsszzsszz"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "...cc...",
+      "..cccc..",
+      "..cccc..",
+      "..cccc..",
+      "..cccc..",
+      "..cccc..",
+      "..cccc..",
+      "..cccc..",
+      "..cccc..",
+      "..cccc..",
+      "..cccc..",
+      "yyyyyyyy",
+      "yyyyyyyy",
+      "...yy...",
+      "...yy...",
+      "..yyyy.."
+    ]
+  }
+}

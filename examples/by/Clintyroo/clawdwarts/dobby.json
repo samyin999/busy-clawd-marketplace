@@ -1,0 +1,91 @@
+{
+  "name": "Dobby",
+  "colors": {
+    "1": "#8a4fc0",
+    "s": "#c9a578",
+    "z": "#96704a",
+    "j": "#e2a08c",
+    "q": "#dcefa8",
+    "B": "#ddd6c2",
+    "D": "#a99f86"
+  },
+  "hat": {
+    "down": 11,
+    "eyes": [
+      1,
+      22,
+      2,
+      9
+    ],
+    "picture": [
+      "..........ssssssssssssssss..........",
+      "..........ssssssssssssssss..........",
+      "......ssssssssssssssssssssssss......",
+      "......ssssssssssssssssssssssss......",
+      "...ssssssssssssssssssssssssssssss...",
+      "ssssssssssssssssssssssssssssssssssss",
+      "ssjjjjsqqqqqqqqssssssqqqqqqqqsjjjjss",
+      "ssjjjjsqqqqqqqqssssssqqqqqqqqsjjjjss",
+      "ssjjjjsqqqqqqqqssssssqqqqqqqqsjjjjss",
+      "..ssjjsqqqqqqqqsszzssqqqqqqqqsjjss..",
+      "..ssjjsqqqqqqqqsszzssqqqqqqqqsjjss..",
+      "......sqqqqqqqqsszzssqqqqqqqqs......",
+      "......sqqqqqqqqsszzssqqqqqqqqs......",
+      "......ssssssssssssssssssssssss......",
+      "......ssssssssssssssssssssssss......"
+    ],
+    "back": [
+      "..........ssssssssssssssss..........",
+      "..........ssssssssssssssss..........",
+      "......ssssssssssssssssssssssss......",
+      "......ssssssssssssssssssssssss......",
+      "...ssssssssssssssssssssssssssssss...",
+      "ssssssssssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssssssssssss",
+      "..ssssssssssssssssssssssssssssssss..",
+      "..ssssssssssssssssssssssssssssssss..",
+      "......ssssssssssssssssssssssss......",
+      "......ssssssssssssssssssssssss......",
+      "......ssssssssssssssssssssssss......",
+      "......ssssssssssssssssssssssss......"
+    ]
+  },
+  "clothes": {
+    "sleeves": "s",
+    "picture": [
+      "BBBBBssssssssssssBBBBBBB",
+      "BBBBBBBssssssssBBBBBBBBB",
+      "BBBBBBBBBBBBBBBBBBBDDDBB",
+      "BBBDDDBBBBBBBBBBBBBDDDBB",
+      "BBBDDDBBBBBBDDBBBBBBBBBB",
+      "BBBBBBBBBBBBDDBBBBBBBBBB"
+    ],
+    "back": [
+      "BBBBBBBBBBBBBBBBBBBBBBBB",
+      "BBBBBBBBBBBBBBBBBBBBBBBB",
+      "BBBBBBBBBBBBBBBBBBBBBBBB",
+      "BBBBBBDDDBBBBBBBBBBBBBBB",
+      "BBBBBBDDDBBBBBBBBDDBBBBB",
+      "BBBBBBBBBBBBBBBBBDDBBBBB"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": 8,
+    "picture": [
+      ".YYYY...",
+      ".YYYY...",
+      ".1111...",
+      ".1111...",
+      ".1111...",
+      ".1111...",
+      ".11111..",
+      ".111111.",
+      ".1111YYY",
+      ".1111YYY",
+      "..111YY."
+    ]
+  }
+}

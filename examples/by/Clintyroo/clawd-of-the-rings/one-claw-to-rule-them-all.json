@@ -1,0 +1,13 @@
+{
+  "name": "One Claw to Rule Them All",
+  "team": {
+    "him": "sauron",
+    "minis": [
+      "ringwraith",
+      "saruman",
+      "gollum",
+      "orc",
+      "balrog"
+    ]
+  }
+}

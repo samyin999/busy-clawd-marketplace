@@ -1,0 +1,52 @@
+{
+  "name": "Ron",
+  "colors": {
+    "s": "#b8330e",
+    "j": "#8c2238",
+    "z": "#b8465c",
+    "m": "#a39a94"
+  },
+  "hat": {
+    "down": 4,
+    "picture": [
+      "..............ssss........",
+      "............ssssss........",
+      "....ssssssssssssss........",
+      "..ssssssssssssssssssss....",
+      ".ssssssssssssssssssssssss.",
+      "ssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssss",
+      "ssssssssssssssssss..ssssss",
+      "ssssssssssssss........ssss",
+      "sss....................sss"
+    ]
+  },
+  "clothes": {
+    "sleeves": "j",
+    "picture": [
+      "jjjjzzzzzzzzzzzzzzzzjjjj",
+      "jjjjzzzzzzzzzzzzzzzzjjjj",
+      "jjjjjjjjjjjjjjjjjjjjjjjj",
+      "jzzjjzzjjzzjjzzjjzzjjzzj",
+      "jjzzjjzzjjzzjjzzjjzzjjzz",
+      "jjjjjjjjjjjjjjjjjjjjjjjj"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      ".mmm.mmm",
+      ".mcm.mcm",
+      ".mmmmmmm",
+      "..mmmmm.",
+      "..immim.",
+      "..mmmmm.",
+      "...mccm.",
+      "cc.mmmm.",
+      "c.mmmmmm",
+      "c.mmmmmm",
+      "cccmmmmm",
+      "..mm..mm"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "Wizard",
+  "hat": {
+    "down": 2,
+    "picture": [
+      "...................uuuu...........",
+      ".................uuuuuu...........",
+      "...............uuYYuuu............",
+      "..............uuuYYuu.............",
+      ".............uuuuuuuu.............",
+      "............uuYuuuuYYu............",
+      "...........uuYYYuuuYYuu...........",
+      "..........uuuuYuuuuuuuuu..........",
+      ".........oooooooooooooooo.........",
+      "........oooooooooooooooooo........",
+      "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      ".uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu."
+    ]
+  },
+  "clothes": {
+    "sleeves": "u",
+    "picture": [
+      "uuuuYYuuuuuuuuuuuuuuYYuuuu",
+      "uuuuYYuuuuuuuuuuuuuuYYuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "oooooooooooooooooooooooooo",
+      "oooooooooooooooooooooooooo",
+      "uuuuuuuuuuuuuuuuuuuuuuuuuu"
+    ],
+    "back": [
+      "uuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "uuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "oooooooooooooooooooooooooo",
+      "oooooooooooooooooooooooooo",
+      "uuuuuuuuuuuuuuuuuuuuuuuuuu"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": 3,
+    "picture": [
+      "..ff..",
+      ".ffff.",
+      "ffwwff",
+      "ffwwff",
+      "TffffT",
+      "TTTTTT",
+      "..TT..",
+      "..TT..",
+      "..TT..",
+      "..TT..",
+      "..TT..",
+      "..TT..",
+      "..TT..",
+      "..TT..",
+      "..TT..",
+      "..TT.."
+    ]
+  }
+}

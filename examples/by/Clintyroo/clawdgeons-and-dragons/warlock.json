@@ -1,0 +1,56 @@
+{
+  "name": "Warlock",
+  "colors": {
+    "s": "#45c65a"
+  },
+  "hat": {
+    "down": 10,
+    "picture": [
+      "hh................................hh",
+      "hhh..............................hhh",
+      "hhh..............................hhh",
+      "hhhh............................hhhh",
+      ".hhhhh........................hhhhh.",
+      ".hhhhhh..vvvvvvvvvvvvvvvvvv..hhhhhh.",
+      "..hhhhhvvvvvvvvvvvvvvvvvvvvvvhhhhh..",
+      "....hhhvvvvvvvvvvvvvvvvvvvvvvhhh....",
+      "....vvvvvvvvvvvvvvvvvvvvvvvvvvvv....",
+      "....vvssssssssssvvvvssssssssssvv....",
+      "....vvss.......ssssss.......ssvv....",
+      "....vvss.........ss.........ssvv....",
+      "....vvss....................ssvv....",
+      "....vvss....................ssvv....",
+      "....vvss....................ssvv....",
+      "....vvss....................ssvv....",
+      "....vvssssssssssssssssssssssssvv...."
+    ]
+  },
+  "clothes": {
+    "sleeves": "V",
+    "picture": [
+      "vvvvVVVVVVVssssVVVVVVVvvvv",
+      "vvvvVVVVVVVssssVVVVVVVvvvv",
+      "vvvvVVVVVVVssssVVVVVVVvvvv",
+      "vvvvVVVVVVVssssVVVVVVVvvvv",
+      "vvvvVVVVVVVssssVVVVVVVvvvv",
+      "vvvvVVVVVVVssssVVVVVVVvvvv"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": 4,
+    "picture": [
+      "kkkkkkkk",
+      "kkkkkkkk",
+      "kkkLLkkk",
+      "kkLLLLkk",
+      "kLLwwLLk",
+      "kLLwwLLk",
+      "kkLLLLkk",
+      "kkkLLkkk",
+      "kkkkkkkk",
+      "wwwwwwww",
+      "kkkkkkkk"
+    ]
+  }
+}

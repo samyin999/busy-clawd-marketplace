@@ -1,0 +1,60 @@
+{
+  "name": "Pippin",
+  "colors": {
+    "s": "#4a78b8",
+    "H": "#96402a",
+    "j": "#b85c3e",
+    "W": "#efe3c2",
+    "z": "#4c9a62"
+  },
+  "hat": {
+    "down": 6,
+    "picture": [
+      "......HHHH.......HHHH.......",
+      "......HHHH.......HHHH.......",
+      "..HHHHHHjjHHHHHHHHHjjHHHHH..",
+      "..HHHHHHjjHHHHHHHHHjjHHHHH..",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHjjHHHHHHHHjjHHHHHHHHjjHHH",
+      "HHHjjHHHHHHHHjjHHHHHHHHjjHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHH..HHHHHHHHHH....HHHHHH",
+      "HHHH......HHHHHH........HHHH",
+      "..HH.......HHHH.........HH.."
+    ]
+  },
+  "clothes": {
+    "sleeves": "s",
+    "picture": [
+      "WWWzzzWWWzzzWWWzzzWWWzzz",
+      "WWWzzzWWWzzzWWWzzzWWWzzz",
+      "ssssssssssssssWWWWWsssss",
+      "sssssssssssssszzzzzsssss",
+      "sssssssssssssszzzzzsssss",
+      "ssssssssssssssWWWWWsssss"
+    ],
+    "back": [
+      "WWWzzzWWWzzzWWWzzzWWWzzz",
+      "WWWzzzWWWzzzWWWzzzWWWzzz",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "....GG..",
+      "...TGG..",
+      ".rrTrrr.",
+      "rrrrrrrr",
+      "rrrrrrrr",
+      "rrrrrrrr",
+      ".rrrrrr.",
+      "..rrrr.."
+    ]
+  }
+}

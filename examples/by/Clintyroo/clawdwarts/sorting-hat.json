@@ -1,0 +1,41 @@
+{
+  "name": "Sorting Hat",
+  "colors": {
+    "s": "#9c6a3e",
+    "d": "#3d2110",
+    "t": "#c39258"
+  },
+  "hat": {
+    "down": 3,
+    "picture": [
+      "....................sssssss.......",
+      "..................sttttsssssss....",
+      "................sssttttssssssss...",
+      "...............ssssttttss...sss...",
+      ".............sssssssssss..........",
+      "............ddsssssssdds..........",
+      "..........ssddddsssdddds..........",
+      ".........sssssddsssddssss.........",
+      "........ssssssssssssssssss........",
+      ".......ssssddddddddddddssss.......",
+      "ssss.sssssddddddddddddddsssss..sss",
+      "ssssssssssssssssssssssssssssssssss",
+      "..sssssssssssssssssssssssssssssss."
+    ],
+    "back": [
+      "....................sssssss.......",
+      "..................ssssssssssss....",
+      "................sssssssssssssss...",
+      "...............ssssssssss...sss...",
+      ".............sssssssssss..........",
+      "............ssssssssssss..........",
+      "..........ssssssssssssss..........",
+      ".........sssstttttsssssss.........",
+      "........ssssstttttssssssss........",
+      ".......sssssstttttsssssssss.......",
+      "ssss.sssssssstttttsssssssssss..sss",
+      "ssssssssssssssssssssssssssssssssss",
+      "..sssssssssssssssssssssssssssssss."
+    ]
+  }
+}

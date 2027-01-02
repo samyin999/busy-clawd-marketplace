@@ -1,0 +1,63 @@
+{
+  "name": "Hermione",
+  "colors": {
+    "s": "#7a4a26"
+  },
+  "hat": {
+    "down": 12,
+    "picture": [
+      "..........ssss....ssss..........",
+      "......ssssssssssssssssssss......",
+      "....ssssssssssssssssssssssss....",
+      "..ssssssssssssssssssssssssssss..",
+      "..ssssssssssssssssssssssssssss..",
+      "ssssssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssssssss",
+      "sssssssssssssss..sssssssssssssss",
+      "sssssssssss..........sssssssssss",
+      "ssssss....................ssssss",
+      "ssssss....................ssssss",
+      "ssssss....................ssssss",
+      ".sssss....................sssss.",
+      "ssssss....................ssssss",
+      "ssssss....................ssssss",
+      "ssssss....................ssssss",
+      "ssssss....................ssssss",
+      ".ssss......................ssss."
+    ]
+  },
+  "clothes": {
+    "sleeves": "k",
+    "picture": [
+      "kkkkkkwwwwrrrrwwwwkkkkkk",
+      "kkkkkkkkwwrrrrwwkkkkkkkk",
+      "kkkkkkkkkkooookkkkkkkkkk",
+      "kkkkkkkkkkooookkkkkkkkkk",
+      "kkkkkkkkkkrrrrkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
+    ],
+    "back": [
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "RRRRRRRR",
+      "RRRRRRRR",
+      "RRooooRR",
+      "RRooooRR",
+      "RRRRRRRR",
+      "RRRRRRRR",
+      "RRRRRRRR",
+      "wwwwwwww",
+      "wwwwwwww",
+      "RRRRRRRR"
+    ]
+  }
+}

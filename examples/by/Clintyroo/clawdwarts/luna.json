@@ -1,0 +1,84 @@
+{
+  "name": "Luna",
+  "colors": {
+    "s": "#f3dd93",
+    "z": "#bf9140",
+    "j": "#e0365f",
+    "q": "#3f74cc",
+    "B": "#c98545",
+    "D": "#234a96"
+  },
+  "hat": {
+    "down": 14,
+    "picture": [
+      "......sssssssszzssssssss......",
+      "......sssssssszzssssssss......",
+      "..ssssssssssssssssssssssssss..",
+      "..ssssssssssssssssssssssssss..",
+      "ssssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssssss",
+      "sssss....................sssss",
+      "sssss....................sssss",
+      "sssss....................sssss",
+      "sssss....................sssss",
+      "sssss....................sssss",
+      "ssggs....................sggss",
+      "sjjjs....................sjjjs",
+      "sjjjs....................sjjjs",
+      "sjjjs....................sjjjs",
+      "sssss....................sssss",
+      "sssss....................sssss",
+      "sssss....................sssss"
+    ],
+    "back": [
+      "......ssssssssssssssssss......",
+      "......ssssssssssssssssss......",
+      "..ssssssssssssssssssssssssss..",
+      "..ssssssssssssssssssssssssss..",
+      "ssszzsssszzsssssssszzsssszzsss",
+      "ssszzsssszzsssssssszzsssszzsss",
+      "ssszzsssszzsssssssszzsssszzsss",
+      "ssszzsssszzsssssssszzsssszzsss",
+      "ssszzsssszzsssssssszzsssszzsss",
+      "ssszzsssszzsssssssszzsssszzsss",
+      "ssszzsssszzsssssssszzsssszzsss",
+      "ssszzsssszzsssssssszzsssszzsss",
+      "ssszzsssszzsssssssszzsssszzsss",
+      "ssszzsssszzsssssssszzsssszzsss",
+      "ssszzsssszzsssssssszzsssszzsss",
+      "ssszzsssszzsssssssszzsssszzsss",
+      "ssszzsssszzsssssssszzsssszzsss",
+      "ssszzsssszzsssssssszzsssszzsss"
+    ]
+  },
+  "clothes": {
+    "sleeves": "q",
+    "picture": [
+      "DDDDBBBBDDDDBBBBDDDDBBBB",
+      "DDDDBBBBDDDDBBBBDDDDBBBB",
+      "qqqqBBBBDDDDBBBBDDDDqqqq",
+      "qqqqqqqqqqqqDDDDqqqqqqqq",
+      "qqqqqqqqqqqqBBBBqqqqqqqq",
+      "qqqqqqqqqqqqBBBBqqqqqqqq"
+    ],
+    "back": [
+      "DDDDBBBBDDDDBBBBDDDDBBBB",
+      "DDDDBBBBDDDDBBBBDDDDBBBB",
+      "qqqqBBBBDDDDBBBBDDDDqqqq",
+      "qqqqqqqqqqqqqqqqqqqqqqqq",
+      "qqqqqqqqqqqqqqqqqqqqqqqq",
+      "qqqqqqqqqqqqqqqqqqqqqqqq"
+    ]
+  },
+  "accessory": {
+    "on": "eyes",
+    "picture": [
+      "wwwwwwwwwwwwwwwwwwwwww",
+      "wcccccccw....wfffffffw",
+      "wcccccccw....wfffffffw",
+      "wcccccccw....wfffffffw",
+      "wcccccccw....wfffffffw",
+      "wwwwwwwww....wwwwwwwww"
+    ]
+  }
+}

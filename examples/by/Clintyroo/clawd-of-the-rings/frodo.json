@@ -1,0 +1,60 @@
+{
+  "name": "Frodo",
+  "colors": {
+    "s": "#3f8553",
+    "H": "#6e4527",
+    "j": "#8f5f3a",
+    "L": "#c4e08a",
+    "W": "#d9cba4"
+  },
+  "hat": {
+    "down": 9,
+    "picture": [
+      "....HHHH....HHHH....HHHH....",
+      "..HHHHHHHHHHHHHHHHHHHHHHHH..",
+      "..HHHjjHHHHHHHjjHHHHHHjjHH..",
+      "..HHHjjHHHHHHHjjHHHHHHjjHH..",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHHHHHjjHHHHHHHjjHHHHHHHH",
+      "HHHHHHHHHjjHHHHHHHjjHHHHHHHH",
+      "HHHHHH..HHHH....HHHH..HHHHHH",
+      "HHHH....................HHHH",
+      "HHHH....................HHHH",
+      "HHHH....................HHHH",
+      "HHHH....................HHHH",
+      ".HHH....................HHH."
+    ]
+  },
+  "clothes": {
+    "sleeves": "s",
+    "picture": [
+      "...sssssssssssLLsssssssssss...",
+      "..sssssssssssLLLLsssssssssss..",
+      ".ssssssssssssLLLLssssssssssss.",
+      "ssssssssssssssLLssssssssssssss",
+      "ssssssssssssWWWWWWssssssssssss",
+      "sssssssssssWWWWWWWWsssssssssss"
+    ],
+    "back": [
+      "...ssssssssssssssssssssssss...",
+      "..ssssssssssssssssssssssssss..",
+      ".ssssssssssssssssssssssssssss.",
+      "ssssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssssss"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "..oooo..",
+      ".oooooo.",
+      "ooo..ooo",
+      "oo....oo",
+      "oo....oo",
+      "ooo..ooo",
+      ".oooooo.",
+      "..oooo.."
+    ]
+  }
+}

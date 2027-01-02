@@ -1,0 +1,61 @@
+{
+  "name": "Druid",
+  "colors": {
+    "s": "#6f9a3c",
+    "z": "#9a6a3c",
+    "j": "#c49a63"
+  },
+  "hat": {
+    "down": 2,
+    "picture": [
+      ".....jj...jj..........jj...jj.....",
+      ".....jj...jj..........jj...jj.....",
+      ".....jj...jj..jj..jj..jj...jj.....",
+      ".....jjj..jj..jj..jj..jj..jjj.....",
+      "......jjjjjjjjjj..jjjjjjjjjj......",
+      ".......jjjjjjjj....jjjjjjjj.......",
+      ".........jjj..........jjj.........",
+      ".........jjj.GG....GG.jjj.........",
+      "....GGssssGGsssGGGGsssGGssssGG....",
+      "....ssssssssssssGGssssssssssss....",
+      ".....ssGGssssGGssssGGssssGGss....."
+    ]
+  },
+  "clothes": {
+    "sleeves": "z",
+    "picture": [
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "zssssssssssjjssssssssssz",
+      "zzzssssssssjjsssssssszzz",
+      "zzzzzssszzzzzzzzssszzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzz"
+    ],
+    "back": [
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "zssssssssssssssssssssssz",
+      "zzzsssssssssssssssssszzz",
+      "zzzzzssszzzzzzzzssszzzzz",
+      "zzzzzzzzzzzzzzzzzzzzzzzz"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "GG..GG....",
+      "GGGGGG....",
+      ".GGGG.....",
+      "..zz......",
+      "..zz......",
+      "..zz......",
+      "..zzz.....",
+      "...zzz....",
+      "....zz....",
+      "...zzz....",
+      "...zz.....",
+      "...zzz....",
+      "....zz...."
+    ]
+  }
+}

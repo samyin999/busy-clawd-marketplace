@@ -1,0 +1,65 @@
+{
+  "name": "Merry",
+  "colors": {
+    "s": "#f2c230",
+    "z": "#5f9a56",
+    "H": "#a9743f",
+    "j": "#c8935a",
+    "W": "#8d98a6",
+    "F": "#f4e6b8"
+  },
+  "hat": {
+    "down": 7,
+    "picture": [
+      "................HHHHHH......",
+      "................HHHHHH......",
+      "......HHjjHHHHHHHHjjHHHHHH..",
+      "......HHjjHHHHHHHHjjHHHHHH..",
+      "..HHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "..HHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHHjjHHHHHHHjjHHHHHHHjjHHH",
+      "HHHHHjjHHHHHHHjjHHHHHHHjjHHH",
+      "HHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "HHHHH..HHHHH.HHHHHHHHHHHHHHH",
+      "HHHH......HH..HHHH......HHHH",
+      "HHHH....................HHHH",
+      "HHHH....................HHHH",
+      ".HHH....................HHH."
+    ]
+  },
+  "clothes": {
+    "sleeves": "z",
+    "picture": [
+      "sssssssszzzzzzzzssssssss",
+      "ssssssssszzzzzzsssssssss",
+      "sssssssssszzzzssssssssss",
+      "sssssssssssTTsssssssssss",
+      "sssssssssssTTsssssssssss",
+      "ssssssssssssssssssssssss"
+    ],
+    "back": [
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "...FFFF.",
+      "..FFFFFF",
+      "..FFFFFF",
+      "..WWWWWW",
+      "WWWWWWWW",
+      "WWWWWWWW",
+      "WW.WWWWW",
+      "WW.WWWWW",
+      "WWWWWWWW",
+      ".WWWWWWW",
+      "..WWWWWW"
+    ]
+  }
+}

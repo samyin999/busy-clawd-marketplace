@@ -1,0 +1,96 @@
+{
+  "name": "Sauron",
+  "colors": {
+    "s": "#4d5162",
+    "z": "#363947",
+    "F": "#ff9a1f",
+    "M": "#a3a9bb"
+  },
+  "hat": {
+    "down": 13,
+    "eyes": [
+      2,
+      21,
+      3,
+      8
+    ],
+    "picture": [
+      ".............ss.............",
+      ".............ss.............",
+      "......ss.....ss.....ss......",
+      "s.....ss....ssss....ss.....s",
+      "ss....ss....ssss....ss....ss",
+      "ss....ss....ssss....ss....ss",
+      "ss....ss....ssss....ss....ss",
+      "sss..ssss..ssssss..ssss..sss",
+      "sss..ssss..ssssss..ssss..sss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssFFFFssssssssssssssssFFFFss",
+      "ssFFFFFFFssssssssssFFFFFFFss",
+      "ssFFFFFFFFFFssssFFFFFFFFFFss",
+      "ssFFFFFFFFFFFFFFFFFFFFFFFFss",
+      "ssFFFFFFFFFFFFFFFFFFFFFFFFss",
+      "sssFFFFFFFFFFFFFFFFFFFFFFsss",
+      "ssssssssssssFFFFssssssssssss",
+      "ssssssssssssFFFFssssssssssss",
+      "ssssssssssssFFFFssssssssssss",
+      "ssssssssssssFFFFssssssssssss",
+      ".ssssssssssssssssssssssssss."
+    ],
+    "back": [
+      ".............ss.............",
+      ".............ss.............",
+      "......ss.....ss.....ss......",
+      "s.....ss....ssss....ss.....s",
+      "ss....ss....ssss....ss....ss",
+      "ss....ss....ssss....ss....ss",
+      "ss....ss....ssss....ss....ss",
+      "sss..ssss..ssssss..ssss..sss",
+      "sss..ssss..ssssss..ssss..sss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "sssssssssssszzzzssssssssssss",
+      "sssssssssssszzzzssssssssssss",
+      "sssssssssssszzzzssssssssssss",
+      "sssssssssssszzzzssssssssssss",
+      "sssssssssssszzzzssssssssssss",
+      "sssssssssssszzzzssssssssssss",
+      "sssssssssssszzzzssssssssssss",
+      "sssssssssssszzzzssssssssssss",
+      "sssssssssssszzzzssssssssssss",
+      "sssssssssssszzzzssssssssssss",
+      ".ssssssssssssssssssssssssss."
+    ]
+  },
+  "clothes": {
+    "sleeves": "s",
+    "picture": [
+      "ssssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssssss",
+      "FFFFFFssssssssssssssssssFFFFFF",
+      "...FFFFFFFFFFFFFFFFFFFFFFFF...",
+      "...ssssssssssssssssssssssss..."
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      "...MM...",
+      "MM.MM.MM",
+      "MMMMMMMM",
+      ".MFFFFM.",
+      ".MFFFFM.",
+      "MMMMMMMM",
+      "MM.MM.MM",
+      "...MM...",
+      "...KK...",
+      "...KK...",
+      "..FFFF..",
+      "..FFFF.."
+    ]
+  }
+}

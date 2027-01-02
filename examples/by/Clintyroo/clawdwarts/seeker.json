@@ -1,0 +1,45 @@
+{
+  "name": "Seeker",
+  "hat": {
+    "down": 3,
+    "picture": [
+      "..........TTTTTT......TTTT..",
+      "......TTTTTTTTTTTTTTTTTTTTT.",
+      "...TTTTTTTTTTTTTTTTTTTTTTTTT",
+      "..TTllllllllddddllllllllTTTT",
+      "..TTlfffffflddddlfffffflTTTT",
+      "..TTllllllllTTTTllllllllTTT."
+    ]
+  },
+  "clothes": {
+    "sleeves": "r",
+    "picture": [
+      "rrrrrrrroorrrroorrrrrrrr",
+      "rrrrrrrrrroooorrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "oooooooooooooooooooooooo",
+      "rrrrrrrrrrrrrrrrrrrrrrrr"
+    ],
+    "back": [
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrrrrrrrrrr",
+      "oooooooooooooooooooooooo",
+      "rrrrrrrrrrrrrrrrrrrrrrrr"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": -2,
+    "picture": [
+      "pp....pp",
+      "lpp..ppl",
+      ".llooll.",
+      "..oooo..",
+      "..oooo..",
+      "...oo..."
+    ]
+  }
+}

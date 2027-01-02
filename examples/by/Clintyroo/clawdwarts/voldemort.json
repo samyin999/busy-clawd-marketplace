@@ -1,0 +1,57 @@
+{
+  "name": "Voldemort",
+  "colors": {
+    "q": "#e9e6da",
+    "z": "#9a988c",
+    "j": "#55524a"
+  },
+  "hat": {
+    "down": 10,
+    "eyes": [
+      2,
+      21,
+      3,
+      8
+    ],
+    "picture": [
+      "..zzzzzzzzzzzzzzzzzzzzzz..",
+      ".zqqqqqqqqqqqqqqqqqqqqqqz.",
+      "zqqqqqqqqqqqqqqqqqqqqqqqqz",
+      "zqqqqqqqqqqqqqqqqqqqqqqqqz",
+      "zqqqqqqqqqqqqqqqqqqqqqqqqz",
+      "zqqqqqqqqqqqqqqqqqqqqqqqqz",
+      "zqqqqqqqqqqqqqqqqqqqqqqqqz",
+      "zqqqqqqqqqqqqqqqqqqqqqqqqz",
+      "zqqqqqqqqqqjqqjqqqqqqqqqqz",
+      "zqqqqqqqqqqjqqjqqqqqqqqqqz",
+      ".zqqqqqqqzzzzzzzzqqqqqqqz."
+    ]
+  },
+  "clothes": {
+    "sleeves": "k",
+    "picture": [
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk",
+      "kkkkkkkkkkkkkkkkkkkkkkkk"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "down": 1,
+    "picture": [
+      ".GG.......",
+      "GGGG......",
+      ".GG.......",
+      ".qz.......",
+      ".qz.......",
+      ".qz.......",
+      ".qz.......",
+      ".qz.......",
+      ".qz.......",
+      ".zz......."
+    ]
+  }
+}

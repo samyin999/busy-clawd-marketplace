@@ -1,0 +1,94 @@
+{
+  "name": "Gimli",
+  "colors": {
+    "s": "#9d4022",
+    "j": "#8792a1",
+    "q": "#5f6875",
+    "c": "#aebacb"
+  },
+  "hat": {
+    "down": 13,
+    "picture": [
+      "............oooo............",
+      "..........jjoooojj..........",
+      ".......jjjjjoooojjjjj.......",
+      ".....jjjjjjjoooojjjjjjj.....",
+      "...jjjjjjjjjoooojjjjjjjjj...",
+      "..jjjjjjjjjjoooojjjjjjjjjj..",
+      ".jjjjjjjjjjjoooojjjjjjjjjjj.",
+      "oooooooooooooooooooooooooooo",
+      "oooooooooooooooooooooooooooo",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "ssss....................ssss",
+      "sssssssss..........sssssssss",
+      "sssssssssssss..sssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      ".ssssssssssssssssssssssssss."
+    ],
+    "back": [
+      "............oooo............",
+      "..........jjoooojj..........",
+      ".......jjjjjoooojjjjj.......",
+      ".....jjjjjjjoooojjjjjjj.....",
+      "...jjjjjjjjjoooojjjjjjjjj...",
+      "..jjjjjjjjjjoooojjjjjjjjjj..",
+      ".jjjjjjjjjjjoooojjjjjjjjjjj.",
+      "oooooooooooooooooooooooooooo",
+      "oooooooooooooooooooooooooooo",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      "ssssssssssssssssssssssssssss",
+      ".ssssssssssssssssssssssssss.",
+      "...ssssssssssssssssssssss..."
+    ]
+  },
+  "clothes": {
+    "sleeves": "q",
+    "picture": [
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "ssssssssssssssssssssssss",
+      "qqoooossssssssssssooooqq",
+      "qqssssqqssssssssqqssssqq",
+      "qqssssqqqqssssqqqqssssqq"
+    ],
+    "back": [
+      "qqqqqqqqqqqqqqqqqqqqqqqq",
+      "qqqqqqqqqqqqqqqqqqqqqqqq",
+      "qqqqqqqqqqqqqqqqqqqqqqqq",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "TTTTTTTTTTTTTTTTTTTTTTTT",
+      "qqqqqqqqqqqqqqqqqqqqqqqq"
+    ]
+  },
+  "accessory": {
+    "on": "hand",
+    "picture": [
+      ".....TT...",
+      "cc...TT...",
+      "cccccTT...",
+      "cccccTT...",
+      "cccccTT...",
+      "cccccTT...",
+      "cccccTT...",
+      "cc...TT...",
+      ".....TT...",
+      ".....TT...",
+      ".....TT...",
+      ".....TT...",
+      ".....TT...",
+      ".....TT...",
+      ".....TT...",
+      ".....TT..."
+    ]
+  }
+}
